@@ -132,6 +132,10 @@ const TEXTOS_EN = {
   "Distância, só ida": "Distance, one way",
   "De onde você sai": "Where you start from",
   "As distâncias contam a partir daqui.": "Distances are counted from here.",
-  "Não achei este código postal. Exemplo: DT4 8NU": "I could not find this postcode. Example: DT4 8NU"
+  "Não achei este código postal. Exemplo: DT4 8NU": "I could not find this postcode. Example: DT4 8NU",
+  "Já dei à loja": "Given to shop",
+  "na loja às": "with the shop at",
+  "Desfazer": "Undo",
+  "Tudo já está com a loja.": "The shop has all of it."
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;

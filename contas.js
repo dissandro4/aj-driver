@@ -14,7 +14,8 @@ const Contas = {
     const tentativas = ordens.filter(o => o.estado === 'falhou').length, viagem = t.pagaTentativa === false ? 0 : tentativas * t.porOrdem;
     const km = Contas.dist([...ok, ...(t.pagaTentativa === false ? [] : ordens.filter(o => o.estado === 'falhou'))].reduce((s, o) => s + (o.mi || 0), 0), t.unidade), percurso = Math.round(km * (t.porMilha || 0));
     return { min, km, percurso, entregues: ok.length, tempo, extra, tentativas, viagem, ganho: tempo + extra + viagem + percurso,
-      loja: ok.reduce((s, o) => s + (o.recebido || 0), 0),
+      recebido: ok.reduce((s, o) => s + (o.recebido || 0), 0), // tudo o que os clientes pagaram na porta
+      loja: ok.reduce((s, o) => s + (o.naLoja ? 0 : o.recebido || 0), 0), // o que ainda está com o driver
       falta: ok.reduce((s, o) => s + Math.max(0, (o.cobrar || 0) - (o.recebido || 0)), 0) };
   },
   // Distância guardada sempre em milhas; mostra e paga na unidade da loja, com uma casa decimal.
@@ -51,8 +52,8 @@ const Contas = {
   waze: e => 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent(e),
   varias(l) { const v = l.slice(0, 4), f = v.pop(); return Contas.google(f) + '&waypoints=' + encodeURIComponent(v.join('|')); },
   // Ao fechar o turno só ficam números: nada que identifique o cliente.
-  limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto, seq, mi, est, contatos }) =>
-    ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, seq, mi, est, contatos, ...(foto ? { foto } : {}) }),
+  limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto, seq, mi, est, contatos, naLoja }) =>
+    ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, seq, mi, est, contatos, naLoja, ...(foto ? { foto } : {}) }),
   // Uma ou várias etiquetas; a mesma ordem lida duas vezes entra uma só.
   lerVarias(txt) {
     const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); let j; try { j = JSON.parse(txt.slice(a, b + 1)); } catch { return []; }

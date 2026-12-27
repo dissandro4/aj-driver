@@ -132,7 +132,11 @@ Entrégalo a la tienda. No es parte de tu ganancia.
 Distancia, solo ida
 Desde dónde sales
 Las distancias se cuentan desde aquí.
-No encontré este código postal. Ejemplo: DT4 8NU`],
+No encontré este código postal. Ejemplo: DT4 8NU
+Ya lo entregué
+en la tienda a las
+Deshacer
+La tienda ya tiene todo.`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -265,7 +269,11 @@ Argent des clients
 Distance, aller simple
 Votre point de départ
 Les distances sont comptées à partir d'ici.
-Code postal introuvable. Exemple : DT4 8NU`],
+Code postal introuvable. Exemple : DT4 8NU
+Remis à la boutique
+à la boutique à
+Annuler
+La boutique a déjà tout.`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -398,7 +406,11 @@ Bitte im Laden abgeben. Gehört nicht zu Ihrem Lohn.
 Entfernung, einfache Fahrt
 Ihr Startpunkt
 Entfernungen werden ab hier gerechnet.
-Postleitzahl nicht gefunden. Beispiel: DT4 8NU`],
+Postleitzahl nicht gefunden. Beispiel: DT4 8NU
+Schon abgegeben
+im Laden um
+Rückgängig
+Der Laden hat schon alles.`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -531,7 +543,11 @@ Da consegnare al negozio. Non fa parte della tua paga.
 Distanza, solo andata
 Da dove parti
 Le distanze si contano da qui.
-Codice postale non trovato. Esempio: DT4 8NU`],
+Codice postale non trovato. Esempio: DT4 8NU
+Già consegnato
+al negozio alle
+Annulla
+Il negozio ha già tutto.`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -664,7 +680,11 @@ Geef het aan de winkel. Het hoort niet bij je loon.
 Afstand, enkele reis
 Waar je vertrekt
 Afstanden worden vanaf hier gerekend.
-Postcode niet gevonden. Voorbeeld: DT4 8NU`],
+Postcode niet gevonden. Voorbeeld: DT4 8NU
+Al afgegeven
+bij de winkel om
+Ongedaan maken
+De winkel heeft alles al.`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -797,7 +817,11 @@ Oddaj je sklepowi. Nie są częścią Twojego zarobku.
 Odległość, w jedną stronę
 Skąd wyruszasz
 Odległości liczone są stąd.
-Nie znaleziono tego kodu pocztowego. Przykład: DT4 8NU`],
+Nie znaleziono tego kodu pocztowego. Przykład: DT4 8NU
+Już oddane
+w sklepie o
+Cofnij
+Sklep ma już wszystko.`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -930,7 +954,11 @@ Predă-i magazinului. Nu fac parte din câștigul tău.
 Distanță, doar dus
 De unde pleci
 Distanțele se calculează de aici.
-Nu am găsit acest cod poștal. Exemplu: DT4 8NU`],
+Nu am găsit acest cod poștal. Exemplu: DT4 8NU
+Am predat deja
+la magazin la
+Anulează
+Magazinul are deja tot.`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -1063,7 +1091,11 @@ Dükkâna teslim edin. Kazancınıza dahil değildir.
 Mesafe, tek yön
 Nereden çıkıyorsunuz
 Mesafeler buradan hesaplanır.
-Bu posta kodu bulunamadı. Örnek: DT4 8NU`],
+Bu posta kodu bulunamadı. Örnek: DT4 8NU
+Dükkâna verdim
+dükkânda, saat
+Geri al
+Hepsi dükkânda.`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1196,7 +1228,11 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 المسافة، ذهابًا فقط
 من أين تنطلق
 تُحسب المسافات من هنا.
-لم أجد هذا الرمز البريدي. مثال: DT4 8NU`],
+لم أجد هذا الرمز البريدي. مثال: DT4 8NU
+سلّمتها للمتجر
+في المتجر الساعة
+تراجع
+كل المبلغ لدى المتجر.`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1329,7 +1365,11 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 فاصلہ، صرف جانے کا
 آپ کہاں سے نکلتے ہیں
 فاصلے یہاں سے گنے جاتے ہیں۔
-یہ پوسٹ کوڈ نہیں ملا۔ مثال: DT4 8NU`]
+یہ پوسٹ کوڈ نہیں ملا۔ مثال: DT4 8NU
+دکان کو دے دی
+دکان پر، وقت
+واپس لیں
+ساری رقم دکان کے پاس ہے۔`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);
