@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A & J Driver</title>
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone.svg"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="A&amp;J Driver"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2b060a">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--y:#ffd21f;--ony:#2b0508;--soft:#f0d3cf;--t:#fff;--bg:#2b060a;--v1:#ffffff1c;--v2:#ffffff24;--v3:#ffffff33;--v4:#ffffff4d;--campo:#0000004d;--folha:#5a1016f2;--ra:22px;--letra:Jost,Futura,"Trebuchet MS",sans-serif;--fundo:radial-gradient(circle at 90% 0,#d8402c 0,transparent 42%),radial-gradient(circle at 0 60%,#8d0f18 0,transparent 55%),#2b060a}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--t);font:17px/1.4 var(--letra);background:var(--bg);-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--fundo)}
+main{max-width:520px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
+h1{font-size:32px;line-height:1.1;margin:0}h2{font-size:20px;margin:26px 0 0}p{margin:6px 0}
+small,.s{font-size:15px;color:var(--soft)}
+.g{background:var(--v1);border:1px solid var(--v3);border-radius:var(--ra);padding:16px;margin-top:12px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.big{font-size:40px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.mid{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.ad{font-size:23px;font-weight:600;line-height:1.2;margin:4px 0;overflow-wrap:anywhere}
+button,.b{font:600 17px/1.2 var(--letra);color:var(--t);background:var(--v2);border:1px solid var(--v3);border-radius:calc(var(--ra)*.82);min-height:52px;padding:12px 14px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;cursor:pointer;width:100%;transition:transform .12s,background .2s}
+button:active,.b:active{transform:scale(.97)}button:disabled{opacity:.55}
+.p{background:var(--y);color:var(--ony);border-color:var(--y);min-height:60px;font-size:19px}
+.t{background:none;border-color:transparent;width:auto;min-height:44px;padding:8px;color:var(--soft);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.m{margin-top:12px}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+label.f{display:block;margin-top:14px;font-weight:500}
+input:not([type=checkbox]):not([type=file]),textarea{display:block;width:100%;margin-top:5px;font:500 18px/1.3 var(--letra);color:var(--t);background:var(--campo);border:1px solid var(--v4);border-radius:calc(var(--ra)*.64);padding:12px;min-height:50px}
+textarea{resize:vertical}input[type=time]{-webkit-appearance:none;appearance:none;height:50px;text-align:left}
+.c{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:10px;font-weight:500}.c input{width:26px;height:26px;accent-color:var(--y);flex:none}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input[type=file]:focus-visible+.b{outline:3px solid var(--t)}
+.logo{width:64px;height:64px;border-radius:16px;flex:none}
+#sheet{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:5}
+#sheet.on{display:flex}
+#sheet>form{width:100%;max-width:520px;max-height:92%;overflow:auto;overscroll-behavior:contain;background:var(--folha);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--v3);border-bottom:0;border-radius:calc(var(--ra)*1.27) calc(var(--ra)*1.27) 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.w{background:color-mix(in srgb,var(--y) 15%,transparent);border:1px solid color-mix(in srgb,var(--y) 50%,transparent);border-radius:14px;padding:10px 12px;margin-top:12px}
+.li{border-top:1px solid var(--v3);padding:10px 0}.li:first-child{border:0}
+.prova{display:block;max-width:100%;max-height:260px;border-radius:14px;margin-top:12px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"><p>Loading…</p></main><div id="sheet" role="dialog" aria-modal="true"></div>
+<script src="loja.js"></script><script src="tema.js"></script><script src="fotos.js"></script><script src="textos.js"></script><script src="contas.js"></script><script src="etiqueta.js"></script><script src="leitor.js"></script><script src="app.js"></script><script>navigator.serviceWorker?.register('sw.js')</script></body></html>

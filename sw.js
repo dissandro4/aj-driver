@@ -1,0 +1,10 @@
+// Guarda o app no telefone para abrir sem rede. A versão é trocada pelo montar.sh.
+const V = 'aj-49a69a9a', BASE = ['./', 'app.js', 'contas.js', 'loja.js', 'textos.js', 'tema.js', 'fotos.js', 'etiqueta.js', 'leitor.js', 'icone.svg', 'icone-180.png', 'icone-512.png', 'manifest.webmanifest'];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('aj-') && x !== V && x !== 'aj-ocr').map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return; const u = new URL(e.request.url), mesmo = u.origin === location.origin;
+  if (!mesmo && !/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return;
+  const cofre = u.pathname.includes('/ocr/') || !mesmo ? 'aj-ocr' : V;
+  e.respondWith(caches.open(cofre).then(async c => (await c.match(e.request, { ignoreSearch: mesmo })) || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; })));
+});
