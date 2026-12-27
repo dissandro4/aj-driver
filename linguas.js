@@ -1,6 +1,10 @@
 // Uma linha por frase, na ordem de TEXTOS_EN (textos.js). Frase nova entra nas doze de uma vez: testes/linguas.test.js trava se faltar.
 const LINGUAS_APP = { en: ['English'], pt: ['Português'],
-es: ['Español', `Ahora ve aquí
+es: ['Español', `¿Varios pedidos? Añádelos todos antes de salir.
+Caben todas en una sola foto.
+Puedes elegir varias fotos a la vez.
+Pedido
+Ahora ve aquí
 unas
 En el orden del camino más corto.
 No encuentro este código postal. Mira en el mapa dónde encaja.
@@ -11,7 +15,7 @@ Atención: este teléfono no está guardando
 Tienda
 Plataforma
 Leyendo la etiqueta…
-Foto de la etiqueta
+Foto de las etiquetas
 Cobrar para la tienda
 Ya está pagado
 No entregado
@@ -102,7 +106,11 @@ Preparando la foto…
 Hacer otra foto
 No pude usar esta foto. Prueba con otra.
 Estabas rellenando este pedido.`],
-fr: ['Français', `Allez ici maintenant
+fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
+Une seule photo suffit pour toutes.
+Vous pouvez choisir plusieurs photos à la fois.
+Commande
+Allez ici maintenant
 environ
 Dans l’ordre du trajet le plus court.
 Code postal introuvable. Regardez sur la carte où le placer.
@@ -113,7 +121,7 @@ Attention : ce téléphone n'enregistre pas
 Boutique
 Plateforme
 Lecture de l'étiquette…
-Photo de l'étiquette
+Photo des étiquettes
 À encaisser pour la boutique
 Déjà payée
 Non livrée
@@ -204,7 +212,11 @@ Préparation de la photo…
 Prendre une autre photo
 Photo inutilisable. Essayez-en une autre.
 Vous étiez en train de remplir cette commande.`],
-de: ['Deutsch', `Jetzt hierhin fahren
+de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
+Alle passen auf ein einziges Foto.
+Sie können mehrere Fotos auf einmal auswählen.
+Bestellung
+Jetzt hierhin fahren
 etwa
 In der Reihenfolge des kürzesten Weges.
 Postleitzahl nicht gefunden. Schauen Sie auf der Karte, wo sie hinpasst.
@@ -215,7 +227,7 @@ Achtung: Dieses Telefon speichert nicht
 Laden
 Plattform
 Etikett wird gelesen…
-Foto vom Etikett
+Foto der Etiketten
 Für den Laden kassieren
 Schon bezahlt
 Nicht geliefert
@@ -306,7 +318,11 @@ Foto wird vorbereitet…
 Neues Foto machen
 Dieses Foto ging nicht. Bitte ein anderes versuchen.
 Sie waren dabei, diese Bestellung auszufüllen.`],
-it: ['Italiano', `Ora vai qui
+it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
+Basta una sola foto per tutte.
+Puoi scegliere più foto insieme.
+Ordine
+Ora vai qui
 circa
 Nell’ordine del percorso più breve.
 Codice postale non trovato. Guarda sulla mappa dove inserirlo.
@@ -317,7 +333,7 @@ Attenzione: questo telefono non sta salvando
 Negozio
 Piattaforma
 Leggo l'etichetta…
-Foto dell'etichetta
+Foto delle etichette
 Da incassare per il negozio
 Già pagato
 Non consegnato
@@ -408,7 +424,11 @@ Preparo la foto…
 Scatta un'altra foto
 Non riesco a usare questa foto. Provane un'altra.
 Stavi compilando questo ordine.`],
-nl: ['Nederlands', `Ga nu hierheen
+nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
+Ze kunnen allemaal op één foto.
+Je kunt meerdere foto’s tegelijk kiezen.
+Bestelling
+Ga nu hierheen
 ongeveer
 In de volgorde van de kortste route.
 Postcode niet gevonden. Kijk op de kaart waar die past.
@@ -419,7 +439,7 @@ Let op: deze telefoon slaat niets op
 Winkel
 Platform
 Label wordt gelezen…
-Foto van het label
+Foto van de labels
 Innen voor de winkel
 Al betaald
 Niet bezorgd
@@ -510,7 +530,11 @@ Foto wordt voorbereid…
 Nieuwe foto maken
 Deze foto lukte niet. Probeer een andere.
 U was deze bestelling aan het invullen.`],
-pl: ['Polski', `Teraz jedź tutaj
+pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
+Wszystkie mogą być na jednym zdjęciu.
+Możesz wybrać kilka zdjęć naraz.
+Zamówienie
+Teraz jedź tutaj
 około
 W kolejności najkrótszej trasy.
 Nie znaleziono kodu pocztowego. Sprawdź na mapie, gdzie pasuje.
@@ -521,7 +545,7 @@ Uwaga: ten telefon nie zapisuje
 Sklep
 Platforma
 Czytam etykietę…
-Zdjęcie etykiety
+Zdjęcie etykiet
 Pobierz dla sklepu
 Już zapłacone
 Niedostarczone
@@ -612,7 +636,11 @@ Przygotowuję zdjęcie…
 Zrób inne zdjęcie
 Nie udało się użyć tego zdjęcia. Spróbuj innego.
 To zamówienie było w trakcie wypełniania.`],
-ro: ['Română', `Acum mergi aici
+ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
+Încap toate într-o singură poză.
+Poți alege mai multe poze odată.
+Comanda
+Acum mergi aici
 circa
 În ordinea celui mai scurt drum.
 Codul poștal nu a fost găsit. Vezi pe hartă unde se potrivește.
@@ -623,7 +651,7 @@ Atenție: acest telefon nu salvează
 Magazin
 Platformă
 Citesc eticheta…
-Fotografia etichetei
+Foto cu etichetele
 De încasat pentru magazin
 Deja plătită
 Nelivrată
@@ -714,7 +742,11 @@ Pregătesc fotografia…
 Fă altă fotografie
 Nu am putut folosi fotografia. Încearcă alta.
 Completai această comandă.`],
-tr: ['Türkçe', `Şimdi buraya gidin
+tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
+Hepsi tek fotoğrafa sığar.
+Aynı anda birden fazla fotoğraf seçebilirsiniz.
+Sipariş
+Şimdi buraya gidin
 yaklaşık
 En kısa yol sırasına göre.
 Posta kodu bulunamadı. Nereye uyduğuna haritadan bakın.
@@ -725,7 +757,7 @@ Dikkat: bu telefon kaydetmiyor
 Dükkân
 Platform
 Etiket okunuyor…
-Etiketin fotoğrafı
+Etiketlerin fotoğrafı
 Dükkân için alınacak
 Ödenmiş
 Teslim edilmedi
@@ -816,7 +848,11 @@ Fotoğraf hazırlanıyor…
 Başka fotoğraf çek
 Bu fotoğraf olmadı. Başka bir tane deneyin.
 Bu siparişi dolduruyordunuz.`],
-ar: ['العربية', `اذهب إلى هنا الآن
+ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
+يمكن جمعها كلها في صورة واحدة.
+يمكنك اختيار عدة صور دفعة واحدة.
+الطلب
+اذهب إلى هنا الآن
 حوالي
 بترتيب أقصر طريق.
 لم يُعثر على الرمز البريدي. انظر في الخريطة أين موضعه المناسب.
@@ -827,7 +863,7 @@ ar: ['العربية', `اذهب إلى هنا الآن
 المتجر
 منصة
 جارٍ قراءة الملصق…
-صورة الملصق
+صورة الملصقات
 للتحصيل لصالح المتجر
 مدفوع مسبقًا
 لم يُسلَّم
@@ -918,7 +954,11 @@ ar: ['العربية', `اذهب إلى هنا الآن
 التقط صورة أخرى
 تعذر استخدام هذه الصورة. جرّب غيرها.
 كنت تملأ هذا الطلب.`],
-ur: ['اردو', `اب یہاں جائیں
+ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
+سب ایک ہی تصویر میں آ سکتے ہیں۔
+آپ ایک ساتھ کئی تصویریں چن سکتے ہیں۔
+آرڈر
+اب یہاں جائیں
 تقریباً
 سب سے چھوٹے راستے کی ترتیب میں۔
 پوسٹ کوڈ نہیں ملا۔ نقشے پر دیکھیں کہ یہ کہاں مناسب ہے۔
@@ -929,7 +969,7 @@ ur: ['اردو', `اب یہاں جائیں
 دکان
 پلیٹ فارم
 لیبل پڑھا جا رہا ہے…
-لیبل کی تصویر
+لیبلز کی تصویر
 دکان کے لیے وصول کریں
 پہلے سے ادا شدہ
 نہیں پہنچا

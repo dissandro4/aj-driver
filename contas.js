@@ -36,6 +36,12 @@ const Contas = {
   // Ao fechar o turno só ficam números: nada que identifique o cliente.
   limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto }) =>
     ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, ...(foto ? { foto } : {}) }),
+  // Uma ou várias etiquetas; a mesma ordem lida duas vezes entra uma só.
+  lerVarias(txt) {
+    const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); let j; try { j = JSON.parse(txt.slice(a, b + 1)); } catch { return []; }
+    const v = new Set();
+    return (Array.isArray(j.ordens) ? j.ordens : [j]).slice(0, 20).map(o => Contas.lerResposta(JSON.stringify(o || {}))).filter(o => { if (!o || !(o.endereco || o.numero || o.telefone)) return false; const k = o.numero && (o.numero + '|' + o.endereco).toUpperCase().replace(/[^A-Z0-9|]/g, ''); if (k && v.has(k)) return false; v.add(k); return true; });
+  },
   lerResposta(txt) {
     const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); if (a < 0 || b < a) return null;
     let j; try { j = JSON.parse(txt.slice(a, b + 1)); } catch { return null; }

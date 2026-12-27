@@ -1,5 +1,9 @@
 // Português é a chave; aqui fica o inglês.
 const TEXTOS_EN = {
+  "Várias ordens? Coloque todas antes de sair.": "Several orders? Add them all before you leave.",
+  "Cabem todas numa foto só.": "They can all go in one photo.",
+  "Pode escolher várias fotos de uma vez.": "You can choose several photos at once.",
+  "Ordem": "Order",
   "Agora vá para esta": "Go here now",
   "cerca de": "about",
   "Na sequência do caminho mais curto.": "In the shortest-way order.",
@@ -12,7 +16,7 @@ const TEXTOS_EN = {
  "Loja": "Shop",
  "Plataforma": "Platform",
  "Lendo a etiqueta…": "Reading the label…",
- "Foto da etiqueta": "Photo of the label",
+ "Foto das etiquetas": "Photo of the labels",
  "Receber para a loja": "Collect for the shop",
  "Já está paga": "Already paid",
  "Não entregue": "Not delivered",
