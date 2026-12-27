@@ -136,6 +136,21 @@ const TEXTOS_EN = {
   "Já dei à loja": "Given to shop",
   "na loja às": "with the shop at",
   "Desfazer": "Undo",
-  "Tudo já está com a loja.": "The shop has all of it."
+  "Tudo já está com a loja.": "The shop has all of it.",
+  "Tempo real": "Actual time",
+  "Além do combinado, sem cobrar": "Past the agreed time, not charged",
+  "Cortesia": "Free of charge",
+  "Cortesia: não cobrar esta entrega": "Free of charge: do not count this delivery",
+  "Até que horas? (opcional)": "Until what time? (optional)",
+  "Na hora combinada, a contagem para.": "At the agreed time, the count stops.",
+  "Chegou a hora combinada:": "The agreed time is here:",
+  "A contagem parou. O que falta entregar pode terminar com calma.": "The count has stopped. You can finish what is left without rushing.",
+  "Continuar contando": "Keep counting",
+  "até": "until",
+  "Como contar o tempo": "How time is counted",
+  "Por minuto": "By the minute",
+  "De 15 em 15 minutos": "Every 15 minutes",
+  "Hora cheia": "Full hours",
+  "Ao fechar, vai para o mais próximo: às vezes a favor da loja, às vezes do driver.": "At the end it goes to the nearest one: sometimes in the shop’s favour, sometimes in the driver’s."
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;

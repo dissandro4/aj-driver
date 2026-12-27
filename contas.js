@@ -6,14 +6,18 @@ const Contas = {
     return /^\d+(\.\d{0,2})?$/.test(s) ? Math.round(parseFloat(s) * 100) : null;
   },
   libras: p => (p < 0 ? '-' : '') + '£' + (Math.abs(p) / 100).toFixed(2),
-  // O ganho por tempo é proporcional aos minutos completos.
-  minutos: (t, agora) => Math.max(0, Math.floor(((t.fim || agora) - t.inicio) / 60000)),
+  // Com hora combinada (t.ate), o tempo pago para nela, até o driver tocar em "Continuar contando".
+  minutos: (t, agora) => Math.max(0, Math.floor((Math.min(t.fim || agora, t.ate || Infinity) - t.inicio) / 60000)),
+  // Minutos além do combinado: ficam registrados, não são cobrados.
+  alem: (t, agora) => t.ate ? Math.max(0, Math.floor(((t.fim || agora) - t.ate) / 60000)) : 0,
+  // Acordo da loja: por minuto, por 15 minutos ou por hora. Vai para o mais próximo, sem favorecer ninguém, e só no fechamento.
+  pagos: (m, conta) => conta > 1 ? Math.round(m / conta) * conta : m,
   resumo(t, ordens, agora) {
-    const min = Contas.minutos(t, agora), ok = ordens.filter(o => o.estado === 'entregue');
-    const tempo = Math.round(min * t.porHora / 60), extra = ok.length * t.porOrdem;
+    const real = Contas.minutos(t, agora), min = t.fim ? Contas.pagos(real, t.conta) : real, ok = ordens.filter(o => o.estado === 'entregue'), pagas = ok.filter(o => !o.cortesia);
+    const tempo = Math.round(min * t.porHora / 60), extra = pagas.length * t.porOrdem;
     const tentativas = ordens.filter(o => o.estado === 'falhou').length, viagem = t.pagaTentativa === false ? 0 : tentativas * t.porOrdem;
-    const km = Contas.dist([...ok, ...(t.pagaTentativa === false ? [] : ordens.filter(o => o.estado === 'falhou'))].reduce((s, o) => s + (o.mi || 0), 0), t.unidade), percurso = Math.round(km * (t.porMilha || 0));
-    return { min, km, percurso, entregues: ok.length, tempo, extra, tentativas, viagem, ganho: tempo + extra + viagem + percurso,
+    const km = Contas.dist([...(t.porMilha ? pagas : ok), ...(t.pagaTentativa === false ? [] : ordens.filter(o => o.estado === 'falhou'))].reduce((s, o) => s + (o.mi || 0), 0), t.unidade), percurso = Math.round(km * (t.porMilha || 0));
+    return { min, real, alem: Contas.alem(t, agora), km, percurso, entregues: ok.length, cortesias: ok.length - pagas.length, tempo, extra, tentativas, viagem, ganho: tempo + extra + viagem + percurso,
       recebido: ok.reduce((s, o) => s + (o.recebido || 0), 0), // tudo o que os clientes pagaram na porta
       loja: ok.reduce((s, o) => s + (o.naLoja ? 0 : o.recebido || 0), 0), // o que ainda está com o driver
       falta: ok.reduce((s, o) => s + Math.max(0, (o.cobrar || 0) - (o.recebido || 0)), 0) };
@@ -41,6 +45,8 @@ const Contas = {
     if (d > ref) d.setDate(d.getDate() - 1);
     return d.getTime();
   },
+  // O próximo "23:00" depois do início do turno.
+  depois(hhmm, ref) { const m = /^(\d{1,2}):(\d{2})/.exec(hhmm || ''); if (!m) return null; const d = new Date(ref); d.setHours(+m[1], +m[2], 0, 0); if (d <= ref) d.setDate(d.getDate() + 1); return d.getTime(); },
   postcode(s) {
     const m = /\b([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})\b/i.exec(s || '');
     return m ? (m[1] + ' ' + m[2]).toUpperCase() : '';
@@ -52,8 +58,8 @@ const Contas = {
   waze: e => 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent(e),
   varias(l) { const v = l.slice(0, 4), f = v.pop(); return Contas.google(f) + '&waypoints=' + encodeURIComponent(v.join('|')); },
   // Ao fechar o turno só ficam números: nada que identifique o cliente.
-  limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto, seq, mi, est, contatos, naLoja }) =>
-    ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, seq, mi, est, contatos, naLoja, ...(foto ? { foto } : {}) }),
+  limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto, seq, mi, est, contatos, naLoja, cortesia }) =>
+    ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, seq, mi, est, contatos, naLoja, cortesia, ...(foto ? { foto } : {}) }),
   // Uma ou várias etiquetas; a mesma ordem lida duas vezes entra uma só.
   lerVarias(txt) {
     const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); let j; try { j = JSON.parse(txt.slice(a, b + 1)); } catch { return []; }

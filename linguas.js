@@ -136,7 +136,22 @@ No encontré este código postal. Ejemplo: DT4 8NU
 Ya lo entregué
 en la tienda a las
 Deshacer
-La tienda ya tiene todo.`],
+La tienda ya tiene todo.
+Tiempo real
+Más allá de lo acordado, sin cobrar
+Cortesía
+Cortesía: no cobrar esta entrega
+¿Hasta qué hora? (opcional)
+A la hora acordada, el conteo se detiene.
+Llegó la hora acordada:
+El conteo se detuvo. Lo que falta puedes entregarlo con calma.
+Seguir contando
+hasta
+Cómo contar el tiempo
+Por minuto
+Cada 15 minutos
+Horas completas
+Al cerrar va al más cercano: a veces a favor de la tienda, a veces del repartidor.`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -273,7 +288,22 @@ Code postal introuvable. Exemple : DT4 8NU
 Remis à la boutique
 à la boutique à
 Annuler
-La boutique a déjà tout.`],
+La boutique a déjà tout.
+Temps réel
+Au-delà de l’heure prévue, non facturé
+Offert
+Offert : ne pas compter cette livraison
+Jusqu’à quelle heure ? (facultatif)
+À l’heure prévue, le décompte s’arrête.
+C’est l’heure prévue :
+Le décompte est arrêté. Vous pouvez finir le reste tranquillement.
+Continuer
+jusqu’à
+Comment compter le temps
+À la minute
+Toutes les 15 minutes
+Heures pleines
+À la fin, on arrondit au plus proche : parfois en faveur de la boutique, parfois du livreur.`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -410,7 +440,22 @@ Postleitzahl nicht gefunden. Beispiel: DT4 8NU
 Schon abgegeben
 im Laden um
 Rückgängig
-Der Laden hat schon alles.`],
+Der Laden hat schon alles.
+Tatsächliche Zeit
+Über die Absprache hinaus, nicht berechnet
+Kostenlos
+Kostenlos: diese Lieferung nicht berechnen
+Bis wie viel Uhr? (optional)
+Zur vereinbarten Zeit stoppt die Zählung.
+Die vereinbarte Zeit ist da:
+Die Zählung ist gestoppt. Den Rest kannst du in Ruhe ausliefern.
+Weiterzählen
+bis
+So wird die Zeit gezählt
+Minutengenau
+Je 15 Minuten
+Volle Stunden
+Am Ende wird zum nächsten Wert gerundet: mal zugunsten des Ladens, mal des Fahrers.`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -547,7 +592,22 @@ Codice postale non trovato. Esempio: DT4 8NU
 Già consegnato
 al negozio alle
 Annulla
-Il negozio ha già tutto.`],
+Il negozio ha già tutto.
+Tempo effettivo
+Oltre l’orario concordato, non conteggiato
+Omaggio
+Omaggio: non conteggiare questa consegna
+Fino a che ora? (facoltativo)
+All’ora concordata il conteggio si ferma.
+È l’ora concordata:
+Il conteggio è fermo. Puoi finire il resto con calma.
+Continua
+fino alle
+Come contare il tempo
+Al minuto
+Ogni 15 minuti
+Ore intere
+Alla fine va al più vicino: a volte a favore del negozio, a volte del corriere.`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -684,7 +744,22 @@ Postcode niet gevonden. Voorbeeld: DT4 8NU
 Al afgegeven
 bij de winkel om
 Ongedaan maken
-De winkel heeft alles al.`],
+De winkel heeft alles al.
+Werkelijke tijd
+Na de afgesproken tijd, niet berekend
+Gratis
+Gratis: deze bezorging niet meetellen
+Tot hoe laat? (optioneel)
+Op de afgesproken tijd stopt de telling.
+De afgesproken tijd is er:
+De telling is gestopt. De rest kun je rustig afmaken.
+Doortellen
+tot
+Hoe tijd wordt geteld
+Per minuut
+Per 15 minuten
+Hele uren
+Aan het eind wordt afgerond op het dichtstbijzijnde: soms in het voordeel van de winkel, soms van de bezorger.`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -821,7 +896,22 @@ Nie znaleziono tego kodu pocztowego. Przykład: DT4 8NU
 Już oddane
 w sklepie o
 Cofnij
-Sklep ma już wszystko.`],
+Sklep ma już wszystko.
+Czas rzeczywisty
+Po umówionej godzinie, bez opłaty
+Gratis
+Gratis: nie licz tej dostawy
+Do której? (opcjonalnie)
+O umówionej godzinie licznik się zatrzymuje.
+Nadeszła umówiona godzina:
+Licznik stoi. Resztę możesz dowieźć spokojnie.
+Licz dalej
+do
+Jak liczyć czas
+Co do minuty
+Co 15 minut
+Pełne godziny
+Na koniec zaokrągla do najbliższej wartości: raz na korzyść sklepu, raz kierowcy.`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -958,7 +1048,22 @@ Nu am găsit acest cod poștal. Exemplu: DT4 8NU
 Am predat deja
 la magazin la
 Anulează
-Magazinul are deja tot.`],
+Magazinul are deja tot.
+Timp real
+Peste ora stabilită, neplătit
+Gratuit
+Gratuit: nu socoti această livrare
+Până la ce oră? (opțional)
+La ora stabilită, numărătoarea se oprește.
+A venit ora stabilită:
+Numărătoarea s-a oprit. Poți termina restul în liniște.
+Continuă
+până la
+Cum se socotește timpul
+La minut
+La 15 minute
+Ore întregi
+La final se rotunjește la cel mai apropiat: uneori în favoarea magazinului, alteori a șoferului.`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -1095,7 +1200,22 @@ Bu posta kodu bulunamadı. Örnek: DT4 8NU
 Dükkâna verdim
 dükkânda, saat
 Geri al
-Hepsi dükkânda.`],
+Hepsi dükkânda.
+Gerçek süre
+Anlaşılan saatten sonra, ücretsiz
+İkram
+İkram: bu teslimatı sayma
+Saat kaça kadar? (isteğe bağlı)
+Anlaşılan saatte sayım durur.
+Anlaşılan saat geldi:
+Sayım durdu. Kalanları acele etmeden bitirebilirsin.
+Saymaya devam
+bitiş
+Süre nasıl sayılır
+Dakika dakika
+15 dakikada bir
+Tam saat
+Sonunda en yakınına yuvarlanır: bazen dükkânın, bazen sürücünün lehine.`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1232,7 +1352,22 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 سلّمتها للمتجر
 في المتجر الساعة
 تراجع
-كل المبلغ لدى المتجر.`],
+كل المبلغ لدى المتجر.
+الوقت الفعلي
+بعد الوقت المتفق عليه، بلا أجر
+مجانًا
+مجانًا: لا تحتسب هذا التوصيل
+حتى أي ساعة؟ (اختياري)
+يتوقف العدّ في الوقت المتفق عليه.
+حان الوقت المتفق عليه:
+توقف العدّ. يمكنك إنهاء ما تبقى بهدوء.
+متابعة العدّ
+حتى
+كيف يُحتسب الوقت
+بالدقيقة
+كل 15 دقيقة
+ساعات كاملة
+في النهاية يُقرَّب إلى الأقرب: أحيانًا لصالح المتجر وأحيانًا لصالح السائق.`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1369,7 +1504,22 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 دکان کو دے دی
 دکان پر، وقت
 واپس لیں
-ساری رقم دکان کے پاس ہے۔`]
+ساری رقم دکان کے پاس ہے۔
+اصل وقت
+طے شدہ وقت کے بعد، بغیر معاوضہ
+بلا معاوضہ
+بلا معاوضہ: یہ ڈیلیوری شمار نہ کریں
+کب تک؟ (اختیاری)
+طے شدہ وقت پر گنتی رک جاتی ہے۔
+طے شدہ وقت ہو گیا:
+گنتی رک گئی ہے۔ باقی کام اطمینان سے مکمل کریں۔
+گنتی جاری رکھیں
+تک
+وقت کیسے گنا جائے
+منٹ کے حساب سے
+ہر 15 منٹ
+پورے گھنٹے
+آخر میں قریب ترین پر جاتا ہے: کبھی دکان کے حق میں، کبھی ڈرائیور کے۔`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);
