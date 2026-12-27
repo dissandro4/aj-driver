@@ -59,7 +59,8 @@ const turnos = () => Object.values(S.docs).filter(d => d.inicio).sort((a, b) => 
 const atual = () => turnos().find(t => !t.fim);
 const ordens = t => t.fim ? t.ordens || [] : Object.values(S.docs).filter(d => d.turno === t.id).sort((a, b) => a.criada - b.criada);
 const cfg = () => ({ porHora: LOJA.porHora, porOrdem: LOJA.porOrdem, porMilha: LOJA.porMilha || 0, unidade: LOJA.unidade || 'mi', ...S.docs.config });
-const estima = e => { const a = Rota.pos(LOJA.volta || LOJA.postcode), b = Rota.pos(e); return a && b ? Math.round(Rota.km(a, b) * 1.3 / 1.609344 * 10) / 10 : 0; };
+const saida = () => cfg().saida || LOJA.volta || LOJA.postcode;
+const estima = e => { const a = Rota.pos(saida()), b = Rota.pos(e); return a && b ? Math.round(Rota.km(a, b) * 1.3 / 1.609344 * 10) / 10 : 0; };
 // Dá número às ordens do turno aberto que ainda não têm.
 function numerar() {
   const t = atual(); if (!t) return; const os = ordens(t), sem = os.filter(o => !o.seq); if (!sem.length) return;
@@ -73,7 +74,10 @@ const botaoLingua = () => `<button class="t lg" data-a="linguas" aria-label="Lan
 const tarifa = c => [[c.porHora, 'por hora'], [c.porOrdem, 'por entrega'], [c.porMilha, c.unidade === 'km' ? 'por km' : 'por milha']].filter(x => x[0]).map(x => libras(x[0]) + ' ' + T(x[1])).join(' + ');
 const botoes = () => `<div class="two"><button data-a="fechos">${T('Fechamentos')}</button><button data-a="pagamento">${T('Pagamento')}</button></div>`;
 // De onde vem o ganho, linha por linha.
-const linhas = (t, r) => `${t.porHora ? `<div class="r"><span>${iso(C.duracao(r.min) + ' × ' + libras(t.porHora))}</span><b>${libras(r.tempo)}</b></div>` : ''}<div class="r"><span>${r.entregues} ${r.entregues === 1 ? T('ordem entregue') : T('ordens entregues')}${t.porOrdem ? ' ' + iso('× ' + libras(t.porOrdem)) : ''}</span><b>${libras(r.extra)}</b></div>${r.tentativas ? `<div class="r"><span>${r.tentativas} ${r.tentativas === 1 ? T('viagem sem entrega') : T('viagens sem entrega')}</span><b>${libras(r.viagem)}</b></div>` : ''}${t.porMilha ? `<div class="r"><span>${iso(r.km.toFixed(1) + ' ' + (t.unidade || 'mi') + ' × ' + libras(t.porMilha))}</span><b>${libras(r.percurso)}</b></div>` : ''}`;
+const uDe = t => t.unidade || 'mi', dMi = (t, o) => (o.est ? T('cerca de') + ' ' : '') + iso(C.dist(o.mi, uDe(t)).toFixed(1) + ' ' + uDe(t));
+// De que ordens veio o dinheiro da loja.
+const caixa = t => ordens(t).filter(o => o.recebido).sort((a, b) => a.seq - b.seq).map(o => `<div class="r s"><span>${o.seq ? cod(t, o) : esc(nomeOrdem(o))}</span><span>${libras(o.recebido)}</span></div>`).join('');
+const linhas = (t, r) => `${t.porHora ? `<div class="r"><span>${iso(C.duracao(r.min) + ' × ' + libras(t.porHora))}</span><b>${libras(r.tempo)}</b></div>` : ''}<div class="r"><span>${r.entregues} ${r.entregues === 1 ? T('ordem entregue') : T('ordens entregues')}${t.porOrdem ? ' ' + iso('× ' + libras(t.porOrdem)) : ''}</span><b>${libras(r.extra)}</b></div>${r.tentativas ? `<div class="r"><span>${r.tentativas} ${r.tentativas === 1 ? T('viagem sem entrega') : T('viagens sem entrega')}</span><b>${libras(r.viagem)}</b></div>` : ''}${t.porMilha ? `<div class="r"><span>${iso(r.km.toFixed(1) + ' ' + (t.unidade || 'mi') + ' × ' + libras(t.porMilha))}</span><b>${libras(r.percurso)}</b></div>` : r.km ? `<div class="r"><span>${T('Distância, só ida')}</span><span>${ordens(t).some(o => o.est) ? T('cerca de') + ' ' : ''}${iso(r.km.toFixed(1) + ' ' + uDe(t))}</span></div>` : ''}`;
 function inicio() {
   const h = turnos();
   return `<div class="r" style="align-items:flex-start"><div class="r" style="justify-content:flex-start"><img class="logo" src="${LOGO}" alt=""><div><h1>${esc(LOJA.nome)}</h1><small>${T('App do driver')}</small></div></div>${botaoLingua()}</div>
@@ -100,15 +104,15 @@ function cartao(t, o, n, vez) {
   <button class="${vez && o.saida ? 'p ' : ''}m" data-a="entregar" data-id="${e}">${T('Entregue')}</button></div>`;
 }
 function turno(t) {
-  const os = ordens(t), r = C.resumo(t, os, Date.now()), fila = Rota.ordenar(os.filter(o => o.estado === 'aberta'), os, LOJA.volta || LOJA.postcode), fim = os.filter(o => o.estado !== 'aberta').reverse();
+  const os = ordens(t), r = C.resumo(t, os, Date.now()), fila = Rota.ordenar(os.filter(o => o.estado === 'aberta'), os, saida()), fim = os.filter(o => o.estado !== 'aberta').reverse();
   return `<div class="r"><div class="r" style="justify-content:flex-start"><img class="logo" style="width:44px;height:44px;border-radius:12px" src="${LOGO}" alt=""><b>${T('Turno desde')} ${hm(t.inicio)}</b></div><div class="r" style="gap:2px"><button class="t" data-a="hora">${T('Mudar hora')}</button>${botaoLingua()}</div></div>
   <div class="g"><small>${T('Seu ganho')}</small><div class="big" id="gan">${libras(r.ganho)}</div><div class="cta" id="cta">${linhas(t, r)}</div>
-  <div class="r cx"><small>${T('Da loja, com você:')}</small><b>${libras(r.loja)}</b></div></div>
+  ${r.loja ? `<div class="cta cx"><div class="r"><span>${T('Dinheiro dos clientes')}</span><b>${libras(r.loja)}</b></div>${caixa(t)}<p class="s">${T('Entregue à loja. Não faz parte do seu ganho.')}</p></div>` : ''}</div>
   ${aviso ? `<div class="w" role="status">${esc(aviso)}</div>` : ''}
   <button class="${fila.length ? '' : 'p '}m" data-a="coletar">${T('Coletar ordens')}</button>
   ${fila.length > 1 ? `<a class="b m" target="_blank" rel="noopener" data-a="sairtodas" href="${esc(C.varias(fila.map(o => o.endereco)))}">${T('Rota com')} ${fila.length > 4 ? T('as primeiras') + ' 4' : fila.length} ${T('ordens')}</a><p class="s" style="text-align:center">${T('Na sequência do caminho mais curto.')}</p>` : ''}
   ${fila.map((o, i) => cartao(t, o, fila.length > 1 ? i + 1 : 0, !i)).join('')}
-  ${fim.length ? `<h2>${T('Concluídas')}</h2><div class="g">${fim.map(o => `<div class="li r"><div><b>${o.seq ? cod(t, o) : esc(nomeOrdem(o))}</b><br><small>${o.seq ? esc(nomeOrdem(o)) + ', ' : ''}${o.estado === 'falhou' ? T('Não entregue') : T('Entregue às') + ' ' + hm(o.entregue)}${o.recebido ? ', ' + T('recebeu') + ' ' + libras(o.recebido) : ''}</small></div><div class="r" style="gap:0">${o.foto ? `<button class="t" data-a="foto" data-id="${esc(o.id)}">${T('Foto')}</button>` : ''}<button class="t" data-a="editar" data-id="${esc(o.id)}">${T('Editar')}</button></div></div>`).join('')}</div>` : ''}
+  ${fim.length ? `<h2>${T('Concluídas')}</h2><div class="g">${fim.map(o => `<div class="li r"><div><b>${o.seq ? cod(t, o) : esc(nomeOrdem(o))}</b><br><small>${o.seq ? esc(nomeOrdem(o)) + ', ' : ''}${o.estado === 'falhou' ? T('Não entregue') : T('Entregue às') + ' ' + hm(o.entregue)}${o.recebido ? ', ' + T('recebeu') + ' ' + libras(o.recebido) : ''}${o.mi ? ', ' + dMi(t, o) : ''}</small></div><div class="r" style="gap:0">${o.foto ? `<button class="t" data-a="foto" data-id="${esc(o.id)}">${T('Foto')}</button>` : ''}<button class="t" data-a="editar" data-id="${esc(o.id)}">${T('Editar')}</button></div></div>`).join('')}</div>` : ''}
   <button class="m" style="margin-top:28px" data-a="fechar">${T('Fechar turno')}</button>${botoes()}
   <p class="s" style="text-align:center;margin-top:16px" id="sync">${textoSync()}</p>`;
 }
@@ -156,7 +160,7 @@ function folhaFechar(t) {
   <button class="p m">${T('Fechar turno')}</button>`}`, 'fechar');
 }
 const quadro = (t, fim) => { const r = C.resumo({ ...t, fim }, ordens(t)); return `<div class="g">${linhas(t, r)}<div class="r m"><b>${T('Seu ganho')}</b><span class="mid">${libras(r.ganho)}</span></div></div>
-  <div class="g"><div class="r"><b>${T('Entregar à loja')}</b><span class="mid">${libras(r.loja)}</span></div>${r.falta ? `<p class="s">${T('Faltou receber dos clientes:')} ${libras(r.falta)}</p>` : ''}</div>`; };
+  <div class="g"><div class="r"><b>${T('Entregar à loja')}</b><span class="mid">${libras(r.loja)}</span></div>${caixa(t)}${r.falta ? `<p class="s">${T('Faltou receber dos clientes:')} ${libras(r.falta)}</p>` : ''}</div>`; };
 function folhaVer(t) {
   abrirFolha(`<div class="r"><h1 style="font-size:26px">${new Date(t.inicio).toLocaleDateString(LOCAL(), { day: 'numeric', month: 'long' })}</h1><button type="button" class="t" data-a="x">${T('Fechar')}</button></div><p class="s">${iso(hm(t.inicio) + ' – ' + hm(t.fim))}</p>${quadro(t, t.fim)}
   ${ordens(t).some(o => o.foto) ? `<h2>${T('Fotos das entregas')}</h2><p class="s">${T('Apagadas sozinhas depois de')} ${LOJA.fotoDias} ${T('dias.')}</p><div id="fts"></div>` : ''}
@@ -222,6 +226,7 @@ function folhaPagamento() {
   ${campo('ph', cap(T('por hora')), c.porHora)}${campo('po', cap(T('por entrega')), c.porOrdem)}
   <div class="two">${[['mi', 'Milhas'], ['km', 'Quilômetros']].map(x => `<label class="c un"><input type="radio" name="un" value="${x[0]}" ${u === x[0] ? 'checked' : ''}>${T(x[1])}</label>`).join('')}</div>
   ${campo('pm', `<span id="pmn">${cap(T(u === 'km' ? 'por km' : 'por milha'))}</span>`, c.porMilha)}
+  <label class="f">${T('De onde você sai')}<textarea id="sa" rows="2" autocomplete="off">${esc(saida())}</textarea><small>${T('As distâncias contam a partir daqui.')}</small></label>
   <p class="s">${T('Vale para este turno e os próximos. Turnos fechados não mudam.')}</p><button class="p m">${T('Salvar')}</button>`, 'pagamento');
 }
 function folhaFechos(tipo = 'dia') {
@@ -247,7 +252,7 @@ const A = {
   nova() { folhaOrdem({ tipo: 'loja' }); },
   editar(id) { folhaOrdem(doc(id)); },
   sair(id) { const o = doc(id); if (o && !o.saida) { guardar({ ...o, saida: Date.now() }); setTimeout(desenhar, 300); } },
-  sairtodas() { const os = ordens(atual()); Rota.ordenar(os.filter(o => o.estado === 'aberta'), os, LOJA.volta || LOJA.postcode).slice(0, 4).filter(o => !o.saida).forEach(({ semPosicao, km, ...o }) => guardar({ ...o, saida: Date.now() })); setTimeout(desenhar, 300); },
+  sairtodas() { const os = ordens(atual()); Rota.ordenar(os.filter(o => o.estado === 'aberta'), os, saida()).slice(0, 4).filter(o => !o.saida).forEach(({ semPosicao, km, ...o }) => guardar({ ...o, saida: Date.now() })); setTimeout(desenhar, 300); },
   foto(id) { abrirFolha(`<div class="r"><h1 style="font-size:26px">${T('Foto da entrega')}</h1><button type="button" class="t" data-a="x">${T('Fechar')}</button></div><div id="fts"></div>`, 'ver'); mostrar(id, '#fts'); },
   contatou(id) { const o = doc(id); if (o) { guardar({ ...o, contatos: [...(o.contatos || []), Date.now()].slice(-10) }); setTimeout(desenhar, 300); } },
   entregar(id) { folhaEntrega(doc(id)); },
@@ -266,7 +271,10 @@ const F = {
   coleta() { return 0; },
   pagamento() {
     const v = ['ph', 'po', 'pm'].map(i => C.pence(val(i))); if (v.includes(null)) return erro(T('Este número não está certo. Exemplo: 1.50'));
-    const c = { porHora: v[0], porOrdem: v[1], porMilha: v[2], unidade: $('[name=un]:checked').value }; guardar({ id: 'config', ...c }); if (atual()) guardar({ ...atual(), ...c }); return 1;
+    const c = { porHora: v[0], porOrdem: v[1], porMilha: v[2], unidade: $('[name=un]:checked').value }, sa = val('sa') || LOJA.volta || LOJA.postcode;
+    if (!Rota.pos(sa)) return erro(T('Não achei este código postal. Exemplo: DT4 8NU'));
+    const mudou = sa !== saida(); guardar({ id: 'config', ...c, saida: sa });
+    if (atual()) { guardar({ ...atual(), ...c }); if (mudou) for (const o of ordens(atual()).filter(o => o.est)) guardar({ ...o, mi: estima(o.endereco) }); } return 1;
   },
   hora() { const h = C.hora(val('hn'), new Date()); if (!h) return erro(T('Escolha uma hora.')); guardar({ ...atual(), inicio: h }); return 1; },
   ordem() {

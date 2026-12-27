@@ -42,7 +42,6 @@ const TEXTOS_EN = {
   "Turnos anteriores": "Past shifts",
   "Já está paga. Não há dinheiro a receber.": "Already paid. Nothing to collect.",
   "Mudar hora": "Change time",
-  "Da loja, com você:": "Shop cash with you:",
   "Digitar uma ordem": "Type an order",
   "Concluídas": "Done",
   "Cancelar": "Cancel",
@@ -127,6 +126,12 @@ const TEXTOS_EN = {
   "Ligar": "Call",
   "Mensagem": "Message",
   "Contato às": "Contacted at",
-  "Copiar número": "Copy number"
+  "Copiar número": "Copy number",
+  "Dinheiro dos clientes": "Customers' cash",
+  "Entregue à loja. Não faz parte do seu ganho.": "Give it to the shop. It is not part of your pay.",
+  "Distância, só ida": "Distance, one way",
+  "De onde você sai": "Where you start from",
+  "As distâncias contam a partir daqui.": "Distances are counted from here.",
+  "Não achei este código postal. Exemplo: DT4 8NU": "I could not find this postcode. Example: DT4 8NU"
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;

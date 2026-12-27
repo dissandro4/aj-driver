@@ -51,8 +51,8 @@ const Contas = {
   waze: e => 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent(e),
   varias(l) { const v = l.slice(0, 4), f = v.pop(); return Contas.google(f) + '&waypoints=' + encodeURIComponent(v.join('|')); },
   // Ao fechar o turno só ficam números: nada que identifique o cliente.
-  limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto, seq, mi, contatos }) =>
-    ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, seq, mi, contatos, ...(foto ? { foto } : {}) }),
+  limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto, seq, mi, est, contatos }) =>
+    ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, seq, mi, est, contatos, ...(foto ? { foto } : {}) }),
   // Uma ou várias etiquetas; a mesma ordem lida duas vezes entra uma só.
   lerVarias(txt) {
     const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); let j; try { j = JSON.parse(txt.slice(a, b + 1)); } catch { return []; }

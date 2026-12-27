@@ -42,7 +42,6 @@ Empezar turno
 Turnos anteriores
 Ya está pagado. No hay nada que cobrar.
 Cambiar hora
-De la tienda, contigo:
 Escribir un pedido
 Terminados
 Cancelar
@@ -127,7 +126,13 @@ Este número no es correcto. Ejemplo: 1.50
 Llamar
 Mensaje
 Contacto a las
-Copiar número`],
+Copiar número
+Dinero de los clientes
+Entrégalo a la tienda. No es parte de tu ganancia.
+Distancia, solo ida
+Desde dónde sales
+Las distancias se cuentan desde aquí.
+No encontré este código postal. Ejemplo: DT4 8NU`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -170,7 +175,6 @@ Commencer le service
 Services précédents
 Déjà payée. Rien à encaisser.
 Changer l'heure
-À la boutique, avec vous :
 Saisir une commande
 Terminées
 Annuler
@@ -255,7 +259,13 @@ Ce nombre n'est pas correct. Exemple : 1.50
 Appeler
 Message
 Contacté à
-Copier le numéro`],
+Copier le numéro
+Argent des clients
+À remettre à la boutique. Ne fait pas partie de votre gain.
+Distance, aller simple
+Votre point de départ
+Les distances sont comptées à partir d'ici.
+Code postal introuvable. Exemple : DT4 8NU`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -298,7 +308,6 @@ Schicht starten
 Frühere Schichten
 Schon bezahlt. Nichts zu kassieren.
 Zeit ändern
-Geld des Ladens bei Ihnen:
 Bestellung eintippen
 Erledigt
 Abbrechen
@@ -383,7 +392,13 @@ Diese Zahl stimmt nicht. Beispiel: 1.50
 Anrufen
 Nachricht
 Kontaktiert um
-Nummer kopieren`],
+Nummer kopieren
+Geld der Kunden
+Bitte im Laden abgeben. Gehört nicht zu Ihrem Lohn.
+Entfernung, einfache Fahrt
+Ihr Startpunkt
+Entfernungen werden ab hier gerechnet.
+Postleitzahl nicht gefunden. Beispiel: DT4 8NU`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -426,7 +441,6 @@ Inizia turno
 Turni precedenti
 Già pagato. Niente da incassare.
 Cambia ora
-Del negozio, con te:
 Scrivi un ordine
 Completati
 Annulla
@@ -511,7 +525,13 @@ Questo numero non è corretto. Esempio: 1.50
 Chiama
 Messaggio
 Contattato alle
-Copia numero`],
+Copia numero
+Soldi dei clienti
+Da consegnare al negozio. Non fa parte della tua paga.
+Distanza, solo andata
+Da dove parti
+Le distanze si contano da qui.
+Codice postale non trovato. Esempio: DT4 8NU`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -554,7 +574,6 @@ Dienst starten
 Eerdere diensten
 Al betaald. Niets te innen.
 Tijd wijzigen
-Geld van de winkel bij u:
 Bestelling typen
 Klaar
 Annuleren
@@ -639,7 +658,13 @@ Dit getal klopt niet. Voorbeeld: 1.50
 Bellen
 Bericht
 Contact om
-Nummer kopiëren`],
+Nummer kopiëren
+Geld van klanten
+Geef het aan de winkel. Het hoort niet bij je loon.
+Afstand, enkele reis
+Waar je vertrekt
+Afstanden worden vanaf hier gerekend.
+Postcode niet gevonden. Voorbeeld: DT4 8NU`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -682,7 +707,6 @@ Rozpocznij zmianę
 Poprzednie zmiany
 Już zapłacone. Nic do pobrania.
 Zmień godzinę
-Pieniądze sklepu u Ciebie:
 Wpisz zamówienie
 Zakończone
 Anuluj
@@ -767,7 +791,13 @@ Ta liczba jest nieprawidłowa. Przykład: 1.50
 Zadzwoń
 Wiadomość
 Kontakt o
-Skopiuj numer`],
+Skopiuj numer
+Pieniądze klientów
+Oddaj je sklepowi. Nie są częścią Twojego zarobku.
+Odległość, w jedną stronę
+Skąd wyruszasz
+Odległości liczone są stąd.
+Nie znaleziono tego kodu pocztowego. Przykład: DT4 8NU`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -810,7 +840,6 @@ Aplicația șoferului
 Ture anterioare
 Deja plătită. Nimic de încasat.
 Schimbă ora
-Banii magazinului la tine:
 Scrie o comandă
 Încheiate
 Anulează
@@ -895,7 +924,13 @@ Numărul nu este corect. Exemplu: 1.50
 Sună
 Mesaj
 Contactat la
-Copiază numărul`],
+Copiază numărul
+Banii clienților
+Predă-i magazinului. Nu fac parte din câștigul tău.
+Distanță, doar dus
+De unde pleci
+Distanțele se calculează de aici.
+Nu am găsit acest cod poștal. Exemplu: DT4 8NU`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -938,7 +973,6 @@ Vardiyayı başlat
 Geçmiş vardiyalar
 Ödenmiş. Alınacak para yok.
 Saati değiştir
-Sizdeki dükkân parası:
 Siparişi elle yaz
 Tamamlanan
 İptal
@@ -1023,7 +1057,13 @@ Bu sayı doğru değil. Örnek: 1.50
 Ara
 Mesaj
 Arama saati:
-Numarayı kopyala`],
+Numarayı kopyala
+Müşterilerin parası
+Dükkâna teslim edin. Kazancınıza dahil değildir.
+Mesafe, tek yön
+Nereden çıkıyorsunuz
+Mesafeler buradan hesaplanır.
+Bu posta kodu bulunamadı. Örnek: DT4 8NU`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1066,7 +1106,6 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 المناوبات السابقة
 مدفوع مسبقًا. لا يوجد ما تحصّله.
 تغيير الوقت
-نقد المتجر الذي معك:
 اكتب طلبًا
 المكتملة
 إلغاء
@@ -1151,7 +1190,13 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 اتصل
 رسالة
 تم التواصل الساعة
-انسخ الرقم`],
+انسخ الرقم
+نقود الزبائن
+سلّمها إلى المتجر. ليست جزءًا من أجرك.
+المسافة، ذهابًا فقط
+من أين تنطلق
+تُحسب المسافات من هنا.
+لم أجد هذا الرمز البريدي. مثال: DT4 8NU`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1194,7 +1239,6 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 پچھلی شفٹیں
 پہلے سے ادا شدہ۔ کچھ وصول نہیں کرنا۔
 وقت بدلیں
-دکان کی رقم آپ کے پاس:
 آرڈر خود لکھیں
 مکمل
 منسوخ
@@ -1279,7 +1323,13 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 کال کریں
 پیغام
 رابطہ کیا گیا:
-نمبر کاپی کریں`]
+نمبر کاپی کریں
+گاہکوں کی رقم
+یہ دکان کو دیں۔ یہ آپ کی کمائی کا حصہ نہیں۔
+فاصلہ، صرف جانے کا
+آپ کہاں سے نکلتے ہیں
+فاصلے یہاں سے گنے جاتے ہیں۔
+یہ پوسٹ کوڈ نہیں ملا۔ مثال: DT4 8NU`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);
