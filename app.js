@@ -4,7 +4,11 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const hm = t => t ? new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
 const novo = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 let lang = 'en'; try { lang = localStorage.getItem('aj-lang') || 'en'; } catch {}
-const T = s => lang === 'en' ? TEXTOS_EN[s] || s : s;
+if (!LINGUAS_APP[lang]) lang = 'en';
+const T = s => LINGUAS_APP[lang].t[s] || s, rtl = () => lang === 'ar' || lang === 'ur';
+const iso = s => rtl() ? '\u2066' + s + '\u2069' : s; // números e horas não se invertem em árabe e urdu
+const libras = v => iso(C.libras(v));
+const LOCAL = () => ({ en: 'en-GB', pt: 'pt-BR', ar: 'ar-u-nu-latn', ur: 'ur-u-nu-latn' })[lang] || lang;
 const CH = LOJA.chave || 'aj-driver-v1', LOGO = esc(LOJA.logo || 'icone.svg');
 let S = { docs: {}, sujo: {}, apagar: {}, rascunho: null }, local = true, sample = null, nuvem = null, estado = 'local', lendo = false, aviso = '';
 try { S = { ...S, ...JSON.parse(localStorage.getItem(CH) || '{}') }; } catch { local = false; }
@@ -57,16 +61,16 @@ const ordens = t => t.fim ? t.ordens || [] : Object.values(S.docs).filter(d => d
 const nomeOrdem = o => (o.tipo === 'loja' ? T('Loja') : T('Plataforma')) + (o.numero ? T(' nº ') + o.numero : '');
 
 // ---- telas ----
-const botaoLingua = () => `<button class="t" style="margin:auto" data-a="lingua">${lang === 'en' ? 'Português' : 'English'}</button>`;
+const botaoLingua = () => `<button class="t lg" data-a="linguas" aria-label="Language">${lang.toUpperCase()}</button>`;
 const foto = () => sample ? `<input type="file" id="foto" accept="image/*" ${lendo ? 'disabled' : ''}><label for="foto" class="b p m">${lendo ? T('Lendo a etiqueta…') : T('Foto da etiqueta')}</label>` : '';
 function inicio() {
   const h = turnos();
-  return `<div class="r" style="justify-content:flex-start"><img class="logo" src="${LOGO}" alt=""><div><h1>${esc(LOJA.nome)}</h1><small>${T('App do driver')}</small></div></div>
+  return `<div class="r" style="align-items:flex-start"><div class="r" style="justify-content:flex-start"><img class="logo" src="${LOGO}" alt=""><div><h1>${esc(LOJA.nome)}</h1><small>${T('App do driver')}</small></div></div>${botaoLingua()}</div>
   <div class="g"><label class="f" style="margin:0">${T('Início do turno')}<input type="time" id="hi" value="${hm(Date.now())}"></label>
-  <p class="s">${C.libras(LOJA.porHora)} ${T('por hora, mais')} ${C.libras(LOJA.porOrdem)} ${T('por ordem entregue.')}</p>
+  <p class="s">${libras(LOJA.porHora)} ${T('por hora, mais')} ${libras(LOJA.porOrdem)} ${T('por ordem entregue.')}</p>
   <button class="p m" data-a="abrir">${T('Começar turno')}</button></div>
-  ${h.length ? `<h2>${T('Turnos anteriores')}</h2><div class="g">${h.slice(0, 30).map(t => { const r = C.resumo(t, ordens(t)); return `<div class="li r"><div><b>${new Date(t.inicio).toLocaleDateString(lang === 'en' ? 'en-GB' : 'pt-BR', { weekday: 'short', day: 'numeric', month: 'short' })}</b><br><small>${C.duracao(r.min)}, ${r.entregues} ${T('ordens')}</small></div><div class="r"><b>${C.libras(r.ganho)}</b><button class="t" data-a="ver" data-id="${t.id}">${T('Ver')}</button></div></div>`; }).join('')}</div>` : ''}
-  <p class="s" style="text-align:center;margin-top:20px" id="sync">${textoSync()}</p>${botaoLingua()}`;
+  ${h.length ? `<h2>${T('Turnos anteriores')}</h2><div class="g">${h.slice(0, 30).map(t => { const r = C.resumo(t, ordens(t)); return `<div class="li r"><div><b>${new Date(t.inicio).toLocaleDateString(LOCAL(), { weekday: 'short', day: 'numeric', month: 'short' })}</b><br><small>${iso(C.duracao(r.min))}, ${r.entregues} ${T('ordens')}</small></div><div class="r"><b>${libras(r.ganho)}</b><button class="t" data-a="ver" data-id="${t.id}">${T('Ver')}</button></div></div>`; }).join('')}</div>` : ''}
+  <p class="s" style="text-align:center;margin-top:20px" id="sync">${textoSync()}</p>`;
 }
 function cartao(o) {
   const e = esc(o.id);
@@ -74,24 +78,24 @@ function cartao(o) {
   <div class="ad">${esc(o.endereco)}</div>
   ${o.telefone ? `<p><a href="tel:${esc(o.telefone.replace(/ /g, ''))}" style="color:var(--t)">${esc(o.telefone)}</a></p>` : ''}
   ${o.codigo ? `<p class="s">${T('Código para ligar:')} <b style="color:var(--t)">${esc(o.codigo)}</b></p>` : ''}
-  <div class="r"><span class="s">${o.cobrar ? T('Receber para a loja') : T('Já está paga')}${o.alcool ? ', ' + T('tem álcool') : ''}</span>${o.cobrar ? `<span class="mid">${C.libras(o.cobrar)}</span>` : ''}</div>
+  <div class="r"><span class="s">${o.cobrar ? T('Receber para a loja') : T('Já está paga')}${o.alcool ? ', ' + T('tem álcool') : ''}</span>${o.cobrar ? `<span class="mid">${libras(o.cobrar)}</span>` : ''}</div>
   <div class="two"><a class="b" target="_blank" rel="noopener" data-a="sair" data-id="${e}" href="${esc(C.google(o.endereco))}">Google Maps</a><a class="b" target="_blank" rel="noopener" data-a="sair" data-id="${e}" href="${esc(C.waze(o.endereco))}">Waze</a></div>
   <button class="p m" data-a="entregar" data-id="${e}">${T('Entregue')}</button></div>`;
 }
 function turno(t) {
   const os = ordens(t), r = C.resumo(t, os, Date.now()), fila = os.filter(o => o.estado === 'aberta'), fim = os.filter(o => o.estado !== 'aberta').reverse();
-  return `<div class="r"><div class="r" style="justify-content:flex-start"><img class="logo" style="width:44px;height:44px;border-radius:12px" src="${LOGO}" alt=""><b>${T('Turno desde')} ${hm(t.inicio)}</b></div><button class="t" data-a="hora">${T('Mudar hora')}</button></div>
-  <div class="g"><div class="r"><small>${T('Seu ganho')}</small><small id="dur">${C.duracao(r.min)}</small></div><div class="big" id="gan">${C.libras(r.ganho)}</div>
-  <div class="r"><small>${r.entregues} ${r.entregues === 1 ? T('ordem entregue') : T('ordens entregues')}</small><small>${T('Da loja, com você:')} <b style="color:var(--t)">${C.libras(r.loja)}</b></small></div></div>
+  return `<div class="r"><div class="r" style="justify-content:flex-start"><img class="logo" style="width:44px;height:44px;border-radius:12px" src="${LOGO}" alt=""><b>${T('Turno desde')} ${hm(t.inicio)}</b></div><div class="r" style="gap:2px"><button class="t" data-a="hora">${T('Mudar hora')}</button>${botaoLingua()}</div></div>
+  <div class="g"><div class="r"><small>${T('Seu ganho')}</small><small id="dur">${iso(C.duracao(r.min))}</small></div><div class="big" id="gan">${libras(r.ganho)}</div>
+  <div class="r"><small>${r.entregues} ${r.entregues === 1 ? T('ordem entregue') : T('ordens entregues')}</small><small>${T('Da loja, com você:')} <b style="color:var(--t)">${libras(r.loja)}</b></small></div></div>
   ${aviso ? `<div class="w" role="status">${esc(aviso)}</div>` : ''}
   ${foto()}<button class="m ${sample ? '' : 'p'}" data-a="nova">${T('Digitar uma ordem')}</button>
   ${fila.length > 1 ? `<a class="b m" target="_blank" rel="noopener" data-a="sairtodas" href="${esc(C.varias(fila.map(o => o.endereco)))}">${T('Rota com')} ${fila.length > 4 ? T('as primeiras') + ' 4' : fila.length} ${T('ordens')}</a>` : ''}
   ${fila.map(cartao).join('')}
-  ${fim.length ? `<h2>${T('Concluídas')}</h2><div class="g">${fim.map(o => `<div class="li r"><div><b>${esc(nomeOrdem(o))}</b><br><small>${o.estado === 'falhou' ? T('Não entregue') : T('Entregue às') + ' ' + hm(o.entregue)}${o.recebido ? ', ' + T('recebeu') + ' ' + C.libras(o.recebido) : ''}</small></div><div class="r" style="gap:0">${o.foto ? `<button class="t" data-a="foto" data-id="${esc(o.id)}">${T('Foto')}</button>` : ''}<button class="t" data-a="editar" data-id="${esc(o.id)}">${T('Editar')}</button></div></div>`).join('')}</div>` : ''}
+  ${fim.length ? `<h2>${T('Concluídas')}</h2><div class="g">${fim.map(o => `<div class="li r"><div><b>${esc(nomeOrdem(o))}</b><br><small>${o.estado === 'falhou' ? T('Não entregue') : T('Entregue às') + ' ' + hm(o.entregue)}${o.recebido ? ', ' + T('recebeu') + ' ' + libras(o.recebido) : ''}</small></div><div class="r" style="gap:0">${o.foto ? `<button class="t" data-a="foto" data-id="${esc(o.id)}">${T('Foto')}</button>` : ''}<button class="t" data-a="editar" data-id="${esc(o.id)}">${T('Editar')}</button></div></div>`).join('')}</div>` : ''}
   <button class="m" style="margin-top:28px" data-a="fechar">${T('Fechar turno')}</button>
-  <p class="s" style="text-align:center;margin-top:16px" id="sync">${textoSync()}</p>${botaoLingua()}`;
+  <p class="s" style="text-align:center;margin-top:16px" id="sync">${textoSync()}</p>`;
 }
-function desenhar() { document.documentElement.lang = lang === 'en' ? 'en-GB' : 'pt-BR'; const t = atual(); app.innerHTML = t ? turno(t) : inicio(); }
+function desenhar() { document.documentElement.lang = lang; document.documentElement.dir = rtl() ? 'rtl' : 'ltr'; const t = atual(); app.innerHTML = t ? turno(t) : inicio(); }
 
 // ---- folhas ----
 let volta = null;
@@ -118,7 +122,7 @@ let prova = null;
 function folhaEntrega(o) {
   prova = null;
   abrirFolha(`${cab(T('Confirmar entrega'))}<div class="ad">${esc(o.endereco)}</div>
-  ${o.cobrar ? `<label class="f">${T('Quanto recebeu para a loja, em £')}<input id="re" inputmode="decimal" value="${(o.cobrar / 100).toFixed(2)}"></label><p class="s">${T('Total da ordem:')} ${C.libras(o.cobrar)}</p>` : `<p class="s">${T('Já está paga. Não há dinheiro a receber.')}</p>`}
+  ${o.cobrar ? `<label class="f">${T('Quanto recebeu para a loja, em £')}<input id="re" inputmode="decimal" value="${(o.cobrar / 100).toFixed(2)}"></label><p class="s">${T('Total da ordem:')} ${libras(o.cobrar)}</p>` : `<p class="s">${T('Já está paga. Não há dinheiro a receber.')}</p>`}
   ${o.alcool ? `<label class="c"><input type="checkbox" id="id">${T('Conferi a idade do cliente')}</label>` : ''}
   ${LOJA.foto ? `<input type="file" id="pf" accept="image/*" capture="environment"><label for="pf" class="b m" id="pl2">${T('Foto da entrega (opcional)')}</label><div id="pv"></div>` : ''}
   <input type="hidden" id="oid" value="${esc(o.id)}"><button class="p m">${T('Confirmar entrega')}</button>`, 'entrega');
@@ -130,10 +134,10 @@ function folhaFechar(t) {
   <p class="s">${T('Ao fechar, endereços e telefones dos clientes são apagados. Ficam só horas e valores.')}</p>
   <button class="p m">${T('Fechar turno')}</button>`}`, 'fechar');
 }
-const quadro = (t, fim) => { const r = C.resumo({ ...t, fim }, ordens(t)); return `<div class="g"><div class="r"><span>${C.duracao(r.min)} × ${C.libras(t.porHora)}</span><b>${C.libras(r.tempo)}</b></div><div class="r"><span>${r.entregues} ${T('ordens')} × ${C.libras(t.porOrdem)}</span><b>${C.libras(r.extra)}</b></div>${r.tentativas ? `<div class="r"><span>${r.tentativas} ${r.tentativas === 1 ? T('viagem sem entrega') : T('viagens sem entrega')}</span><b>${C.libras(r.viagem)}</b></div>` : ''}<div class="r m"><b>${T('Seu ganho')}</b><span class="mid">${C.libras(r.ganho)}</span></div></div>
-  <div class="g"><div class="r"><b>${T('Entregar à loja')}</b><span class="mid">${C.libras(r.loja)}</span></div>${r.falta ? `<p class="s">${T('Faltou receber dos clientes:')} ${C.libras(r.falta)}</p>` : ''}</div>`; };
+const quadro = (t, fim) => { const r = C.resumo({ ...t, fim }, ordens(t)); return `<div class="g"><div class="r"><span>${iso(C.duracao(r.min) + ' × ' + libras(t.porHora))}</span><b>${libras(r.tempo)}</b></div><div class="r"><span>${r.entregues} ${T('ordens')} × ${libras(t.porOrdem)}</span><b>${libras(r.extra)}</b></div>${r.tentativas ? `<div class="r"><span>${r.tentativas} ${r.tentativas === 1 ? T('viagem sem entrega') : T('viagens sem entrega')}</span><b>${libras(r.viagem)}</b></div>` : ''}<div class="r m"><b>${T('Seu ganho')}</b><span class="mid">${libras(r.ganho)}</span></div></div>
+  <div class="g"><div class="r"><b>${T('Entregar à loja')}</b><span class="mid">${libras(r.loja)}</span></div>${r.falta ? `<p class="s">${T('Faltou receber dos clientes:')} ${libras(r.falta)}</p>` : ''}</div>`; };
 function folhaVer(t) {
-  abrirFolha(`<div class="r"><h1 style="font-size:26px">${new Date(t.inicio).toLocaleDateString(lang === 'en' ? 'en-GB' : 'pt-BR', { day: 'numeric', month: 'long' })}</h1><button type="button" class="t" data-a="x">${T('Fechar')}</button></div><p class="s">${hm(t.inicio)} – ${hm(t.fim)}</p>${quadro(t, t.fim)}
+  abrirFolha(`<div class="r"><h1 style="font-size:26px">${new Date(t.inicio).toLocaleDateString(LOCAL(), { day: 'numeric', month: 'long' })}</h1><button type="button" class="t" data-a="x">${T('Fechar')}</button></div><p class="s">${iso(hm(t.inicio) + ' – ' + hm(t.fim))}</p>${quadro(t, t.fim)}
   ${ordens(t).some(o => o.foto) ? `<h2>${T('Fotos das entregas')}</h2><p class="s">${T('Apagadas sozinhas depois de')} ${LOJA.fotoDias} ${T('dias.')}</p><div id="fts"></div>` : ''}
   <button type="button" class="p m" data-a="copiar" data-id="${t.id}">${T('Copiar resumo para o dono')}</button><button type="button" class="m" data-a="retomar" data-id="${t.id}">${T('Reabrir este turno')}</button>`, 'ver');
   ordens(t).filter(o => o.foto).forEach(o => mostrar(o.id, '#fts'));
@@ -187,7 +191,8 @@ const A = {
   ver(id) { folhaVer(doc(id)); },
   retomar(id) { if (atual()) return erro(T('Feche o turno atual primeiro.')); const { ordens: os = [], fim, ...t } = doc(id); guardar(t); os.forEach(o => guardar({ endereco: '', telefone: '', ...o, turno: id })); fecharFolha(); desenhar(); },
   async copiar(id, b) { try { await navigator.clipboard.writeText(textoResumo(doc(id))); b.textContent = T('Copiado'); } catch { erro(textoResumo(doc(id))); $('#erro').style.whiteSpace = 'pre-wrap'; } },
-  lingua() { lang = lang === 'en' ? 'pt' : 'en'; try { localStorage.setItem('aj-lang', lang); } catch {} desenhar(); },
+  linguas() { abrirFolha(`<div class="r"><h1 style="font-size:26px">${LINGUAS_APP[lang].nome}</h1><button type="button" class="t" data-a="x">${T('Fechar')}</button></div><div class="lgs">${Object.entries(LINGUAS_APP).map(([k, v]) => `<button type="button" data-a="lingua" data-id="${k}" lang="${k}" aria-current="${k === lang}"><b>${k.toUpperCase()}</b><span>${v.nome}</span></button>`).join('')}</div>`, 'ver'); },
+  lingua(k) { lang = LINGUAS_APP[k] ? k : 'en'; try { localStorage.setItem('aj-lang', lang); } catch {} fecharFolha(); desenhar(); },
   x: fecharFolha
 };
 const F = {
@@ -226,7 +231,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'en') delete sheet.dataset.ok;
   if (sheet.firstChild?.dataset.f === 'ordem') { S.rascunho = { ...(doc(val('oid')) || {}), endereco: val('en'), numero: val('nu'), telefone: val('te'), cobrar: C.pence(val('co')) || 0, tipo: lig('pl') ? 'plataforma' : 'loja', alcool: lig('al'), codigo: val('cd') }; persistir(); }
 });
-setInterval(() => { const t = atual(), g = $('#gan'); if (t && g) { const r = C.resumo(t, ordens(t), Date.now()); g.textContent = C.libras(r.ganho); $('#dur').textContent = C.duracao(r.min); } }, 15000);
+setInterval(() => { const t = atual(), g = $('#gan'); if (t && g) { const r = C.resumo(t, ordens(t), Date.now()); g.textContent = libras(r.ganho); $('#dur').textContent = iso(C.duracao(r.min)); } }, 15000);
 addEventListener('online', enviar); document.addEventListener('visibilitychange', () => { if (!document.hidden) enviar(); });
 desenhar(); if (S.rascunho && atual()) folhaOrdem(S.rascunho, T('Você estava preenchendo esta ordem.'));
 if (!LOJA.previa) Fotos.vencer(LOJA.fotoDias || 7).catch(() => {});

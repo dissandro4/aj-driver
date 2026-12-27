@@ -1,0 +1,988 @@
+// Uma linha por frase, na ordem de TEXTOS_EN (textos.js). Frase nova entra nas doze de uma vez: testes/linguas.test.js trava se faltar.
+const LINGUAS_APP = { en: ['English'], pt: ['Português'],
+es: ['Español', `Guardado en tu cuenta
+Guardado en el teléfono, falta enviar
+Guardado solo en este teléfono
+Atención: este teléfono no está guardando
+Tienda
+Plataforma
+Leyendo la etiqueta…
+Foto de la etiqueta
+Cobrar para la tienda
+Ya está pagado
+No entregado
+pedido entregado
+pedidos entregados
+Editar pedido
+Revisar el pedido
+ n.º 
+salió a las
+lleva alcohol
+Entregado a las
+cobrado
+pedidos
+por hora, más
+por pedido entregado.
+Ruta con
+los primeros
+Turno desde las
+Pedidos sin entregar:
+Termínalos antes de cerrar el turno.
+viaje sin entrega
+viajes sin entrega
+Faltó cobrar a clientes:
+Total del pedido:
+Compara con la etiqueta antes de guardar.
+No está claro si está pagado.
+App del repartidor
+Empezar turno
+Turnos anteriores
+Ya está pagado. No hay nada que cobrar.
+Cambiar hora
+De la tienda, contigo:
+Escribir un pedido
+Terminados
+Cancelar
+Dirección completa
+Número, calle, ciudad, código postal
+Número de pedido
+Teléfono
+Cobrar en la puerta, en £ (vacío si está pagado)
+Viene de una plataforma
+Cobrado, en £
+Volver a la cola
+Fui, pero no pude entregar
+Borrar pedido
+Cuánto cobraste para la tienda, en £
+Comprobé la edad del cliente
+Fin del turno
+Al cerrar el turno se borran las direcciones y los teléfonos de los clientes. Solo quedan horas e importes.
+Entregar a la tienda
+Copiar resumen para el dueño
+Reabrir este turno
+Inicio del turno
+Ver
+Cerrar turno
+Lleva alcohol
+Editar
+Entregado
+Guardar
+Confirmar entrega
+Hora
+Cerrar
+Tu paga
+Límite de lecturas alcanzado. Escribe este pedido.
+No pude leer la dirección. Escríbela abajo.
+Toca otra vez para borrar
+Cierra primero el turno actual.
+Copiado
+Elige una hora.
+Falta la dirección.
+El importe a cobrar no es correcto. Ejemplo: 12.00
+Parece que falta el número de la casa. Si está bien así, toca Guardar otra vez.
+Revisa la hora y el importe cobrado.
+El importe cobrado no es correcto. Ejemplo: 12.00
+Lleva alcohol: comprueba la edad antes de entregar.
+El fin debe ser después del inicio.
+Código para llamar:
+Código de la plataforma para llamar
+Foto
+Foto de la entrega
+Foto de la entrega (opcional)
+Fotos de las entregas
+Se borran solas después de
+días.
+Esta foto ya se borró o está en otro teléfono.
+La foto no se guardó.
+Preparando la foto…
+Hacer otra foto
+No pude usar esta foto. Prueba con otra.
+Estabas rellenando este pedido.`],
+fr: ['Français', `Enregistré sur votre compte
+Enregistré sur le téléphone, envoi en attente
+Enregistré sur ce téléphone seulement
+Attention : ce téléphone n'enregistre pas
+Boutique
+Plateforme
+Lecture de l'étiquette…
+Photo de l'étiquette
+À encaisser pour la boutique
+Déjà payée
+Non livrée
+commande livrée
+commandes livrées
+Modifier la commande
+Vérifier la commande
+ n° 
+partie à
+contient de l'alcool
+Livrée à
+encaissé
+commandes
+par heure, plus
+par commande livrée.
+Itinéraire avec
+les premières
+Service depuis
+Commandes à livrer :
+Terminez-les avant de finir le service.
+trajet sans livraison
+trajets sans livraison
+Manque chez les clients :
+Total de la commande :
+Comparez avec l'étiquette avant d'enregistrer.
+On ne sait pas si elle est payée.
+Appli du livreur
+Commencer le service
+Services précédents
+Déjà payée. Rien à encaisser.
+Changer l'heure
+À la boutique, avec vous :
+Saisir une commande
+Terminées
+Annuler
+Adresse complète
+Numéro, rue, ville, code postal
+Numéro de commande
+Téléphone
+À encaisser à la porte, en £ (vide si payée)
+Vient d'une plateforme
+Encaissé, en £
+Remettre dans la file
+J'y suis allé, sans pouvoir livrer
+Supprimer la commande
+Combien avez-vous encaissé pour la boutique, en £
+J'ai vérifié l'âge du client
+Fin du service
+À la fin du service, les adresses et téléphones des clients sont effacés. Seuls les heures et les montants restent.
+À remettre à la boutique
+Copier le résumé pour le patron
+Rouvrir ce service
+Début du service
+Voir
+Terminer le service
+Contient de l'alcool
+Modifier
+Livrée
+Enregistrer
+Confirmer la livraison
+Heure
+Fermer
+Votre paie
+Limite de lectures atteinte. Saisissez cette commande.
+Adresse illisible. Saisissez-la ci-dessous.
+Touchez encore pour supprimer
+Terminez d'abord le service en cours.
+Copié
+Choisissez une heure.
+Il manque l'adresse.
+Le montant à encaisser n'est pas correct. Exemple : 12.00
+Le numéro de la maison semble manquer. Si c'est correct, touchez encore Enregistrer.
+Vérifiez l'heure et le montant encaissé.
+Le montant encaissé n'est pas correct. Exemple : 12.00
+Contient de l'alcool : vérifiez l'âge avant de remettre la commande.
+La fin doit être après le début.
+Code pour appeler :
+Code de la plateforme pour appeler
+Photo
+Photo de la livraison
+Photo de la livraison (facultatif)
+Photos des livraisons
+Effacées automatiquement après
+jours.
+Cette photo a déjà été effacée ou se trouve sur un autre téléphone.
+La photo n'a pas été enregistrée.
+Préparation de la photo…
+Prendre une autre photo
+Photo inutilisable. Essayez-en une autre.
+Vous étiez en train de remplir cette commande.`],
+de: ['Deutsch', `In Ihrem Konto gespeichert
+Auf dem Telefon gespeichert, wird noch gesendet
+Nur auf diesem Telefon gespeichert
+Achtung: Dieses Telefon speichert nicht
+Laden
+Plattform
+Etikett wird gelesen…
+Foto vom Etikett
+Für den Laden kassieren
+Schon bezahlt
+Nicht geliefert
+Bestellung geliefert
+Bestellungen geliefert
+Bestellung ändern
+Bestellung prüfen
+ Nr. 
+los um
+enthält Alkohol
+Geliefert um
+kassiert
+Bestellungen
+pro Stunde, plus
+pro gelieferter Bestellung.
+Route mit
+den ersten
+Schicht seit
+Noch offene Bestellungen:
+Erst abschließen, dann die Schicht beenden.
+Fahrt ohne Lieferung
+Fahrten ohne Lieferung
+Von Kunden fehlt noch:
+Summe der Bestellung:
+Vor dem Speichern mit dem Etikett vergleichen.
+Unklar, ob schon bezahlt.
+Fahrer-App
+Schicht starten
+Frühere Schichten
+Schon bezahlt. Nichts zu kassieren.
+Zeit ändern
+Geld des Ladens bei Ihnen:
+Bestellung eintippen
+Erledigt
+Abbrechen
+Vollständige Adresse
+Hausnummer, Straße, Ort, Postleitzahl
+Bestellnummer
+Telefon
+An der Tür kassieren, in £ (leer, wenn bezahlt)
+Kommt von einer Plattform
+Kassiert, in £
+Zurück in die Liste
+War dort, konnte nicht liefern
+Bestellung löschen
+Wie viel haben Sie für den Laden kassiert, in £
+Ich habe das Alter des Kunden geprüft
+Schichtende
+Am Schichtende werden Adressen und Telefonnummern der Kunden gelöscht. Nur Zeiten und Beträge bleiben.
+An den Laden geben
+Übersicht für den Inhaber kopieren
+Diese Schicht wieder öffnen
+Schichtbeginn
+Ansehen
+Schicht beenden
+Enthält Alkohol
+Ändern
+Geliefert
+Speichern
+Lieferung bestätigen
+Uhrzeit
+Schließen
+Ihr Lohn
+Leselimit erreicht. Bitte diese Bestellung eintippen.
+Adresse nicht lesbar. Bitte unten eintippen.
+Zum Löschen noch einmal tippen
+Beenden Sie zuerst die laufende Schicht.
+Kopiert
+Wählen Sie eine Uhrzeit.
+Die Adresse fehlt.
+Der Betrag zum Kassieren stimmt nicht. Beispiel: 12.00
+Die Hausnummer scheint zu fehlen. Wenn es so stimmt, tippen Sie noch einmal auf Speichern.
+Prüfen Sie Uhrzeit und kassierten Betrag.
+Der kassierte Betrag stimmt nicht. Beispiel: 12.00
+Enthält Alkohol: Alter prüfen, bevor Sie übergeben.
+Das Ende muss nach dem Beginn liegen.
+Code zum Anrufen:
+Plattform-Code zum Anrufen
+Foto
+Lieferfoto
+Lieferfoto (freiwillig)
+Lieferfotos
+Automatisch gelöscht nach
+Tagen.
+Dieses Foto wurde schon gelöscht oder ist auf einem anderen Telefon.
+Das Foto wurde nicht gespeichert.
+Foto wird vorbereitet…
+Neues Foto machen
+Dieses Foto ging nicht. Bitte ein anderes versuchen.
+Sie waren dabei, diese Bestellung auszufüllen.`],
+it: ['Italiano', `Salvato nel tuo account
+Salvato sul telefono, invio in attesa
+Salvato solo su questo telefono
+Attenzione: questo telefono non sta salvando
+Negozio
+Piattaforma
+Leggo l'etichetta…
+Foto dell'etichetta
+Da incassare per il negozio
+Già pagato
+Non consegnato
+ordine consegnato
+ordini consegnati
+Modifica ordine
+Controlla l'ordine
+ n. 
+partito alle
+contiene alcol
+Consegnato alle
+incassato
+ordini
+all'ora, più
+per ordine consegnato.
+Percorso con
+i primi
+Turno dalle
+Ordini da consegnare:
+Completali prima di chiudere il turno.
+viaggio senza consegna
+viaggi senza consegna
+Mancano dai clienti:
+Totale dell'ordine:
+Confronta con l'etichetta prima di salvare.
+Non è chiaro se è pagato.
+App del corriere
+Inizia turno
+Turni precedenti
+Già pagato. Niente da incassare.
+Cambia ora
+Del negozio, con te:
+Scrivi un ordine
+Completati
+Annulla
+Indirizzo completo
+Numero, via, città, codice postale
+Numero dell'ordine
+Telefono
+Da incassare alla porta, in £ (vuoto se pagato)
+Arriva da una piattaforma
+Incassato, in £
+Rimetti in coda
+Ci sono andato, ma non ho consegnato
+Elimina ordine
+Quanto hai incassato per il negozio, in £
+Ho controllato l'età del cliente
+Fine turno
+Quando chiudi il turno, indirizzi e telefoni dei clienti vengono cancellati. Restano solo ore e importi.
+Da dare al negozio
+Copia il riepilogo per il titolare
+Riapri questo turno
+Inizio turno
+Vedi
+Chiudi turno
+Contiene alcol
+Modifica
+Consegnato
+Salva
+Conferma consegna
+Ora
+Chiudi
+La tua paga
+Limite di letture raggiunto. Scrivi questo ordine.
+Non riesco a leggere l'indirizzo. Scrivilo qui sotto.
+Tocca ancora per eliminare
+Chiudi prima il turno in corso.
+Copiato
+Scegli un'ora.
+Manca l'indirizzo.
+L'importo da incassare non è corretto. Esempio: 12.00
+Sembra mancare il numero civico. Se va bene così, tocca ancora Salva.
+Controlla l'ora e l'importo incassato.
+L'importo incassato non è corretto. Esempio: 12.00
+Contiene alcol: controlla l'età prima di consegnare.
+La fine deve essere dopo l'inizio.
+Codice per chiamare:
+Codice della piattaforma per chiamare
+Foto
+Foto della consegna
+Foto della consegna (facoltativa)
+Foto delle consegne
+Cancellate da sole dopo
+giorni.
+Questa foto è già stata cancellata o è su un altro telefono.
+La foto non è stata salvata.
+Preparo la foto…
+Scatta un'altra foto
+Non riesco a usare questa foto. Provane un'altra.
+Stavi compilando questo ordine.`],
+nl: ['Nederlands', `Opgeslagen in uw account
+Opgeslagen op de telefoon, wacht op verzenden
+Alleen op deze telefoon opgeslagen
+Let op: deze telefoon slaat niets op
+Winkel
+Platform
+Label wordt gelezen…
+Foto van het label
+Innen voor de winkel
+Al betaald
+Niet bezorgd
+bestelling bezorgd
+bestellingen bezorgd
+Bestelling wijzigen
+Bestelling controleren
+ nr. 
+vertrokken om
+bevat alcohol
+Bezorgd om
+geïnd
+bestellingen
+per uur, plus
+per bezorgde bestelling.
+Route met
+de eerste
+Dienst sinds
+Nog te bezorgen:
+Rond ze af voordat u de dienst afsluit.
+rit zonder bezorging
+ritten zonder bezorging
+Te weinig geïnd bij klanten:
+Totaal van de bestelling:
+Vergelijk met het label voordat u opslaat.
+Het is niet duidelijk of er betaald is.
+Bezorgapp
+Dienst starten
+Eerdere diensten
+Al betaald. Niets te innen.
+Tijd wijzigen
+Geld van de winkel bij u:
+Bestelling typen
+Klaar
+Annuleren
+Volledig adres
+Huisnummer, straat, plaats, postcode
+Bestelnummer
+Telefoon
+Innen bij de deur, in £ (leeg als betaald)
+Komt van een platform
+Geïnd, in £
+Terug in de rij
+Ik was er, maar kon niet bezorgen
+Bestelling verwijderen
+Hoeveel u voor de winkel hebt geïnd, in £
+Ik heb de leeftijd van de klant gecontroleerd
+Einde van de dienst
+Als u de dienst afsluit, worden adressen en telefoonnummers van klanten gewist. Alleen tijden en bedragen blijven.
+Aan de winkel geven
+Overzicht voor de eigenaar kopiëren
+Deze dienst heropenen
+Begin van de dienst
+Bekijken
+Dienst afsluiten
+Bevat alcohol
+Wijzigen
+Bezorgd
+Opslaan
+Bezorging bevestigen
+Tijd
+Sluiten
+Uw loon
+Leeslimiet bereikt. Typ deze bestelling.
+Adres niet leesbaar. Typ het hieronder.
+Tik nog eens om te verwijderen
+Sluit eerst de huidige dienst af.
+Gekopieerd
+Kies een tijd.
+Het adres ontbreekt.
+Het te innen bedrag klopt niet. Voorbeeld: 12.00
+Het huisnummer lijkt te ontbreken. Klopt het zo, tik dan nog eens op Opslaan.
+Controleer de tijd en het geïnde bedrag.
+Het geïnde bedrag klopt niet. Voorbeeld: 12.00
+Bevat alcohol: controleer de leeftijd voordat u het afgeeft.
+Het einde moet na het begin liggen.
+Code om te bellen:
+Platformcode om te bellen
+Foto
+Foto van de bezorging
+Foto van de bezorging (niet verplicht)
+Foto's van de bezorgingen
+Automatisch gewist na
+dagen.
+Deze foto is al gewist of staat op een andere telefoon.
+De foto is niet opgeslagen.
+Foto wordt voorbereid…
+Nieuwe foto maken
+Deze foto lukte niet. Probeer een andere.
+U was deze bestelling aan het invullen.`],
+pl: ['Polski', `Zapisano na Twoim koncie
+Zapisano w telefonie, czeka na wysłanie
+Zapisano tylko w tym telefonie
+Uwaga: ten telefon nie zapisuje
+Sklep
+Platforma
+Czytam etykietę…
+Zdjęcie etykiety
+Pobierz dla sklepu
+Już zapłacone
+Niedostarczone
+dostarczone
+dostarczone
+Edytuj zamówienie
+Sprawdź zamówienie
+ nr 
+wyjazd o
+zawiera alkohol
+Dostarczone o
+pobrano
+zam.
+za godzinę, plus
+za dostarczone zamówienie.
+Trasa:
+pierwsze
+Zmiana od
+Zamówienia do dostarczenia:
+Dokończ je, zanim zakończysz zmianę.
+kurs bez dostawy
+kursy bez dostawy
+Brakuje od klientów:
+Suma zamówienia:
+Porównaj z etykietą przed zapisaniem.
+Nie wiadomo, czy zapłacone.
+Aplikacja kierowcy
+Rozpocznij zmianę
+Poprzednie zmiany
+Już zapłacone. Nic do pobrania.
+Zmień godzinę
+Pieniądze sklepu u Ciebie:
+Wpisz zamówienie
+Zakończone
+Anuluj
+Pełny adres
+Numer, ulica, miasto, kod pocztowy
+Numer zamówienia
+Telefon
+Do pobrania przy drzwiach, w £ (puste, jeśli zapłacone)
+Z platformy dostaw
+Pobrano, w £
+Wróć do kolejki
+Pojechałem, ale nie dostarczyłem
+Usuń zamówienie
+Ile pobrano dla sklepu, w £
+Wiek klienta sprawdzony
+Koniec zmiany
+Po zakończeniu zmiany adresy i telefony klientów są usuwane. Zostają tylko godziny i kwoty.
+Do oddania sklepowi
+Kopiuj podsumowanie dla właściciela
+Otwórz tę zmianę ponownie
+Początek zmiany
+Zobacz
+Zakończ zmianę
+Zawiera alkohol
+Edytuj
+Dostarczone
+Zapisz
+Potwierdź dostawę
+Godzina
+Zamknij
+Twój zarobek
+Limit odczytów wykorzystany. Wpisz to zamówienie.
+Nie udało się odczytać adresu. Wpisz go poniżej.
+Dotknij ponownie, aby usunąć
+Najpierw zakończ bieżącą zmianę.
+Skopiowano
+Wybierz godzinę.
+Brakuje adresu.
+Kwota do pobrania jest niepoprawna. Przykład: 12.00
+Chyba brakuje numeru domu. Jeśli tak ma być, dotknij ponownie Zapisz.
+Sprawdź godzinę i pobraną kwotę.
+Pobrana kwota jest niepoprawna. Przykład: 12.00
+Zawiera alkohol: sprawdź wiek przed wydaniem.
+Koniec musi być po początku.
+Kod do połączenia:
+Kod platformy do połączenia
+Zdjęcie
+Zdjęcie dostawy
+Zdjęcie dostawy (opcjonalne)
+Zdjęcia dostaw
+Usuwane automatycznie po
+dniach.
+To zdjęcie zostało już usunięte lub jest w innym telefonie.
+Zdjęcie nie zostało zapisane.
+Przygotowuję zdjęcie…
+Zrób inne zdjęcie
+Nie udało się użyć tego zdjęcia. Spróbuj innego.
+To zamówienie było w trakcie wypełniania.`],
+ro: ['Română', `Salvat în contul tău
+Salvat pe telefon, așteaptă trimiterea
+Salvat doar pe acest telefon
+Atenție: acest telefon nu salvează
+Magazin
+Platformă
+Citesc eticheta…
+Fotografia etichetei
+De încasat pentru magazin
+Deja plătită
+Nelivrată
+comandă livrată
+comenzi livrate
+Modifică comanda
+Verifică comanda
+ nr. 
+plecat la
+conține alcool
+Livrată la
+încasat
+comenzi
+pe oră, plus
+pe comandă livrată.
+Traseu cu
+primele
+Tură de la
+Comenzi de livrat:
+Termină-le înainte să închei tura.
+drum fără livrare
+drumuri fără livrare
+Lipsesc de la clienți:
+Totalul comenzii:
+Compară cu eticheta înainte de a salva.
+Nu e clar dacă e plătită.
+Aplicația șoferului
+Începe tura
+Ture anterioare
+Deja plătită. Nimic de încasat.
+Schimbă ora
+Banii magazinului la tine:
+Scrie o comandă
+Încheiate
+Anulează
+Adresa completă
+Număr, stradă, oraș, cod poștal
+Numărul comenzii
+Telefon
+De încasat la ușă, în £ (gol dacă e plătită)
+Vine de la o platformă
+Încasat, în £
+Înapoi în listă
+Am fost, dar nu am putut livra
+Șterge comanda
+Cât ai încasat pentru magazin, în £
+Am verificat vârsta clientului
+Sfârșitul turei
+Când închei tura, adresele și telefoanele clienților se șterg. Rămân doar orele și sumele.
+De dat magazinului
+Copiază rezumatul pentru patron
+Redeschide această tură
+Începutul turei
+Vezi
+Încheie tura
+Conține alcool
+Modifică
+Livrată
+Salvează
+Confirmă livrarea
+Ora
+Închide
+Câștigul tău
+Limita de citiri a fost atinsă. Scrie această comandă.
+Nu am putut citi adresa. Scrie-o mai jos.
+Atinge din nou pentru a șterge
+Încheie mai întâi tura curentă.
+Copiat
+Alege o oră.
+Lipsește adresa.
+Suma de încasat nu e corectă. Exemplu: 12.00
+Pare să lipsească numărul casei. Dacă e corect așa, atinge din nou Salvează.
+Verifică ora și suma încasată.
+Suma încasată nu e corectă. Exemplu: 12.00
+Conține alcool: verifică vârsta înainte de predare.
+Sfârșitul trebuie să fie după început.
+Cod pentru apel:
+Codul platformei pentru apel
+Foto
+Fotografia livrării
+Fotografia livrării (opțional)
+Fotografiile livrărilor
+Șterse automat după
+zile.
+Fotografia a fost deja ștearsă sau e pe alt telefon.
+Fotografia nu a fost salvată.
+Pregătesc fotografia…
+Fă altă fotografie
+Nu am putut folosi fotografia. Încearcă alta.
+Completai această comandă.`],
+tr: ['Türkçe', `Hesabınıza kaydedildi
+Telefona kaydedildi, gönderilmeyi bekliyor
+Yalnızca bu telefona kaydedildi
+Dikkat: bu telefon kaydetmiyor
+Dükkân
+Platform
+Etiket okunuyor…
+Etiketin fotoğrafı
+Dükkân için alınacak
+Ödenmiş
+Teslim edilmedi
+sipariş teslim edildi
+sipariş teslim edildi
+Siparişi düzenle
+Siparişi kontrol et
+ no. 
+çıkış
+alkol içerir
+Teslim saati
+alınan
+sipariş
+saat başına, ayrıca
+teslim edilen sipariş başına.
+Rota:
+ilk
+Vardiya başlangıcı
+Teslim edilmemiş sipariş:
+Vardiyayı bitirmeden önce bunları tamamlayın.
+teslimatsız sefer
+teslimatsız sefer
+Müşterilerden eksik kalan:
+Sipariş toplamı:
+Kaydetmeden önce etiketle karşılaştırın.
+Ödenip ödenmediği belli değil.
+Sürücü uygulaması
+Vardiyayı başlat
+Geçmiş vardiyalar
+Ödenmiş. Alınacak para yok.
+Saati değiştir
+Sizdeki dükkân parası:
+Siparişi elle yaz
+Tamamlanan
+İptal
+Tam adres
+Kapı no, sokak, şehir, posta kodu
+Sipariş numarası
+Telefon
+Kapıda alınacak, £ (ödenmişse boş)
+Bir platformdan geldi
+Alınan, £
+Sıraya geri al
+Gittim ama teslim edemedim
+Siparişi sil
+Dükkân için ne kadar aldınız, £
+Müşterinin yaşını kontrol ettim
+Vardiya sonu
+Vardiyayı bitirince müşterilerin adresleri ve telefonları silinir. Yalnızca saatler ve tutarlar kalır.
+Dükkâna verilecek
+Patron için özeti kopyala
+Bu vardiyayı yeniden aç
+Vardiya başlangıcı
+Gör
+Vardiyayı bitir
+Alkol içerir
+Düzenle
+Teslim edildi
+Kaydet
+Teslimatı onayla
+Saat
+Kapat
+Kazancınız
+Okuma sınırına ulaşıldı. Bu siparişi elle yazın.
+Adres okunamadı. Aşağıya yazın.
+Silmek için tekrar dokunun
+Önce açık vardiyayı bitirin.
+Kopyalandı
+Bir saat seçin.
+Adres eksik.
+Alınacak tutar doğru değil. Örnek: 12.00
+Kapı numarası eksik görünüyor. Böyle doğruysa tekrar Kaydet'e dokunun.
+Saati ve alınan tutarı kontrol edin.
+Alınan tutar doğru değil. Örnek: 12.00
+Alkol içerir: vermeden önce yaşı kontrol edin.
+Bitiş, başlangıçtan sonra olmalı.
+Arama kodu:
+Platformun arama kodu
+Fotoğraf
+Teslimat fotoğrafı
+Teslimat fotoğrafı (isteğe bağlı)
+Teslimat fotoğrafları
+Kendiliğinden silinme süresi:
+gün.
+Bu fotoğraf silinmiş ya da başka bir telefonda.
+Fotoğraf kaydedilmedi.
+Fotoğraf hazırlanıyor…
+Başka fotoğraf çek
+Bu fotoğraf olmadı. Başka bir tane deneyin.
+Bu siparişi dolduruyordunuz.`],
+ar: ['العربية', `محفوظ في حسابك
+محفوظ على الهاتف وبانتظار الإرسال
+محفوظ على هذا الهاتف فقط
+تنبيه: هذا الهاتف لا يحفظ
+المتجر
+منصة
+جارٍ قراءة الملصق…
+صورة الملصق
+للتحصيل لصالح المتجر
+مدفوع مسبقًا
+لم يُسلَّم
+طلب تم تسليمه
+طلبات تم تسليمها
+تعديل الطلب
+تأكد من الطلب
+ رقم 
+انطلق الساعة
+يحتوي على كحول
+سُلِّم الساعة
+تم تحصيل
+طلبات
+في الساعة، زائد
+عن كل طلب مُسلَّم.
+مسار يضم
+أول
+المناوبة منذ
+طلبات لم تُسلَّم بعد:
+أكملها قبل إنهاء المناوبة.
+رحلة دون تسليم
+رحلات دون تسليم
+نقص من الزبائن:
+إجمالي الطلب:
+قارن بالملصق قبل الحفظ.
+ليس واضحًا إن كان مدفوعًا.
+تطبيق السائق
+ابدأ المناوبة
+المناوبات السابقة
+مدفوع مسبقًا. لا يوجد ما تحصّله.
+تغيير الوقت
+نقد المتجر الذي معك:
+اكتب طلبًا
+المكتملة
+إلغاء
+العنوان الكامل
+الرقم، الشارع، المدينة، الرمز البريدي
+رقم الطلب
+الهاتف
+المبلغ عند الباب بـ £ (اتركه فارغًا إن كان مدفوعًا)
+من منصة توصيل
+المبلغ المحصَّل بـ £
+إعادة إلى القائمة
+ذهبت ولم أتمكن من التسليم
+حذف الطلب
+كم حصّلت للمتجر بـ £
+تأكدت من عمر الزبون
+نهاية المناوبة
+عند إنهاء المناوبة تُحذف عناوين الزبائن وهواتفهم. تبقى الأوقات والمبالغ فقط.
+يُسلَّم للمتجر
+نسخ الملخص لصاحب المتجر
+إعادة فتح هذه المناوبة
+بداية المناوبة
+عرض
+إنهاء المناوبة
+يحتوي على كحول
+تعديل
+تم التسليم
+حفظ
+تأكيد التسليم
+الوقت
+إغلاق
+أجرك
+بلغت حد القراءة. اكتب هذا الطلب.
+تعذرت قراءة العنوان. اكتبه أدناه.
+المس مرة أخرى للحذف
+أنهِ المناوبة الحالية أولًا.
+تم النسخ
+اختر وقتًا.
+العنوان ناقص.
+المبلغ المطلوب غير صحيح. مثال: 12.00
+يبدو أن رقم المنزل ناقص. إن كان صحيحًا هكذا، المس حفظ مرة أخرى.
+تأكد من الوقت والمبلغ المحصَّل.
+المبلغ المحصَّل غير صحيح. مثال: 12.00
+يحتوي على كحول: تأكد من العمر قبل التسليم.
+يجب أن تكون النهاية بعد البداية.
+رمز الاتصال:
+رمز المنصة للاتصال
+صورة
+صورة التسليم
+صورة التسليم (اختيارية)
+صور التسليم
+تُحذف تلقائيًا بعد
+أيام.
+حُذفت هذه الصورة أو أنها على هاتف آخر.
+لم تُحفظ الصورة.
+جارٍ تجهيز الصورة…
+التقط صورة أخرى
+تعذر استخدام هذه الصورة. جرّب غيرها.
+كنت تملأ هذا الطلب.`],
+ur: ['اردو', `آپ کے اکاؤنٹ میں محفوظ
+فون میں محفوظ، بھیجنا باقی ہے
+صرف اس فون میں محفوظ
+خبردار: یہ فون محفوظ نہیں کر رہا
+دکان
+پلیٹ فارم
+لیبل پڑھا جا رہا ہے…
+لیبل کی تصویر
+دکان کے لیے وصول کریں
+پہلے سے ادا شدہ
+نہیں پہنچا
+آرڈر پہنچایا
+آرڈر پہنچائے
+آرڈر بدلیں
+آرڈر دیکھ لیں
+ نمبر 
+روانگی
+شراب شامل ہے
+پہنچانے کا وقت
+وصول
+آرڈر
+فی گھنٹہ، اور
+فی پہنچایا گیا آرڈر۔
+راستہ:
+پہلے
+شفٹ کا آغاز
+باقی آرڈر:
+شفٹ ختم کرنے سے پہلے انہیں مکمل کریں۔
+چکر، ڈیلیوری نہیں ہوئی
+چکر، ڈیلیوری نہیں ہوئی
+گاہکوں سے کم وصول ہوا:
+آرڈر کی کل رقم:
+محفوظ کرنے سے پہلے لیبل سے ملائیں۔
+واضح نہیں کہ ادائیگی ہو چکی ہے یا نہیں۔
+ڈرائیور ایپ
+شفٹ شروع کریں
+پچھلی شفٹیں
+پہلے سے ادا شدہ۔ کچھ وصول نہیں کرنا۔
+وقت بدلیں
+دکان کی رقم آپ کے پاس:
+آرڈر خود لکھیں
+مکمل
+منسوخ
+پورا پتا
+نمبر، گلی، شہر، پوسٹ کوڈ
+آرڈر نمبر
+فون
+دروازے پر وصول کریں، £ میں (ادا شدہ ہو تو خالی)
+ڈیلیوری پلیٹ فارم سے آیا
+وصول کیا، £ میں
+واپس فہرست میں
+گیا تھا مگر پہنچا نہیں سکا
+آرڈر مٹائیں
+دکان کے لیے کتنا وصول کیا، £ میں
+میں نے گاہک کی عمر دیکھ لی
+شفٹ کا اختتام
+شفٹ ختم کرنے پر گاہکوں کے پتے اور فون نمبر مٹ جاتے ہیں۔ صرف وقت اور رقم باقی رہتی ہے۔
+دکان کو دینا ہے
+مالک کے لیے خلاصہ کاپی کریں
+یہ شفٹ دوبارہ کھولیں
+شفٹ کا آغاز
+دیکھیں
+شفٹ ختم کریں
+شراب شامل ہے
+بدلیں
+پہنچا دیا
+محفوظ کریں
+ڈیلیوری کی تصدیق
+وقت
+بند کریں
+آپ کی کمائی
+پڑھنے کی حد پوری ہو گئی۔ یہ آرڈر خود لکھیں۔
+پتا پڑھا نہیں جا سکا۔ نیچے لکھیں۔
+مٹانے کے لیے دوبارہ دبائیں
+پہلے موجودہ شفٹ ختم کریں۔
+کاپی ہو گیا
+وقت چنیں۔
+پتا نہیں لکھا۔
+وصولی کی رقم درست نہیں۔ مثال: 12.00
+گھر کا نمبر نہیں لگ رہا۔ اگر ایسے ہی ٹھیک ہے تو دوبارہ محفوظ کریں دبائیں۔
+وقت اور وصول شدہ رقم دیکھ لیں۔
+وصول شدہ رقم درست نہیں۔ مثال: 12.00
+شراب شامل ہے: دینے سے پہلے عمر دیکھیں۔
+اختتام آغاز کے بعد ہونا چاہیے۔
+کال کا کوڈ:
+پلیٹ فارم کا کال کوڈ
+تصویر
+ڈیلیوری کی تصویر
+ڈیلیوری کی تصویر (ضروری نہیں)
+ڈیلیوری کی تصویریں
+خود بخود مٹنے کی مدت:
+دن۔
+یہ تصویر مٹ چکی ہے یا کسی اور فون میں ہے۔
+تصویر محفوظ نہیں ہوئی۔
+تصویر تیار ہو رہی ہے…
+دوسری تصویر لیں
+یہ تصویر نہیں چلی۔ دوسری آزمائیں۔
+آپ یہ آرڈر بھر رہے تھے۔`]
+};
+(() => {
+  const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);
+  for (const [k, [nome, t]] of Object.entries(LINGUAS_APP)) { const l = t?.split('\n'); LINGUAS_APP[k] = { nome, t: l ? Object.fromEntries(ch.map((c, i) => [c, l[i]])) : k === 'en' ? EN : {}, n: l ? l.length : ch.length }; }
+})();
+if (typeof module !== 'undefined') module.exports = LINGUAS_APP;

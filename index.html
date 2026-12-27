@@ -3,9 +3,9 @@
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone.svg"><link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="A&amp;J Driver"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2b060a">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;800&family=Noto+Sans+Arabic:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--y:#ffd21f;--ony:#2b0508;--soft:#f0d3cf;--t:#fff;--bg:#2b060a;--v1:#ffffff1c;--v2:#ffffff24;--v3:#ffffff33;--v4:#ffffff4d;--campo:#0000004d;--folha:#5a1016f2;--ra:22px;--letra:Jost,Futura,"Trebuchet MS",sans-serif;--fundo:radial-gradient(circle at 90% 0,#d8402c 0,transparent 42%),radial-gradient(circle at 0 60%,#8d0f18 0,transparent 55%),#2b060a}
+:root{color-scheme:dark;--y:#ffd21f;--ony:#2b0508;--soft:#f0d3cf;--t:#fff;--bg:#2b060a;--v1:#ffffff1c;--v2:#ffffff24;--v3:#ffffff33;--v4:#ffffff4d;--campo:#0000004d;--folha:#5a1016f2;--ra:22px;--letra:Jost,"Noto Sans Arabic",Futura,"Trebuchet MS",sans-serif;--fundo:radial-gradient(circle at 90% 0,#d8402c 0,transparent 42%),radial-gradient(circle at 0 60%,#8d0f18 0,transparent 55%),#2b060a}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 body{margin:0;color:var(--t);font:17px/1.4 var(--letra);background:var(--bg);-webkit-tap-highlight-color:transparent;overflow-x:clip}
@@ -25,7 +25,7 @@ button:active,.b:active{transform:scale(.97)}button:disabled{opacity:.55}
 :focus-visible{outline:3px solid var(--t);outline-offset:2px}
 label.f{display:block;margin-top:14px;font-weight:500}
 input:not([type=checkbox]):not([type=file]),textarea{display:block;width:100%;margin-top:5px;font:500 18px/1.3 var(--letra);color:var(--t);background:var(--campo);border:1px solid var(--v4);border-radius:calc(var(--ra)*.64);padding:12px;min-height:50px}
-textarea{resize:vertical}input[type=time]{-webkit-appearance:none;appearance:none;height:50px;text-align:left}
+textarea{resize:vertical}input[type=time]{-webkit-appearance:none;appearance:none;height:50px;text-align:start}
 .c{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:10px;font-weight:500}.c input{width:26px;height:26px;accent-color:var(--y);flex:none}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input[type=file]:focus-visible+.b{outline:3px solid var(--t)}
 .logo{width:64px;height:64px;border-radius:16px;flex:none}
@@ -37,6 +37,8 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input[type=fil
 .li{border-top:1px solid var(--v3);padding:10px 0}.li:first-child{border:0}
 .prova{display:block;max-width:100%;max-height:260px;border-radius:14px;margin-top:12px}
 [hidden]{display:none!important}
+.lg{border:1px solid var(--v3);border-radius:22px;min-width:52px;padding:8px 12px;font-weight:600;color:var(--t);flex:none}.lgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.lgs button{justify-content:flex-start}.lgs b{width:28px;text-align:start}.lgs span{color:var(--soft);font-weight:500}.lgs [aria-current=true]{border-color:var(--y)}
+[dir=rtl] .ad,[dir=rtl] textarea{unicode-bidi:plaintext;text-align:right}[dir=rtl] a[href^="tel:"]{display:inline-block;direction:ltr}[dir=rtl] input{unicode-bidi:plaintext;text-align:right}:lang(ur){line-height:1.7}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main id="app"><p>Loading…</p></main><div id="sheet" role="dialog" aria-modal="true"></div>
-<script src="loja.js"></script><script src="tema.js"></script><script src="fotos.js"></script><script src="textos.js"></script><script src="contas.js"></script><script src="etiqueta.js"></script><script src="leitor.js"></script><script src="app.js"></script><script>navigator.serviceWorker?.register('sw.js')</script></body></html>
+<script src="loja.js"></script><script src="tema.js"></script><script src="fotos.js"></script><script src="textos.js"></script><script src="linguas.js"></script><script src="contas.js"></script><script src="etiqueta.js"></script><script src="leitor.js"></script><script src="app.js"></script><script>navigator.serviceWorker?.register('sw.js')</script></body></html>
