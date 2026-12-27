@@ -1,6 +1,8 @@
 // Uma linha por frase, na ordem de TEXTOS_EN (textos.js). Frase nova entra nas doze de uma vez: testes/linguas.test.js trava se faltar.
 const LINGUAS_APP = { en: ['English'], pt: ['Português'],
-es: ['Español', `Guardado en tu cuenta
+es: ['Español', `En el orden del camino más corto.
+No encuentro este código postal. Mira en el mapa dónde encaja.
+Guardado en tu cuenta
 Guardado en el teléfono, falta enviar
 Guardado solo en este teléfono
 Atención: este teléfono no está guardando
@@ -98,7 +100,9 @@ Preparando la foto…
 Hacer otra foto
 No pude usar esta foto. Prueba con otra.
 Estabas rellenando este pedido.`],
-fr: ['Français', `Enregistré sur votre compte
+fr: ['Français', `Dans l’ordre du trajet le plus court.
+Code postal introuvable. Regardez sur la carte où le placer.
+Enregistré sur votre compte
 Enregistré sur le téléphone, envoi en attente
 Enregistré sur ce téléphone seulement
 Attention : ce téléphone n'enregistre pas
@@ -196,7 +200,9 @@ Préparation de la photo…
 Prendre une autre photo
 Photo inutilisable. Essayez-en une autre.
 Vous étiez en train de remplir cette commande.`],
-de: ['Deutsch', `In Ihrem Konto gespeichert
+de: ['Deutsch', `In der Reihenfolge des kürzesten Weges.
+Postleitzahl nicht gefunden. Schauen Sie auf der Karte, wo sie hinpasst.
+In Ihrem Konto gespeichert
 Auf dem Telefon gespeichert, wird noch gesendet
 Nur auf diesem Telefon gespeichert
 Achtung: Dieses Telefon speichert nicht
@@ -294,7 +300,9 @@ Foto wird vorbereitet…
 Neues Foto machen
 Dieses Foto ging nicht. Bitte ein anderes versuchen.
 Sie waren dabei, diese Bestellung auszufüllen.`],
-it: ['Italiano', `Salvato nel tuo account
+it: ['Italiano', `Nell’ordine del percorso più breve.
+Codice postale non trovato. Guarda sulla mappa dove inserirlo.
+Salvato nel tuo account
 Salvato sul telefono, invio in attesa
 Salvato solo su questo telefono
 Attenzione: questo telefono non sta salvando
@@ -392,7 +400,9 @@ Preparo la foto…
 Scatta un'altra foto
 Non riesco a usare questa foto. Provane un'altra.
 Stavi compilando questo ordine.`],
-nl: ['Nederlands', `Opgeslagen in uw account
+nl: ['Nederlands', `In de volgorde van de kortste route.
+Postcode niet gevonden. Kijk op de kaart waar die past.
+Opgeslagen in uw account
 Opgeslagen op de telefoon, wacht op verzenden
 Alleen op deze telefoon opgeslagen
 Let op: deze telefoon slaat niets op
@@ -490,7 +500,9 @@ Foto wordt voorbereid…
 Nieuwe foto maken
 Deze foto lukte niet. Probeer een andere.
 U was deze bestelling aan het invullen.`],
-pl: ['Polski', `Zapisano na Twoim koncie
+pl: ['Polski', `W kolejności najkrótszej trasy.
+Nie znaleziono kodu pocztowego. Sprawdź na mapie, gdzie pasuje.
+Zapisano na Twoim koncie
 Zapisano w telefonie, czeka na wysłanie
 Zapisano tylko w tym telefonie
 Uwaga: ten telefon nie zapisuje
@@ -588,7 +600,9 @@ Przygotowuję zdjęcie…
 Zrób inne zdjęcie
 Nie udało się użyć tego zdjęcia. Spróbuj innego.
 To zamówienie było w trakcie wypełniania.`],
-ro: ['Română', `Salvat în contul tău
+ro: ['Română', `În ordinea celui mai scurt drum.
+Codul poștal nu a fost găsit. Vezi pe hartă unde se potrivește.
+Salvat în contul tău
 Salvat pe telefon, așteaptă trimiterea
 Salvat doar pe acest telefon
 Atenție: acest telefon nu salvează
@@ -686,7 +700,9 @@ Pregătesc fotografia…
 Fă altă fotografie
 Nu am putut folosi fotografia. Încearcă alta.
 Completai această comandă.`],
-tr: ['Türkçe', `Hesabınıza kaydedildi
+tr: ['Türkçe', `En kısa yol sırasına göre.
+Posta kodu bulunamadı. Nereye uyduğuna haritadan bakın.
+Hesabınıza kaydedildi
 Telefona kaydedildi, gönderilmeyi bekliyor
 Yalnızca bu telefona kaydedildi
 Dikkat: bu telefon kaydetmiyor
@@ -784,7 +800,9 @@ Fotoğraf hazırlanıyor…
 Başka fotoğraf çek
 Bu fotoğraf olmadı. Başka bir tane deneyin.
 Bu siparişi dolduruyordunuz.`],
-ar: ['العربية', `محفوظ في حسابك
+ar: ['العربية', `بترتيب أقصر طريق.
+لم يُعثر على الرمز البريدي. انظر في الخريطة أين موضعه المناسب.
+محفوظ في حسابك
 محفوظ على الهاتف وبانتظار الإرسال
 محفوظ على هذا الهاتف فقط
 تنبيه: هذا الهاتف لا يحفظ
@@ -882,7 +900,9 @@ ar: ['العربية', `محفوظ في حسابك
 التقط صورة أخرى
 تعذر استخدام هذه الصورة. جرّب غيرها.
 كنت تملأ هذا الطلب.`],
-ur: ['اردو', `آپ کے اکاؤنٹ میں محفوظ
+ur: ['اردو', `سب سے چھوٹے راستے کی ترتیب میں۔
+پوسٹ کوڈ نہیں ملا۔ نقشے پر دیکھیں کہ یہ کہاں مناسب ہے۔
+آپ کے اکاؤنٹ میں محفوظ
 فون میں محفوظ، بھیجنا باقی ہے
 صرف اس فون میں محفوظ
 خبردار: یہ فون محفوظ نہیں کر رہا

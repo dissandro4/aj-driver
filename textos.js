@@ -1,5 +1,8 @@
 // Português é a chave; aqui fica o inglês.
 const TEXTOS_EN = {
+  "Na sequência do caminho mais curto.": "In the shortest-way order.",
+  "Não achei este código postal. Veja no mapa onde encaixa.": "Postcode not found. Check on the map where it fits.",
+
  "Salvo na sua conta": "Saved to your account",
  "Salvo no telefone, envio pendente": "Saved on this phone, waiting to sync",
  "Salvo só neste telefone": "Saved on this phone only",
