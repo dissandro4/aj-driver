@@ -17,6 +17,7 @@ function analisarEtiqueta(texto, loja) {
   const tot = [...tudo.matchAll(/(sub\s*)?total\D{0,12}(\d{1,3}[.,]\d{2})\b/gi)].filter(m => !m[1]).pop();
   const cobrar = plataforma || !tot ? 0 : Math.round(parseFloat(tot[2].replace(',', '.')) * 100);
   return { numero: plataforma ? '' : (/order\s*n\w*\W*(\d{1,5})\b/i.exec(tudo) || [])[1] || '', tipo: plataforma ? 'plataforma' : 'loja', endereco, telefone: fones[0] || '', codigo: (/verification\s*code\W*(\d[\d ]{2,14}\d)/i.exec(tudo) || [])[1] || '',
+    ...(d => d ? { mi: parseFloat(d[1].replace(',', '.')) / (/km/i.test(d[2]) ? 1.609344 : 1) } : {})(/\b(\d{1,2}[.,]\d)\s*(mile|km)/i.exec(tudo)),
     cobrar, pagoDuvida: !cobrar && !plataforma, alcool: /\b(beer|wine|lager|cider|vodka|alcohol)\b/i.test(tudo) };
 }
 if (typeof module !== 'undefined') module.exports = analisarEtiqueta;

@@ -4,6 +4,9 @@ const LOJA = {
   cidade: 'Weymouth',
   porHora: 1100,
   porOrdem: 100,
+  porMilha: 0, // por milha ou km, da loja até a casa; 0 = não paga
+  unidade: 'mi', // 'mi' ou 'km'
+  anoFiscal: [4, 6], // começa em 6 de abril (Reino Unido)
   pagaTentativa: true, // foi até a casa e não conseguiu entregar: conta como ordem
   volta: '22 Westham Road, Weymouth, DT4 8NU',
   postcode: 'DT4 8NU',

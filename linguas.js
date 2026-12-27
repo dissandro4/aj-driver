@@ -1,8 +1,6 @@
 // Uma linha por frase, na ordem de TEXTOS_EN (textos.js). Frase nova entra nas doze de uma vez: testes/linguas.test.js trava se faltar.
 const LINGUAS_APP = { en: ['English'], pt: ['Português'],
 es: ['Español', `¿Varios pedidos? Añádelos todos antes de salir.
-Caben todas en una sola foto.
-Puedes elegir varias fotos a la vez.
 Pedido
 Ahora ve aquí
 unas
@@ -15,7 +13,6 @@ Atención: este teléfono no está guardando
 Tienda
 Plataforma
 Leyendo la etiqueta…
-Foto de las etiquetas
 Cobrar para la tienda
 Ya está pagado
 No entregado
@@ -29,8 +26,6 @@ lleva alcohol
 Entregado a las
 cobrado
 pedidos
-por hora, más
-por pedido entregado.
 Ruta con
 los primeros
 Turno desde las
@@ -105,10 +100,31 @@ La foto no se guardó.
 Preparando la foto…
 Hacer otra foto
 No pude usar esta foto. Prueba con otra.
-Estabas rellenando este pedido.`],
+Estabas rellenando este pedido.
+Recoger pedidos
+Foto del pedido
+Una foto por cada etiqueta.
+Calcular la ruta
+por hora
+por entrega
+por milla
+por km
+Tarifas de pago
+Deja vacío lo que la tienda no paga.
+Vale para este turno y los siguientes. Los turnos cerrados no cambian.
+Millas
+Kilómetros
+Distancia desde la tienda
+Estimada. Compruébala en la etiqueta.
+Totales
+Día
+Semana
+Mes
+Año
+Aquí el año es el año fiscal.
+Aún no hay nada.
+Este número no es correcto. Ejemplo: 1.50`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
-Une seule photo suffit pour toutes.
-Vous pouvez choisir plusieurs photos à la fois.
 Commande
 Allez ici maintenant
 environ
@@ -121,7 +137,6 @@ Attention : ce téléphone n'enregistre pas
 Boutique
 Plateforme
 Lecture de l'étiquette…
-Photo des étiquettes
 À encaisser pour la boutique
 Déjà payée
 Non livrée
@@ -135,8 +150,6 @@ contient de l'alcool
 Livrée à
 encaissé
 commandes
-par heure, plus
-par commande livrée.
 Itinéraire avec
 les premières
 Service depuis
@@ -211,10 +224,31 @@ La photo n'a pas été enregistrée.
 Préparation de la photo…
 Prendre une autre photo
 Photo inutilisable. Essayez-en une autre.
-Vous étiez en train de remplir cette commande.`],
+Vous étiez en train de remplir cette commande.
+Prendre les commandes
+Photo de la commande
+Une photo par étiquette.
+Calculer l'itinéraire
+par heure
+par livraison
+par mile
+par km
+Tarifs de paie
+Laissez vide ce que la boutique ne paie pas.
+S'applique à ce service et aux suivants. Les services clos ne changent pas.
+Miles
+Kilomètres
+Distance depuis la boutique
+Estimée. Vérifiez sur l'étiquette.
+Totaux
+Jour
+Semaine
+Mois
+Année
+Ici, l'année est l'année fiscale.
+Rien ici pour l'instant.
+Ce nombre n'est pas correct. Exemple : 1.50`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
-Alle passen auf ein einziges Foto.
-Sie können mehrere Fotos auf einmal auswählen.
 Bestellung
 Jetzt hierhin fahren
 etwa
@@ -227,7 +261,6 @@ Achtung: Dieses Telefon speichert nicht
 Laden
 Plattform
 Etikett wird gelesen…
-Foto der Etiketten
 Für den Laden kassieren
 Schon bezahlt
 Nicht geliefert
@@ -241,8 +274,6 @@ enthält Alkohol
 Geliefert um
 kassiert
 Bestellungen
-pro Stunde, plus
-pro gelieferter Bestellung.
 Route mit
 den ersten
 Schicht seit
@@ -317,10 +348,31 @@ Das Foto wurde nicht gespeichert.
 Foto wird vorbereitet…
 Neues Foto machen
 Dieses Foto ging nicht. Bitte ein anderes versuchen.
-Sie waren dabei, diese Bestellung auszufüllen.`],
+Sie waren dabei, diese Bestellung auszufüllen.
+Bestellungen aufnehmen
+Foto der Bestellung
+Ein Foto pro Etikett.
+Route berechnen
+pro Stunde
+pro Lieferung
+pro Meile
+pro km
+Lohnsätze
+Leer lassen, was der Laden nicht zahlt.
+Gilt für diese Schicht und die nächsten. Beendete Schichten ändern sich nicht.
+Meilen
+Kilometer
+Entfernung vom Laden
+Geschätzt. Bitte mit dem Etikett vergleichen.
+Summen
+Tag
+Woche
+Monat
+Jahr
+Das Jahr ist hier das Steuerjahr.
+Hier ist noch nichts.
+Diese Zahl stimmt nicht. Beispiel: 1.50`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
-Basta una sola foto per tutte.
-Puoi scegliere più foto insieme.
 Ordine
 Ora vai qui
 circa
@@ -333,7 +385,6 @@ Attenzione: questo telefono non sta salvando
 Negozio
 Piattaforma
 Leggo l'etichetta…
-Foto delle etichette
 Da incassare per il negozio
 Già pagato
 Non consegnato
@@ -347,8 +398,6 @@ contiene alcol
 Consegnato alle
 incassato
 ordini
-all'ora, più
-per ordine consegnato.
 Percorso con
 i primi
 Turno dalle
@@ -423,10 +472,31 @@ La foto non è stata salvata.
 Preparo la foto…
 Scatta un'altra foto
 Non riesco a usare questa foto. Provane un'altra.
-Stavi compilando questo ordine.`],
+Stavi compilando questo ordine.
+Ritira ordini
+Foto dell'ordine
+Una foto per ogni etichetta.
+Calcola il percorso
+all'ora
+a consegna
+a miglio
+a km
+Tariffe di paga
+Lascia vuoto ciò che il negozio non paga.
+Vale per questo turno e i prossimi. I turni chiusi non cambiano.
+Miglia
+Chilometri
+Distanza dal negozio
+Stimata. Controlla sull'etichetta.
+Totali
+Giorno
+Settimana
+Mese
+Anno
+Qui l'anno è l'anno fiscale.
+Ancora niente qui.
+Questo numero non è corretto. Esempio: 1.50`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
-Ze kunnen allemaal op één foto.
-Je kunt meerdere foto’s tegelijk kiezen.
 Bestelling
 Ga nu hierheen
 ongeveer
@@ -439,7 +509,6 @@ Let op: deze telefoon slaat niets op
 Winkel
 Platform
 Label wordt gelezen…
-Foto van de labels
 Innen voor de winkel
 Al betaald
 Niet bezorgd
@@ -453,8 +522,6 @@ bevat alcohol
 Bezorgd om
 geïnd
 bestellingen
-per uur, plus
-per bezorgde bestelling.
 Route met
 de eerste
 Dienst sinds
@@ -529,10 +596,31 @@ De foto is niet opgeslagen.
 Foto wordt voorbereid…
 Nieuwe foto maken
 Deze foto lukte niet. Probeer een andere.
-U was deze bestelling aan het invullen.`],
+U was deze bestelling aan het invullen.
+Bestellingen ophalen
+Foto van bestelling
+Eén foto per label.
+Route berekenen
+per uur
+per bezorging
+per mijl
+per km
+Loontarieven
+Laat leeg wat de winkel niet betaalt.
+Geldt voor deze dienst en de volgende. Afgesloten diensten veranderen niet.
+Mijlen
+Kilometers
+Afstand vanaf de winkel
+Geschat. Controleer het label.
+Totalen
+Dag
+Week
+Maand
+Jaar
+Het jaar is hier het belastingjaar.
+Hier is nog niets.
+Dit getal klopt niet. Voorbeeld: 1.50`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
-Wszystkie mogą być na jednym zdjęciu.
-Możesz wybrać kilka zdjęć naraz.
 Zamówienie
 Teraz jedź tutaj
 około
@@ -545,7 +633,6 @@ Uwaga: ten telefon nie zapisuje
 Sklep
 Platforma
 Czytam etykietę…
-Zdjęcie etykiet
 Pobierz dla sklepu
 Już zapłacone
 Niedostarczone
@@ -559,8 +646,6 @@ zawiera alkohol
 Dostarczone o
 pobrano
 zam.
-za godzinę, plus
-za dostarczone zamówienie.
 Trasa:
 pierwsze
 Zmiana od
@@ -635,10 +720,31 @@ Zdjęcie nie zostało zapisane.
 Przygotowuję zdjęcie…
 Zrób inne zdjęcie
 Nie udało się użyć tego zdjęcia. Spróbuj innego.
-To zamówienie było w trakcie wypełniania.`],
+To zamówienie było w trakcie wypełniania.
+Odbierz zamówienia
+Zdjęcie zamówienia
+Jedno zdjęcie na każdą etykietę.
+Oblicz trasę
+za godzinę
+za dostawę
+za milę
+za km
+Stawki
+Zostaw puste to, czego sklep nie płaci.
+Dotyczy tej zmiany i kolejnych. Zamknięte zmiany się nie zmieniają.
+Mile
+Kilometry
+Odległość od sklepu
+Szacunkowa. Sprawdź na etykiecie.
+Podsumowania
+Dzień
+Tydzień
+Miesiąc
+Rok
+Rok oznacza tu rok podatkowy.
+Jeszcze nic tu nie ma.
+Ta liczba jest nieprawidłowa. Przykład: 1.50`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
-Încap toate într-o singură poză.
-Poți alege mai multe poze odată.
 Comanda
 Acum mergi aici
 circa
@@ -651,7 +757,6 @@ Atenție: acest telefon nu salvează
 Magazin
 Platformă
 Citesc eticheta…
-Foto cu etichetele
 De încasat pentru magazin
 Deja plătită
 Nelivrată
@@ -665,8 +770,6 @@ conține alcool
 Livrată la
 încasat
 comenzi
-pe oră, plus
-pe comandă livrată.
 Traseu cu
 primele
 Tură de la
@@ -741,10 +844,31 @@ Fotografia nu a fost salvată.
 Pregătesc fotografia…
 Fă altă fotografie
 Nu am putut folosi fotografia. Încearcă alta.
-Completai această comandă.`],
+Completai această comandă.
+Preia comenzile
+Poza comenzii
+O poză pentru fiecare etichetă.
+Calculează ruta
+pe oră
+pe livrare
+pe milă
+pe km
+Tarife de plată
+Lasă gol ce nu plătește magazinul.
+Se aplică la această tură și la următoarele. Turele închise nu se schimbă.
+Mile
+Kilometri
+Distanța de la magazin
+Estimată. Verifică pe etichetă.
+Totaluri
+Zi
+Săptămână
+Lună
+An
+Aici, anul este anul fiscal.
+Încă nu e nimic aici.
+Numărul nu este corect. Exemplu: 1.50`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
-Hepsi tek fotoğrafa sığar.
-Aynı anda birden fazla fotoğraf seçebilirsiniz.
 Sipariş
 Şimdi buraya gidin
 yaklaşık
@@ -757,7 +881,6 @@ Dikkat: bu telefon kaydetmiyor
 Dükkân
 Platform
 Etiket okunuyor…
-Etiketlerin fotoğrafı
 Dükkân için alınacak
 Ödenmiş
 Teslim edilmedi
@@ -771,8 +894,6 @@ alkol içerir
 Teslim saati
 alınan
 sipariş
-saat başına, ayrıca
-teslim edilen sipariş başına.
 Rota:
 ilk
 Vardiya başlangıcı
@@ -847,10 +968,31 @@ Fotoğraf kaydedilmedi.
 Fotoğraf hazırlanıyor…
 Başka fotoğraf çek
 Bu fotoğraf olmadı. Başka bir tane deneyin.
-Bu siparişi dolduruyordunuz.`],
+Bu siparişi dolduruyordunuz.
+Siparişleri al
+Sipariş fotoğrafı
+Her etiket için bir fotoğraf.
+Rotayı hesapla
+saat başına
+teslimat başına
+mil başına
+km başına
+Ücret tarifeleri
+Dükkânın ödemediği alanı boş bırakın.
+Bu vardiya ve sonrakiler için geçerlidir. Kapanan vardiyalar değişmez.
+Mil
+Kilometre
+Dükkândan uzaklık
+Tahmini. Etiketten kontrol edin.
+Toplamlar
+Gün
+Hafta
+Ay
+Yıl
+Buradaki yıl, vergi yılıdır.
+Burada henüz bir şey yok.
+Bu sayı doğru değil. Örnek: 1.50`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
-يمكن جمعها كلها في صورة واحدة.
-يمكنك اختيار عدة صور دفعة واحدة.
 الطلب
 اذهب إلى هنا الآن
 حوالي
@@ -863,7 +1005,6 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 المتجر
 منصة
 جارٍ قراءة الملصق…
-صورة الملصقات
 للتحصيل لصالح المتجر
 مدفوع مسبقًا
 لم يُسلَّم
@@ -877,8 +1018,6 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 سُلِّم الساعة
 تم تحصيل
 طلبات
-في الساعة، زائد
-عن كل طلب مُسلَّم.
 مسار يضم
 أول
 المناوبة منذ
@@ -953,10 +1092,31 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 جارٍ تجهيز الصورة…
 التقط صورة أخرى
 تعذر استخدام هذه الصورة. جرّب غيرها.
-كنت تملأ هذا الطلب.`],
+كنت تملأ هذا الطلب.
+استلام الطلبات
+صورة الطلب
+صورة لكل ملصق.
+احسب المسار
+في الساعة
+لكل توصيلة
+لكل ميل
+لكل كم
+أسعار الأجر
+اترك فارغًا ما لا يدفعه المتجر.
+ينطبق على هذه المناوبة والمناوبات القادمة. المناوبات المغلقة لا تتغير.
+أميال
+كيلومترات
+المسافة من المتجر
+تقديرية. تحقق من الملصق.
+المجاميع
+يوم
+أسبوع
+شهر
+سنة
+السنة هنا هي السنة الضريبية.
+لا شيء هنا بعد.
+هذا الرقم غير صحيح. مثال: 1.50`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
-سب ایک ہی تصویر میں آ سکتے ہیں۔
-آپ ایک ساتھ کئی تصویریں چن سکتے ہیں۔
 آرڈر
 اب یہاں جائیں
 تقریباً
@@ -969,7 +1129,6 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 دکان
 پلیٹ فارم
 لیبل پڑھا جا رہا ہے…
-لیبلز کی تصویر
 دکان کے لیے وصول کریں
 پہلے سے ادا شدہ
 نہیں پہنچا
@@ -983,8 +1142,6 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 پہنچانے کا وقت
 وصول
 آرڈر
-فی گھنٹہ، اور
-فی پہنچایا گیا آرڈر۔
 راستہ:
 پہلے
 شفٹ کا آغاز
@@ -1059,7 +1216,30 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 تصویر تیار ہو رہی ہے…
 دوسری تصویر لیں
 یہ تصویر نہیں چلی۔ دوسری آزمائیں۔
-آپ یہ آرڈر بھر رہے تھے۔`]
+آپ یہ آرڈر بھر رہے تھے۔
+آرڈر لیں
+آرڈر کی تصویر
+ہر لیبل کی ایک تصویر۔
+راستہ معلوم کریں
+فی گھنٹہ
+فی ڈیلیوری
+فی میل
+فی کلومیٹر
+اجرت کے نرخ
+جو دکان ادا نہیں کرتی اسے خالی چھوڑیں۔
+یہ اس شفٹ اور اگلی شفٹوں پر لاگو ہے۔ بند شفٹیں نہیں بدلتیں۔
+میل
+کلومیٹر
+دکان سے فاصلہ
+اندازاً۔ لیبل پر دیکھ لیں۔
+کل حساب
+دن
+ہفتہ
+مہینہ
+سال
+یہاں سال سے مراد ٹیکس سال ہے۔
+ابھی یہاں کچھ نہیں۔
+یہ نمبر درست نہیں۔ مثال: 1.50`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);
