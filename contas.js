@@ -47,11 +47,12 @@ const Contas = {
   // Só com o código postal o mapa não acha a porta: exige número ou nome antes dele.
   faltaCasa(s) { const r = (s || '').replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/i, ''); return !/\d/.test(r); },
   google: e => 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(e),
+  sms: (n, loja) => 'sms:' + n + '?&body=' + encodeURIComponent(`Hi, I'm your delivery driver from ${loja}. I'm outside with your order.`),
   waze: e => 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent(e),
   varias(l) { const v = l.slice(0, 4), f = v.pop(); return Contas.google(f) + '&waypoints=' + encodeURIComponent(v.join('|')); },
   // Ao fechar o turno só ficam números: nada que identifique o cliente.
-  limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto, seq, mi }) =>
-    ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, seq, mi, ...(foto ? { foto } : {}) }),
+  limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto, seq, mi, contatos }) =>
+    ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, seq, mi, contatos, ...(foto ? { foto } : {}) }),
   // Uma ou várias etiquetas; a mesma ordem lida duas vezes entra uma só.
   lerVarias(txt) {
     const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); let j; try { j = JSON.parse(txt.slice(a, b + 1)); } catch { return []; }

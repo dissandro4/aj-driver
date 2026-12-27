@@ -83,14 +83,20 @@ function inicio() {
   ${h.length ? `<h2>${T('Turnos anteriores')}</h2><div class="g">${h.slice(0, 30).map(t => { const r = C.resumo(t, ordens(t)); return `<div class="li r"><div><b>${new Date(t.inicio).toLocaleDateString(LOCAL(), { weekday: 'short', day: 'numeric', month: 'short' })}</b><br><small>${iso(C.duracao(r.min))}, ${r.entregues} ${T('ordens')}</small></div><div class="r"><b>${libras(r.ganho)}</b><button class="t" data-a="ver" data-id="${t.id}">${T('Ver')}</button></div></div>`; }).join('')}</div>` : ''}
   ${botoes()}<p class="s" style="text-align:center;margin-top:20px" id="sync">${textoSync()}</p>`;
 }
+// O Claude não abre tel: nem sms:. Lá, passa pela página ligar.html; o número vai depois do #, que nunca chega ao servidor.
+const contato = (o, tipo, nome) => {
+  const n = o.telefone.replace(/[^\d+]/g, ''), fora = window.claude?.use && LOJA.ligar;
+  const url = fora ? LOJA.ligar + '#' + new URLSearchParams({ a: tipo, n, l: lang, ...(o.codigo ? { c: o.codigo } : {}) }) : tipo === 'sms' ? C.sms(n, LOJA.nome) : 'tel:' + n;
+  return `<a class="b" ${fora ? 'target="_blank" rel="noopener"' : ''} data-a="contatou" data-id="${esc(o.id)}" href="${esc(url)}">${T(nome)}</a>`;
+};
 function cartao(t, o, n, vez) {
   const e = esc(o.id);
   return `<div class="g"${vez ? ' data-vez' : ''}><div class="r"><small>${n ? `<b class="n">${n}</b>` : ''}${o.seq ? `<b style="color:var(--t)">${cod(t, o)}</b>, ` : ''}${esc(nomeOrdem(o))}${o.saida ? ', ' + T('saiu às') + ' ' + hm(o.saida) : ''}</small><button class="t" data-a="editar" data-id="${e}">${T('Editar')}</button></div>
   <div class="ad">${esc(o.endereco)}</div>${vez || o.km ? `<p class="s">${vez ? `<b style="color:var(--t,#fff)">${T('Agora vá para esta')}</b>` : ''}${vez && o.km ? ', ' : ''}${o.km ? T('cerca de') + ' ' + iso((o.km * 1.3 / 1.609).toFixed(1) + ' mi') : ''}</p>` : ''}${n && o.semPosicao ? `<p class="s">${T('Não achei este código postal. Veja no mapa onde encaixa.')}</p>` : ''}
-  ${o.telefone ? `<p><a href="tel:${esc(o.telefone.replace(/ /g, ''))}" style="color:var(--t)">${esc(o.telefone)}</a></p>` : ''}
   ${o.codigo ? `<p class="s">${T('Código para ligar:')} <b style="color:var(--t)">${esc(o.codigo)}</b></p>` : ''}
   <div class="r"><span class="s">${o.cobrar ? T('Receber para a loja') : T('Já está paga')}${o.alcool ? ', ' + T('tem álcool') : ''}</span>${o.cobrar ? `<span class="mid">${libras(o.cobrar)}</span>` : ''}</div>
   <div class="two"><a class="b${vez && !o.saida ? ' p' : ''}" target="_blank" rel="noopener" data-a="sair" data-id="${e}" href="${esc(C.waze(o.endereco))}">Waze</a><a class="b" target="_blank" rel="noopener" data-a="sair" data-id="${e}" href="${esc(C.google(o.endereco))}">Google Maps</a></div>
+  ${o.telefone ? `<div class="two">${contato(o, 'ligar', 'Ligar')}${contato(o, 'sms', 'Mensagem')}</div>` : ''}${o.contatos ? `<p class="s">${T('Contato às')} ${iso(o.contatos.map(hm).join(', '))}</p>` : ''}
   <button class="${vez && o.saida ? 'p ' : ''}m" data-a="entregar" data-id="${e}">${T('Entregue')}</button></div>`;
 }
 function turno(t) {
@@ -243,6 +249,7 @@ const A = {
   sair(id) { const o = doc(id); if (o && !o.saida) { guardar({ ...o, saida: Date.now() }); setTimeout(desenhar, 300); } },
   sairtodas() { const os = ordens(atual()); Rota.ordenar(os.filter(o => o.estado === 'aberta'), os, LOJA.volta || LOJA.postcode).slice(0, 4).filter(o => !o.saida).forEach(({ semPosicao, km, ...o }) => guardar({ ...o, saida: Date.now() })); setTimeout(desenhar, 300); },
   foto(id) { abrirFolha(`<div class="r"><h1 style="font-size:26px">${T('Foto da entrega')}</h1><button type="button" class="t" data-a="x">${T('Fechar')}</button></div><div id="fts"></div>`, 'ver'); mostrar(id, '#fts'); },
+  contatou(id) { const o = doc(id); if (o) { guardar({ ...o, contatos: [...(o.contatos || []), Date.now()].slice(-10) }); setTimeout(desenhar, 300); } },
   entregar(id) { folhaEntrega(doc(id)); },
   falhou() { const o = doc(val('oid')); guardar({ ...o, estado: 'falhou', recebido: 0, entregue: 0 }); fecharFolha(); desenhar(); proxima(); },
   reabrir() { const o = doc(val('oid')); guardar({ ...o, estado: 'aberta', recebido: 0, entregue: 0 }); fecharFolha(); desenhar(); proxima(); },

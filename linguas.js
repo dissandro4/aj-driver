@@ -123,7 +123,11 @@ Mes
 Año
 Aquí el año es el año fiscal.
 Aún no hay nada.
-Este número no es correcto. Ejemplo: 1.50`],
+Este número no es correcto. Ejemplo: 1.50
+Llamar
+Mensaje
+Contacto a las
+Copiar número`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -247,7 +251,11 @@ Mois
 Année
 Ici, l'année est l'année fiscale.
 Rien ici pour l'instant.
-Ce nombre n'est pas correct. Exemple : 1.50`],
+Ce nombre n'est pas correct. Exemple : 1.50
+Appeler
+Message
+Contacté à
+Copier le numéro`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -371,7 +379,11 @@ Monat
 Jahr
 Das Jahr ist hier das Steuerjahr.
 Hier ist noch nichts.
-Diese Zahl stimmt nicht. Beispiel: 1.50`],
+Diese Zahl stimmt nicht. Beispiel: 1.50
+Anrufen
+Nachricht
+Kontaktiert um
+Nummer kopieren`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -495,7 +507,11 @@ Mese
 Anno
 Qui l'anno è l'anno fiscale.
 Ancora niente qui.
-Questo numero non è corretto. Esempio: 1.50`],
+Questo numero non è corretto. Esempio: 1.50
+Chiama
+Messaggio
+Contattato alle
+Copia numero`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -619,7 +635,11 @@ Maand
 Jaar
 Het jaar is hier het belastingjaar.
 Hier is nog niets.
-Dit getal klopt niet. Voorbeeld: 1.50`],
+Dit getal klopt niet. Voorbeeld: 1.50
+Bellen
+Bericht
+Contact om
+Nummer kopiëren`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -743,7 +763,11 @@ Miesiąc
 Rok
 Rok oznacza tu rok podatkowy.
 Jeszcze nic tu nie ma.
-Ta liczba jest nieprawidłowa. Przykład: 1.50`],
+Ta liczba jest nieprawidłowa. Przykład: 1.50
+Zadzwoń
+Wiadomość
+Kontakt o
+Skopiuj numer`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -867,7 +891,11 @@ Lună
 An
 Aici, anul este anul fiscal.
 Încă nu e nimic aici.
-Numărul nu este corect. Exemplu: 1.50`],
+Numărul nu este corect. Exemplu: 1.50
+Sună
+Mesaj
+Contactat la
+Copiază numărul`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -991,7 +1019,11 @@ Ay
 Yıl
 Buradaki yıl, vergi yılıdır.
 Burada henüz bir şey yok.
-Bu sayı doğru değil. Örnek: 1.50`],
+Bu sayı doğru değil. Örnek: 1.50
+Ara
+Mesaj
+Arama saati:
+Numarayı kopyala`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1115,7 +1147,11 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 سنة
 السنة هنا هي السنة الضريبية.
 لا شيء هنا بعد.
-هذا الرقم غير صحيح. مثال: 1.50`],
+هذا الرقم غير صحيح. مثال: 1.50
+اتصل
+رسالة
+تم التواصل الساعة
+انسخ الرقم`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1239,7 +1275,11 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 سال
 یہاں سال سے مراد ٹیکس سال ہے۔
 ابھی یہاں کچھ نہیں۔
-یہ نمبر درست نہیں۔ مثال: 1.50`]
+یہ نمبر درست نہیں۔ مثال: 1.50
+کال کریں
+پیغام
+رابطہ کیا گیا:
+نمبر کاپی کریں`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);

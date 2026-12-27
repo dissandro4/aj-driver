@@ -11,6 +11,7 @@ const LOJA = {
   volta: '22 Westham Road, Weymouth, DT4 8NU',
   postcode: 'DT4 8NU',
   telefone: '01305786048',
+  ligar: 'https://dissandro4.github.io/aj-driver/ligar.html', // só usada dentro do Claude
   foto: true, // oferece foto da entrega
   fotoDias: 7
 };

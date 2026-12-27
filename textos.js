@@ -123,6 +123,10 @@ const TEXTOS_EN = {
   "Ano": "Year",
   "O ano aqui é o ano fiscal.": "The year here is the tax year.",
   "Nada aqui ainda.": "Nothing here yet.",
-  "Este número não está certo. Exemplo: 1.50": "This number is not right. Example: 1.50"
+  "Este número não está certo. Exemplo: 1.50": "This number is not right. Example: 1.50",
+  "Ligar": "Call",
+  "Mensagem": "Message",
+  "Contato às": "Contacted at",
+  "Copiar número": "Copy number"
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;
