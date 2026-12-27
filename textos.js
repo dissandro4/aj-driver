@@ -1,5 +1,7 @@
 // Português é a chave; aqui fica o inglês.
 const TEXTOS_EN = {
+  "Agora vá para esta": "Go here now",
+  "cerca de": "about",
   "Na sequência do caminho mais curto.": "In the shortest-way order.",
   "Não achei este código postal. Veja no mapa onde encaixa.": "Postcode not found. Check on the map where it fits.",
 

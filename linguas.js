@@ -1,6 +1,8 @@
 // Uma linha por frase, na ordem de TEXTOS_EN (textos.js). Frase nova entra nas doze de uma vez: testes/linguas.test.js trava se faltar.
 const LINGUAS_APP = { en: ['English'], pt: ['Português'],
-es: ['Español', `En el orden del camino más corto.
+es: ['Español', `Ahora ve aquí
+unas
+En el orden del camino más corto.
 No encuentro este código postal. Mira en el mapa dónde encaja.
 Guardado en tu cuenta
 Guardado en el teléfono, falta enviar
@@ -100,7 +102,9 @@ Preparando la foto…
 Hacer otra foto
 No pude usar esta foto. Prueba con otra.
 Estabas rellenando este pedido.`],
-fr: ['Français', `Dans l’ordre du trajet le plus court.
+fr: ['Français', `Allez ici maintenant
+environ
+Dans l’ordre du trajet le plus court.
 Code postal introuvable. Regardez sur la carte où le placer.
 Enregistré sur votre compte
 Enregistré sur le téléphone, envoi en attente
@@ -200,7 +204,9 @@ Préparation de la photo…
 Prendre une autre photo
 Photo inutilisable. Essayez-en une autre.
 Vous étiez en train de remplir cette commande.`],
-de: ['Deutsch', `In der Reihenfolge des kürzesten Weges.
+de: ['Deutsch', `Jetzt hierhin fahren
+etwa
+In der Reihenfolge des kürzesten Weges.
 Postleitzahl nicht gefunden. Schauen Sie auf der Karte, wo sie hinpasst.
 In Ihrem Konto gespeichert
 Auf dem Telefon gespeichert, wird noch gesendet
@@ -300,7 +306,9 @@ Foto wird vorbereitet…
 Neues Foto machen
 Dieses Foto ging nicht. Bitte ein anderes versuchen.
 Sie waren dabei, diese Bestellung auszufüllen.`],
-it: ['Italiano', `Nell’ordine del percorso più breve.
+it: ['Italiano', `Ora vai qui
+circa
+Nell’ordine del percorso più breve.
 Codice postale non trovato. Guarda sulla mappa dove inserirlo.
 Salvato nel tuo account
 Salvato sul telefono, invio in attesa
@@ -400,7 +408,9 @@ Preparo la foto…
 Scatta un'altra foto
 Non riesco a usare questa foto. Provane un'altra.
 Stavi compilando questo ordine.`],
-nl: ['Nederlands', `In de volgorde van de kortste route.
+nl: ['Nederlands', `Ga nu hierheen
+ongeveer
+In de volgorde van de kortste route.
 Postcode niet gevonden. Kijk op de kaart waar die past.
 Opgeslagen in uw account
 Opgeslagen op de telefoon, wacht op verzenden
@@ -500,7 +510,9 @@ Foto wordt voorbereid…
 Nieuwe foto maken
 Deze foto lukte niet. Probeer een andere.
 U was deze bestelling aan het invullen.`],
-pl: ['Polski', `W kolejności najkrótszej trasy.
+pl: ['Polski', `Teraz jedź tutaj
+około
+W kolejności najkrótszej trasy.
 Nie znaleziono kodu pocztowego. Sprawdź na mapie, gdzie pasuje.
 Zapisano na Twoim koncie
 Zapisano w telefonie, czeka na wysłanie
@@ -600,7 +612,9 @@ Przygotowuję zdjęcie…
 Zrób inne zdjęcie
 Nie udało się użyć tego zdjęcia. Spróbuj innego.
 To zamówienie było w trakcie wypełniania.`],
-ro: ['Română', `În ordinea celui mai scurt drum.
+ro: ['Română', `Acum mergi aici
+circa
+În ordinea celui mai scurt drum.
 Codul poștal nu a fost găsit. Vezi pe hartă unde se potrivește.
 Salvat în contul tău
 Salvat pe telefon, așteaptă trimiterea
@@ -700,7 +714,9 @@ Pregătesc fotografia…
 Fă altă fotografie
 Nu am putut folosi fotografia. Încearcă alta.
 Completai această comandă.`],
-tr: ['Türkçe', `En kısa yol sırasına göre.
+tr: ['Türkçe', `Şimdi buraya gidin
+yaklaşık
+En kısa yol sırasına göre.
 Posta kodu bulunamadı. Nereye uyduğuna haritadan bakın.
 Hesabınıza kaydedildi
 Telefona kaydedildi, gönderilmeyi bekliyor
@@ -800,7 +816,9 @@ Fotoğraf hazırlanıyor…
 Başka fotoğraf çek
 Bu fotoğraf olmadı. Başka bir tane deneyin.
 Bu siparişi dolduruyordunuz.`],
-ar: ['العربية', `بترتيب أقصر طريق.
+ar: ['العربية', `اذهب إلى هنا الآن
+حوالي
+بترتيب أقصر طريق.
 لم يُعثر على الرمز البريدي. انظر في الخريطة أين موضعه المناسب.
 محفوظ في حسابك
 محفوظ على الهاتف وبانتظار الإرسال
@@ -900,7 +918,9 @@ ar: ['العربية', `بترتيب أقصر طريق.
 التقط صورة أخرى
 تعذر استخدام هذه الصورة. جرّب غيرها.
 كنت تملأ هذا الطلب.`],
-ur: ['اردو', `سب سے چھوٹے راستے کی ترتیب میں۔
+ur: ['اردو', `اب یہاں جائیں
+تقریباً
+سب سے چھوٹے راستے کی ترتیب میں۔
 پوسٹ کوڈ نہیں ملا۔ نقشے پر دیکھیں کہ یہ کہاں مناسب ہے۔
 آپ کے اکاؤنٹ میں محفوظ
 فون میں محفوظ، بھیجنا باقی ہے

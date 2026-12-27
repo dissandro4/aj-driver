@@ -21,11 +21,12 @@ const Rota = {
   },
   // Sai da loja; se a última coisa que fez foi entregar, sai dessa casa. Endereço sem posição vai para o fim.
   ordenar(abertas, feitas, loja) {
-    const casa = Rota.pos(loja); if (!casa || abertas.length < 2) return abertas;
+    const casa = Rota.pos(loja); if (!casa || !abertas.length) return abertas;
     const ult = feitas.filter(o => o.entregue).sort((a, b) => b.entregue - a.entregue)[0], nova = Math.max(...abertas.map(o => o.criada || 0));
     const de = ult && ult.entregue > nova && Rota.pos(ult.endereco) || casa, com = [], sem = [];
     for (const o of abertas) { const p = Rota.pos(o.endereco); p ? com.push([o, p]) : sem.push({ ...o, semPosicao: true }); }
-    return [...Rota.melhor(de, com.map(x => x[1]), casa).map(i => com[i][0]), ...sem];
+    let at = de; // km = linha reta desde a parada anterior
+    return [...Rota.melhor(de, com.map(x => x[1]), casa).map(i => { const [o, p] = com[i], km = Rota.km(at, p); at = p; return { ...o, km }; }), ...sem];
   }
 };
 if (typeof module !== 'undefined') module.exports = Rota;
