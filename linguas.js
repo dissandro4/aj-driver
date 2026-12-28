@@ -171,7 +171,13 @@ Voy con un poco de retraso. Disculpe.
 Dirección en la etiqueta
 Lector listo.
 Preparando el lector. La primera vez tarda un poco.
-El lector no se abrió en este teléfono. Compruébelo todo.`],
+El lector no se abrió en este teléfono. Compruébelo todo.
+Lee
+Guía
+Cuenta
+Habla
+Probar con ejemplos
+Es un turno de práctica. Aquí nada es real.`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -343,7 +349,13 @@ J’ai un peu de retard. Désolé.
 Adresse sur l’étiquette
 Lecteur prêt.
 Préparation du lecteur. La première fois prend un peu de temps.
-Le lecteur ne s’est pas ouvert sur ce téléphone. Vérifiez tout.`],
+Le lecteur ne s’est pas ouvert sur ce téléphone. Vérifiez tout.
+Lit
+Guide
+Compte
+Parle
+Essayer avec des exemples
+C’est un service d’essai. Rien ici n’est réel.`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -515,7 +527,13 @@ Ich verspäte mich etwas. Entschuldigung.
 Adresse auf dem Etikett
 Leser bereit.
 Der Leser wird vorbereitet. Beim ersten Mal dauert es etwas.
-Der Leser startet auf diesem Telefon nicht. Bitte alles prüfen.`],
+Der Leser startet auf diesem Telefon nicht. Bitte alles prüfen.
+Liest
+Führt
+Zählt
+Spricht
+Mit Beispielen testen
+Das ist eine Übungsschicht. Hier ist nichts echt.`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -687,7 +705,13 @@ Sono un po’ in ritardo. Mi scusi.
 Indirizzo sull’etichetta
 Lettore pronto.
 Preparo il lettore. La prima volta ci vuole un po’.
-Il lettore non si è aperto su questo telefono. Controlla tutto.`],
+Il lettore non si è aperto su questo telefono. Controlla tutto.
+Legge
+Guida
+Conta
+Parla
+Prova con esempi
+È un turno di prova. Qui niente è reale.`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -859,7 +883,13 @@ Ik ben iets later. Sorry.
 Adres op het etiket
 Lezer klaar.
 De lezer wordt voorbereid. De eerste keer duurt het even.
-De lezer opent niet op deze telefoon. Controleer alles.`],
+De lezer opent niet op deze telefoon. Controleer alles.
+Leest
+Wijst
+Telt
+Spreekt
+Probeer met voorbeelden
+Dit is een oefendienst. Niets hier is echt.`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -1031,7 +1061,13 @@ Trochę się spóźnię. Przepraszam.
 Adres na etykiecie
 Czytnik gotowy.
 Przygotowuję czytnik. Za pierwszym razem trwa to chwilę.
-Czytnik nie otworzył się na tym telefonie. Sprawdź wszystko.`],
+Czytnik nie otworzył się na tym telefonie. Sprawdź wszystko.
+Czyta
+Prowadzi
+Liczy
+Mówi
+Wypróbuj z przykładami
+To zmiana próbna. Nic tu nie jest prawdziwe.`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -1203,7 +1239,13 @@ Vă sun acum. Răspundeți, vă rog.
 Adresa de pe etichetă
 Cititor pregătit.
 Se pregătește cititorul. Prima dată durează puțin.
-Cititorul nu s-a deschis pe acest telefon. Verificați tot.`],
+Cititorul nu s-a deschis pe acest telefon. Verificați tot.
+Citește
+Ghidează
+Numără
+Vorbește
+Încearcă cu exemple
+Este o tură de probă. Nimic de aici nu este real.`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -1375,7 +1417,13 @@ Biraz gecikiyorum. Özür dilerim.
 Etiketteki adres
 Okuyucu hazır.
 Okuyucu hazırlanıyor. İlk seferde biraz sürer.
-Okuyucu bu telefonda açılmadı. Her şeyi kontrol edin.`],
+Okuyucu bu telefonda açılmadı. Her şeyi kontrol edin.
+Okur
+Yol bulur
+Sayar
+Konuşur
+Örneklerle dene
+Bu bir deneme vardiyası. Buradaki hiçbir şey gerçek değil.`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1547,7 +1595,13 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 العنوان على الملصق
 القارئ جاهز.
 جارٍ تجهيز القارئ. تستغرق المرة الأولى بعض الوقت.
-لم يعمل القارئ على هذا الهاتف. راجع كل شيء.`],
+لم يعمل القارئ على هذا الهاتف. راجع كل شيء.
+يقرأ
+يرشد
+يحسب
+يتكلم
+جرّب بأمثلة
+هذه وردية تجريبية. لا شيء هنا حقيقي.`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1719,7 +1773,13 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 لیبل پر پتہ
 ریڈر تیار ہے۔
 ریڈر تیار ہو رہا ہے۔ پہلی بار تھوڑا وقت لگتا ہے۔
-ریڈر اس فون پر نہیں کھلا۔ سب کچھ چیک کریں۔`]
+ریڈر اس فون پر نہیں کھلا۔ سب کچھ چیک کریں۔
+پڑھتا ہے
+راستہ
+حساب
+بولتا ہے
+مثالوں کے ساتھ آزمائیں
+یہ مشق کی شفٹ ہے۔ یہاں کچھ بھی اصلی نہیں۔`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);

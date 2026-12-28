@@ -171,6 +171,12 @@ const TEXTOS_EN = {
   "Endereço na etiqueta": "Address on the label",
   "Leitor pronto.": "Reader ready.",
   "Preparando o leitor. Na primeira vez demora um pouco.": "Getting the reader ready. The first time takes a little while.",
-  "O leitor não abriu neste telefone. Confira tudo.": "The reader did not open on this phone. Check everything."
+  "O leitor não abriu neste telefone. Confira tudo.": "The reader did not open on this phone. Check everything.",
+  "Lê": "Reads",
+  "Guia": "Guides",
+  "Conta": "Counts",
+  "Fala": "Speaks",
+  "Experimentar com exemplos": "Try it with examples",
+  "Isto é um turno de treino. Nada aqui é real.": "This is a practice shift. Nothing here is real."
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;

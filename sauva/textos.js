@@ -1,5 +1,5 @@
 // Uma linha por frase, na ordem de CHAVES. Frase nova entra nas doze de uma vez: testes/linguas.test.js trava se faltar.
-const CHAVES = 'h1 sub nome add troca dica ia priv vidro noite claro cheio busca achei cartao bom ruim zoom arrasta passosH p1 d1 p2 d2 p3 d3 p4 d4 p5 d5 custoH pedidos medio com ano ds nota precoH comecar comecarP vez vezP h_1 h_2 h_3 h_4 depoisH n1 n2 n3 q1 a1 q2 a2 q3 a3 fimH ordem ganho entregue salvar feitas caixa fechar linha seda pedra doce f1 f6 galH acab ac1 ac2 ac3 precoP m1 m2 tocar parar ant prox s0 s3 dentroH dentroP corT c1 c2 c3 c4 pal tr0 tr1 lema foH foV foF fo1 fd1 fo2 fd2 fo3 fd3 fo4 fd4 fo5 fd5'.split(' ');
+const CHAVES = 'h1 sub nome add troca dica ia priv vidro noite claro cheio busca achei cartao bom ruim zoom arrasta passosH p1 d1 p2 d2 p3 d3 p4 d4 p5 d5 custoH pedidos medio com ano ds nota precoH comecar comecarP vez vezP h_1 h_2 h_3 h_4 depoisH n1 n2 n3 q1 a1 q2 a2 q3 a3 fimH ordem ganho entregue salvar feitas caixa fechar linha seda pedra doce f1 f6 galH acab ac1 ac2 ac3 precoP m1 m2 tocar parar ant prox s0 s3 dentroH dentroP corT c1 c2 c3 c4 pal tr0 tr1 lema foH foV foF fo1 fd1 fo2 fd2 fo3 fd3 fo4 fd4 fo5 fd5 gaH gaP pfT pfP suT suP frN rk1 rk2 rk3 abre'.split(' ');
 const LINGUAS = {
 en: ['English', `A delivery app that looks like your shop
 Add your logo and the app takes your colours.
@@ -108,7 +108,18 @@ Hours, pay and shop cash, always right there.
 It paints
 Your logo becomes the whole look.
 It speaks
-The driver taps a phrase. The customer gets it in their language.`],
+The driver taps a phrase. The customer gets it in their language.
+Your kitchen. Your driver. Keep what you earn.
+Platforms charge a percentage of the whole sale, not of the profit. Sauva has one fixed price and never takes a share of what you sell.
+On a platform
+Good for new customers to find you. You pay a share of every order.
+With your own app
+For customers who already know you and call you. Your name, a fixed price, no share.
+In French, “sauva” means “saved”.
+Real AI, on the phone
+Exact sums, no guessing
+Ready-made phrases
+Open the pilot app`],
 pt: ['Português', `O app de entregas com a cara da sua loja
 Ponha a sua logo e o app pega as suas cores.
 Nome da loja
@@ -216,7 +227,18 @@ Horas, ganho e dinheiro da loja, sempre à mão.
 Ela pinta
 A sua logo vira o visual inteiro.
 Ela fala
-O driver toca numa frase. O cliente recebe na língua dele.`],
+O driver toca numa frase. O cliente recebe na língua dele.
+Sua cozinha. Seu entregador. Fique com o que é seu.
+As plataformas cobram uma porcentagem da venda inteira, não do lucro. A Sauva tem um preço fixo e nunca leva uma parte do que você vende.
+Numa plataforma
+Boa para clientes novos encontrarem você. Você paga uma parte de cada pedido.
+Com o seu próprio app
+Para clientes que já conhecem você e ligam. O seu nome, preço fixo, sem sócio na venda.
+Em francês, “sauva” quer dizer “salvou”.
+IA de verdade, no telefone
+Conta exata, sem chute
+Frases prontas
+Abrir o app piloto`],
 es: ['Español', `La app de reparto con la imagen de tu tienda
 Añade tu logo y la app toma tus colores.
 Nombre de la tienda
@@ -324,7 +346,18 @@ Horas, paga y dinero de la tienda, siempre a mano.
 Pinta
 Tu logo se vuelve toda la imagen.
 Habla
-El repartidor toca una frase. El cliente la recibe en su idioma.`],
+El repartidor toca una frase. El cliente la recibe en su idioma.
+Tu cocina. Tu repartidor. Quédate con lo que ganas.
+Las plataformas cobran un porcentaje de toda la venta, no del beneficio. Sauva tiene un precio fijo y nunca se queda con una parte de lo que vendes.
+En una plataforma
+Buena para que te encuentren clientes nuevos. Pagas una parte de cada pedido.
+Con tu propia app
+Para clientes que ya te conocen y te llaman. Tu nombre, un precio fijo, sin reparto.
+En francés, “sauva” significa “salvó”.
+IA de verdad, en el teléfono
+Cuentas exactas, sin adivinar
+Frases ya preparadas
+Abrir la app piloto`],
 fr: ['Français', `L'appli de livraison à l'image de votre boutique
 Ajoutez votre logo, l'appli reprend vos couleurs.
 Nom de la boutique
@@ -432,7 +465,18 @@ Heures, paie et caisse, toujours sous la main.
 Elle peint
 Votre logo devient tout le style.
 Elle parle
-Le livreur touche une phrase. Le client la reçoit dans sa langue.`],
+Le livreur touche une phrase. Le client la reçoit dans sa langue.
+Votre cuisine. Votre livreur. Gardez ce que vous gagnez.
+Les plateformes prennent un pourcentage de toute la vente, pas du bénéfice. Sauva a un prix fixe et ne prend jamais une part de vos ventes.
+Sur une plateforme
+Utile pour que de nouveaux clients vous trouvent. Vous payez une part de chaque commande.
+Avec votre propre app
+Pour les clients qui vous connaissent déjà et vous appellent. Votre nom, un prix fixe, aucune part.
+Comme le verbe sauver : « il sauva ».
+Une vraie IA, sur le téléphone
+Des calculs exacts, sans deviner
+Des phrases toutes prêtes
+Ouvrir l’app pilote`],
 de: ['Deutsch', `Die Liefer-App im Look Ihres Ladens
 Logo hinzufügen, und die App übernimmt Ihre Farben.
 Name des Ladens
@@ -540,7 +584,18 @@ Stunden, Lohn und Ladenkasse, immer griffbereit.
 Sie malt
 Ihr Logo wird zum ganzen Look.
 Sie spricht
-Der Fahrer tippt auf einen Satz. Der Kunde erhält ihn in seiner Sprache.`],
+Der Fahrer tippt auf einen Satz. Der Kunde erhält ihn in seiner Sprache.
+Ihre Küche. Ihr Fahrer. Behalten Sie, was Sie verdienen.
+Plattformen nehmen einen Prozentsatz vom ganzen Umsatz, nicht vom Gewinn. Sauva hat einen festen Preis und nimmt nie einen Anteil an Ihren Verkäufen.
+Auf einer Plattform
+Gut, damit neue Kunden Sie finden. Sie zahlen einen Anteil jeder Bestellung.
+Mit Ihrer eigenen App
+Für Kunden, die Sie schon kennen und anrufen. Ihr Name, ein fester Preis, kein Anteil.
+Auf Französisch heißt „sauva“ „rettete“.
+Echte KI, auf dem Handy
+Genau gerechnet, nicht geraten
+Fertige Sätze
+Pilot-App öffnen`],
 it: ['Italiano', `L'app di consegne con il volto del tuo negozio
 Aggiungi il logo e l'app prende i tuoi colori.
 Nome del negozio
@@ -648,7 +703,18 @@ Ore, paga e incasso del negozio, sempre a portata di mano.
 Dipinge
 Il tuo logo diventa tutto lo stile.
 Parla
-Il driver tocca una frase. Il cliente la riceve nella sua lingua.`],
+Il driver tocca una frase. Il cliente la riceve nella sua lingua.
+La tua cucina. Il tuo fattorino. Tieni ciò che guadagni.
+Le piattaforme prendono una percentuale su tutta la vendita, non sul guadagno. Sauva ha un prezzo fisso e non prende mai una parte di ciò che vendi.
+Su una piattaforma
+Utile per farti trovare da nuovi clienti. Paghi una parte di ogni ordine.
+Con la tua app
+Per i clienti che già ti conoscono e ti chiamano. Il tuo nome, un prezzo fisso, nessuna quota.
+In francese “sauva” significa “salvò”.
+Vera IA, sul telefono
+Conti esatti, senza indovinare
+Frasi già pronte
+Apri l’app pilota`],
 nl: ['Nederlands', `De bezorgapp in de stijl van uw winkel
 Voeg uw logo toe en de app neemt uw kleuren over.
 Naam van de winkel
@@ -756,7 +822,18 @@ Uren, loon en winkelgeld, altijd bij de hand.
 Ze schildert
 Uw logo wordt de hele stijl.
 Ze spreekt
-De bezorger tikt op een zin. De klant krijgt die in zijn eigen taal.`],
+De bezorger tikt op een zin. De klant krijgt die in zijn eigen taal.
+Jouw keuken. Jouw bezorger. Houd wat je verdient.
+Platforms rekenen een percentage van de hele verkoop, niet van de winst. Sauva heeft één vaste prijs en neemt nooit een deel van je verkoop.
+Op een platform
+Goed om door nieuwe klanten gevonden te worden. Je betaalt een deel van elke bestelling.
+Met je eigen app
+Voor klanten die je al kennen en bellen. Jouw naam, een vaste prijs, geen aandeel.
+In het Frans betekent “sauva” “redde”.
+Echte AI, op de telefoon
+Exact gerekend, niet gegokt
+Kant-en-klare zinnen
+Open de pilot-app`],
 pl: ['Polski', `Aplikacja do dostaw w stylu Twojego sklepu
 Dodaj logo, a aplikacja przejmie Twoje kolory.
 Nazwa sklepu
@@ -864,7 +941,18 @@ Godziny, zarobek i gotówka sklepu zawsze pod ręką.
 Maluje
 Twoje logo staje się całym wyglądem.
 Mówi
-Kierowca dotyka zdania. Klient dostaje je w swoim języku.`],
+Kierowca dotyka zdania. Klient dostaje je w swoim języku.
+Twoja kuchnia. Twój kierowca. Zatrzymaj to, co zarabiasz.
+Platformy pobierają procent od całej sprzedaży, a nie od zysku. Sauva ma jedną stałą cenę i nigdy nie bierze części Twojej sprzedaży.
+Na platformie
+Dobra, by znaleźli Cię nowi klienci. Płacisz część każdego zamówienia.
+Z własną aplikacją
+Dla klientów, którzy już Cię znają i dzwonią. Twoja nazwa, stała cena, bez udziału.
+Po francusku „sauva” znaczy „uratował”.
+Prawdziwa AI, w telefonie
+Dokładne obliczenia, bez zgadywania
+Gotowe zdania
+Otwórz aplikację pilotażową`],
 ro: ['Română', `Aplicația de livrări cu imaginea magazinului tău
 Adaugă logoul, iar aplicația îți preia culorile.
 Numele magazinului
@@ -972,7 +1060,18 @@ Ore, câștig și banii magazinului, mereu la îndemână.
 Pictează
 Logoul tău devine tot aspectul.
 Vorbește
-Livratorul atinge o frază. Clientul o primește în limba lui.`],
+Livratorul atinge o frază. Clientul o primește în limba lui.
+Bucătăria ta. Livratorul tău. Păstrează ce câștigi.
+Platformele iau un procent din toată vânzarea, nu din profit. Sauva are un preț fix și nu ia niciodată o parte din ce vinzi.
+Pe o platformă
+Bună ca să te găsească clienți noi. Plătești o parte din fiecare comandă.
+Cu aplicația ta
+Pentru clienții care te cunosc deja și te sună. Numele tău, preț fix, fără cotă.
+În franceză, „sauva” înseamnă „a salvat”.
+AI adevărat, pe telefon
+Calcule exacte, fără ghicit
+Fraze gata pregătite
+Deschide aplicația pilot`],
 tr: ['Türkçe', `Dükkânınıza benzeyen teslimat uygulaması
 Logonuzu ekleyin, uygulama renklerinizi alsın.
 Dükkân adı
@@ -1080,7 +1179,18 @@ Saatler, kazanç ve dükkân parası hep elinizin altında.
 Boyar
 Logonuz tüm görünüme dönüşür.
 Konuşur
-Sürücü bir cümleye dokunur. Müşteri kendi dilinde alır.`],
+Sürücü bir cümleye dokunur. Müşteri kendi dilinde alır.
+Sizin mutfağınız. Sizin kuryeniz. Kazancınız sizde kalsın.
+Platformlar kârdan değil, satışın tamamından yüzde alır. Sauva sabit fiyatlıdır ve satışınızdan asla pay almaz.
+Bir platformda
+Yeni müşterilerin sizi bulması için iyidir. Her siparişten pay ödersiniz.
+Kendi uygulamanızla
+Sizi zaten tanıyan ve arayan müşteriler için. Sizin adınız, sabit fiyat, pay yok.
+Fransızcada “sauva”, “kurtardı” demektir.
+Telefonda gerçek yapay zekâ
+Tahmin yok, kesin hesap
+Hazır cümleler
+Pilot uygulamayı aç`],
 ar: ['العربية', `تطبيق توصيل يشبه متجرك
 أضف شعارك وسيأخذ التطبيق ألوانك.
 اسم المتجر
@@ -1188,7 +1298,18 @@ Sauva، السنة الأولى
 يرسم
 شعارك يصبح المظهر كله.
 يتكلم
-يلمس السائق عبارة، فتصل إلى العميل بلغته.`],
+يلمس السائق عبارة، فتصل إلى العميل بلغته.
+مطبخك. سائقك. احتفظ بما تكسبه.
+تأخذ المنصات نسبة من البيع كله، لا من الربح. لدى Sauva سعر ثابت ولا تأخذ أبدًا حصة مما تبيع.
+على منصة
+جيدة ليجدك زبائن جدد. تدفع حصة من كل طلب.
+مع تطبيقك الخاص
+للزبائن الذين يعرفونك ويتصلون بك. اسمك، وسعر ثابت، بلا حصة.
+بالفرنسية، كلمة “sauva” تعني “أنقذ”.
+ذكاء اصطناعي حقيقي على الهاتف
+حساب دقيق بلا تخمين
+عبارات جاهزة
+افتح التطبيق التجريبي`],
 ur: ['اردو', `آپ کی دکان جیسی ڈیلیوری ایپ
 اپنا لوگو لگائیں، ایپ آپ کے رنگ لے لے گی۔
 دکان کا نام
@@ -1296,7 +1417,18 @@ Sauva، پہلا سال
 یہ رنگ بھرتی ہے
 آپ کا لوگو پوری شکل بن جاتا ہے۔
 یہ بولتی ہے
-ڈرائیور ایک جملہ چھوتا ہے۔ گاہک کو اپنی زبان میں ملتا ہے۔`]
+ڈرائیور ایک جملہ چھوتا ہے۔ گاہک کو اپنی زبان میں ملتا ہے۔
+آپ کا کچن۔ آپ کا ڈرائیور۔ اپنی کمائی اپنے پاس رکھیں۔
+پلیٹ فارم منافع پر نہیں، پوری فروخت پر فیصد لیتے ہیں۔ Sauva کی ایک مقررہ قیمت ہے اور یہ آپ کی فروخت میں سے کبھی حصہ نہیں لیتی۔
+پلیٹ فارم پر
+نئے گاہکوں تک پہنچنے کے لیے اچھا ہے۔ آپ ہر آرڈر کا حصہ دیتے ہیں۔
+اپنی ایپ کے ساتھ
+ان گاہکوں کے لیے جو آپ کو جانتے ہیں اور کال کرتے ہیں۔ آپ کا نام، مقررہ قیمت، کوئی حصہ نہیں۔
+فرانسیسی میں “sauva” کا مطلب ہے “بچا لیا”۔
+فون پر اصلی AI
+درست حساب، کوئی اندازہ نہیں
+تیار جملے
+پائلٹ ایپ کھولیں`]
 };
 for (const k in LINGUAS) { const l = LINGUAS[k][1].split('\n'); LINGUAS[k] = { nome: LINGUAS[k][0], n: l.length, t: Object.fromEntries(CHAVES.map((c, i) => [c, l[i]])) }; }
 if (typeof module !== 'undefined') module.exports = { LINGUAS, CHAVES };

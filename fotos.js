@@ -1,6 +1,6 @@
 // Foto da entrega: pequena, só neste telefone, apagada sozinha depois de LOJA.fotoDias.
 const Fotos = (() => {
-  const abrir = () => new Promise((ok, no) => { const r = indexedDB.open('aj-fotos', 1); r.onupgradeneeded = () => r.result.createObjectStore('f', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const abrir = () => new Promise((ok, no) => { const r = indexedDB.open((LOJA.prefixo || 'aj') + '-fotos', 1); r.onupgradeneeded = () => r.result.createObjectStore('f', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const fazer = async (modo, f) => { const db = await abrir(); try { return await new Promise((ok, no) => { const t = db.transaction('f', modo), r = f(t.objectStore('f')); t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => no(t.error); }); } finally { db.close(); } };
   return {
     async reduzir(arq, max = 100 * 1024) {

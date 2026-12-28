@@ -3,7 +3,8 @@ const $ = s => document.querySelector(s), C = Contas, app = $('#app'), sheet = $
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const hm = t => t ? new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
 const novo = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-let lang = 'en'; try { lang = localStorage.getItem('aj-lang') || 'en'; } catch {}
+const PX = LOJA.prefixo || 'aj'; // cada app guarda as suas escolhas
+let lang = 'en'; try { lang = localStorage.getItem(PX + '-lang') || 'en'; } catch {}
 if (!LINGUAS_APP[lang]) lang = 'en';
 const T = s => LINGUAS_APP[lang].t[s] || s, rtl = () => lang === 'ar' || lang === 'ur';
 const iso = s => rtl() ? '\u2066' + s + '\u2069' : s; // números e horas não se invertem em árabe e urdu
@@ -85,7 +86,7 @@ function inicio() {
   return `<div class="r" style="align-items:flex-start"><div class="r" style="justify-content:flex-start"><img class="logo" src="${LOGO}" alt=""><div><h1>${esc(LOJA.nome)}</h1><small>${T('App do driver')}</small></div></div>${botaoLingua()}</div>
   <div class="g"><label class="f" style="margin:0">${T('Início do turno')}<input type="time" id="hi" value="${hm(Date.now())}"></label>${campoAte(0)}
   <p class="s">${tarifa(cfg())}</p>
-  <button class="p m" data-a="abrir">${T('Começar turno')}</button></div>
+  <button class="p m" data-a="abrir">${T('Começar turno')}</button>${LOJA.piloto ? `<button class="m" data-a="treino">${T('Experimentar com exemplos')}</button>` : ''}</div>
   ${h.length ? `<h2>${T('Turnos anteriores')}</h2><div class="g">${h.slice(0, 30).map(t => { const r = C.resumo(t, ordens(t)); return `<div class="li r"><div><b>${new Date(t.inicio).toLocaleDateString(LOCAL(), { weekday: 'short', day: 'numeric', month: 'short' })}</b><br><small>${iso(C.duracao(r.min))}, ${r.entregues} ${T('ordens')}</small></div><div class="r"><b>${libras(r.ganho)}</b><button class="t" data-a="ver" data-id="${t.id}">${T('Ver')}</button></div></div>`; }).join('')}</div>` : ''}
   ${botoes()}<p class="s" style="text-align:center;margin-top:20px" id="sync">${textoSync()}</p>`;
 }
@@ -97,7 +98,7 @@ const contato = (o, tipo, nome, f = 0, k = 'en') => {
 };
 const em = (k, s) => LINGUAS_APP[k].t[s] || s, dirDe = k => k === 'ar' || k === 'ur' ? 'rtl' : 'ltr';
 // Os robôs aparecem na hora em que trabalham; quem não quiser, esconde.
-let robos = true; try { robos = localStorage.getItem('aj-robos') !== '0'; } catch {}
+let robos = true; try { robos = localStorage.getItem(PX + '-robos') !== '0'; } catch {}
 const robo = (k, mexe) => robos ? `<span class="rb${mexe ? ' mexe' : ''}">${Robos.svg(k)}</span>` : '';
 function folhaFala(o, k = 'en') {
   abrirFolha(`<div class="r"><div class="r" style="justify-content:flex-start">${robo('fala', 1)}<h1 style="font-size:26px">${T('Mensagem ao cliente')}</h1></div><button type="button" class="t" data-a="x">${T('Fechar')}</button></div>
@@ -114,16 +115,23 @@ function cartao(t, o, n, vez) {
   ${o.telefone ? `<div class="two">${contato(o, 'ligar', T('Ligar'))}<button data-a="fala" data-id="${e}">${T('Mensagem')}</button></div>` : ''}${o.contatos ? `<p class="s">${T('Contato às')} ${iso(o.contatos.map(hm).join(', '))}</p>` : ''}
   <button class="${vez && o.saida ? 'p ' : ''}m" data-a="entregar" data-id="${e}">${T('Entregue')}</button></div>`;
 }
+// A equipe: cada robô mostra um dado vivo e, ao toque, faz o trabalho dele. O que tem a próxima tarefa fica aceso.
+function equipe(t, r, fila) {
+  const o = fila[0], fala = fila.find(x => x.telefone), vez = passou(t) ? 'conta' : o ? 'guia' : 'le';
+  const l = [['le', 'Lê', T('Foto'), 'coletar', ''], ['guia', 'Guia', o ? o.km ? iso((o.km * 1.3 / 1.609).toFixed(1) + ' mi') : '…' : '–', 'guiar', o], ['conta', 'Conta', libras(r.ganho), 'fechos', ''], ['fala', 'Fala', fala ? T('Mensagem') : '–', 'fala', fala]];
+  return `<div class="eq">${l.map(([k, n, v, a, x]) => `<button data-a="${a}"${x?.id ? ` data-id="${esc(x.id)}"` : ''}${x === undefined ? ' disabled' : ''}${k === vez ? ' class="vez"' : ''}>${robo(k, k === vez)}<b>${T(n)}</b><small${k === 'conta' ? ' id="eqg"' : ''}>${v}</small></button>`).join('')}</div>`;
+}
 const passou = t => !!t.ate && Date.now() >= t.ate;
 function turno(t) {
   const os = ordens(t), r = C.resumo(t, os, Date.now()), fila = Rota.ordenar(os.filter(o => o.estado === 'aberta'), os, saida()), fim = os.filter(o => o.estado !== 'aberta').reverse();
   return `<div class="r"><div class="r" style="justify-content:flex-start"><img class="logo" style="width:44px;height:44px;border-radius:12px" src="${LOGO}" alt=""><b>${T('Turno desde')} ${hm(t.inicio)}${t.ate ? `<br><small>${T('até')} ${iso(hm(t.ate))}</small>` : ''}</b></div><div class="r" style="gap:2px"><button class="t" data-a="hora">${T('Mudar hora')}</button>${botaoLingua()}</div></div>
-  <div class="g"><div class="r"><div><small>${T('Seu ganho')}</small><div class="big" id="gan">${libras(r.ganho)}</div></div>${robo('conta', 1)}</div><div class="cta" id="cta">${linhas(t, r)}</div>
+  ${t.treino ? `<p class="s" style="text-align:center;margin-top:12px">${T('Isto é um turno de treino. Nada aqui é real.')}</p>` : ''}${LOJA.equipe ? equipe(t, r, fila) : ''}
+  <div class="g"><div class="r"><div><small>${T('Seu ganho')}</small><div class="big" id="gan">${libras(r.ganho)}</div></div>${LOJA.equipe ? '' : robo('conta', 1)}</div><div class="cta" id="cta">${linhas(t, r)}</div>
   ${r.recebido ? `<div class="cta cx"><div class="r"><span>${T('Dinheiro dos clientes')}</span><b>${libras(r.loja)}</b></div>${caixa(t, true)}<p class="s">${T(r.loja ? 'Entregue à loja. Não faz parte do seu ganho.' : 'Tudo já está com a loja.')}</p></div>` : ''}</div>
   ${passou(t) ? `<div class="w" role="status"><b>${T('Chegou a hora combinada:')} ${iso(hm(t.ate))}</b><p class="s">${T('A contagem parou. O que falta entregar pode terminar com calma.')}</p><div class="two"><button data-a="seguir">${T('Continuar contando')}</button><button class="${fila.length ? '' : 'p'}" style="min-height:52px;font-size:17px" data-a="fechar">${T('Fechar turno')}</button></div></div>` : ''}
   ${aviso ? `<div class="w" role="status">${esc(aviso)}</div>` : ''}
   <button class="${fila.length ? '' : 'p '}m" data-a="coletar">${T('Coletar ordens')}</button>
-  ${fila.length > 1 ? `<a class="b m" target="_blank" rel="noopener" data-a="sairtodas" href="${esc(C.varias(fila.map(o => o.endereco)))}">${T('Rota com')} ${fila.length > 4 ? T('as primeiras') + ' 4' : fila.length} ${T('ordens')}</a><div class="r" style="justify-content:center;margin-top:8px">${robo('guia', 1)}<p class="s">${T('Na sequência do caminho mais curto.')}</p></div>` : ''}
+  ${fila.length > 1 ? `<a class="b m" target="_blank" rel="noopener" data-a="sairtodas" href="${esc(C.varias(fila.map(o => o.endereco)))}">${T('Rota com')} ${fila.length > 4 ? T('as primeiras') + ' 4' : fila.length} ${T('ordens')}</a><div class="r" style="justify-content:center;margin-top:8px">${LOJA.equipe ? '' : robo('guia', 1)}<p class="s">${T('Na sequência do caminho mais curto.')}</p></div>` : ''}
   ${fila.map((o, i) => cartao(t, o, fila.length > 1 ? i + 1 : 0, !i)).join('')}
   ${fim.length ? `<h2>${T('Concluídas')}</h2><div class="g">${fim.map(o => `<div class="li r"><div><b>${o.seq ? cod(t, o) : esc(nomeOrdem(o))}</b><br><small>${o.seq ? esc(nomeOrdem(o)) + ', ' : ''}${o.estado === 'falhou' ? T('Não entregue') : T('Entregue às') + ' ' + hm(o.entregue)}${o.cortesia ? ', ' + T('Cortesia').toLocaleLowerCase(lang) : ''}${o.recebido ? ', ' + T('recebeu') + ' ' + libras(o.recebido) : ''}${o.mi ? ', ' + dMi(t, o) : ''}</small></div><div class="r" style="gap:0">${o.foto ? `<button class="t" data-a="foto" data-id="${esc(o.id)}">${T('Foto')}</button>` : ''}<button class="t" data-a="editar" data-id="${esc(o.id)}">${T('Editar')}</button></div></div>`).join('')}</div>` : ''}
   <button class="m" style="margin-top:28px" data-a="fechar">${T('Fechar turno')}</button>${botoes()}
@@ -268,10 +276,17 @@ const A = {
   hora() { const t = atual(); abrirFolha(`${cab(T('Início do turno'))}<label class="f">${T('Hora')}<input type="time" id="hn" value="${hm(t.inicio)}"></label>${campoAte(t.ate)}<button class="p m">${T('Salvar')}</button>`, 'hora'); },
   seguir() { const { ate, ...t } = atual(); guardar(t); desenhar(); },
   coletar() { folhaColeta(); },
+  guiar() { document.querySelector('[data-vez]')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); },
+  // Só no piloto: ordens inventadas, com telefones reservados pela Ofcom para exemplos.
+  treino() {
+    const i = Date.now(), t = { id: novo('t'), inicio: i - 95 * 6e4, porHora: cfg().porHora, porOrdem: cfg().porOrdem, porMilha: 0, unidade: cfg().unidade, conta: 1, pagaTentativa: true, treino: true, seq: 4 }; guardar(t);
+    [['7 Example Street, Weymouth, DT4 7AN', 1840, 1], ['24 Sample Road, Weymouth, DT3 5AA', 0], ['3 Practice Lane, Weymouth, DT4 9TJ', 2250], ['11 Sample Close, Weymouth, DT3 6QE', 1475]].forEach(([endereco, cobrar, fim], n) => guardar({ id: novo('o') + n, turno: t.id, seq: n + 1, criada: i - 4e6 + n, estado: fim ? 'entregue' : 'aberta', recebido: fim ? cobrar : 0, ...(fim ? { entregue: i - 24e5 } : {}), endereco, cobrar, numero: '', telefone: '07700 90012' + n, tipo: 'loja', mi: estima(endereco), est: true }));
+    desenhar(); scrollTo(0, 0);
+  },
   rota() { S.coleta = false; fecharFolha(); desenhar(); (document.querySelector('[data-vez]') || app).scrollIntoView({ block: 'start' }); },
   pagamento() { folhaPagamento(); },
   fechos(k) { folhaFechos(k); },
-  robos() { robos = !robos; try { localStorage.setItem('aj-robos', robos ? 1 : 0); } catch {} desenhar(); },
+  robos() { robos = !robos; try { localStorage.setItem(PX + '-robos', robos ? 1 : 0); } catch {} desenhar(); },
   fala(id) { folhaFala(doc(id)); },
   voz(i) { const k = $('#lk').value, u = new SpeechSynthesisUtterance(em(k, C.FRASES[i])); u.lang = { en: 'en-GB', pt: 'pt-PT', ar: 'ar-SA', ur: 'ur-PK' }[k] || k + '-' + k.toUpperCase(); speechSynthesis.cancel(); speechSynthesis.speak(u); },
   // Levar turnos fechados de um aparelho para outro: só números, sem cliente.
@@ -293,7 +308,7 @@ const A = {
   retomar(id) { if (atual()) return erro(T('Feche o turno atual primeiro.')); const { ordens: os = [], fim, ...t } = doc(id); guardar(t); os.forEach(o => guardar({ endereco: '', telefone: '', ...o, turno: id })); fecharFolha(); desenhar(); },
   async copiar(id, b) { try { await navigator.clipboard.writeText(textoResumo(doc(id))); b.textContent = T('Copiado'); } catch { erro(textoResumo(doc(id))); $('#erro').style.whiteSpace = 'pre-wrap'; } },
   linguas() { abrirFolha(`<div class="r"><h1 style="font-size:26px">${LINGUAS_APP[lang].nome}</h1><button type="button" class="t" data-a="x">${T('Fechar')}</button></div><div class="lgs">${Object.entries(LINGUAS_APP).map(([k, v]) => `<button type="button" data-a="lingua" data-id="${k}" lang="${k}" aria-current="${k === lang}"><b>${k.toUpperCase()}</b><span>${v.nome}</span></button>`).join('')}</div>`, 'ver'); },
-  lingua(k) { lang = LINGUAS_APP[k] ? k : 'en'; try { localStorage.setItem('aj-lang', lang); } catch {} fecharFolha(); desenhar(); },
+  lingua(k) { lang = LINGUAS_APP[k] ? k : 'en'; try { localStorage.setItem(PX + '-lang', lang); } catch {} fecharFolha(); desenhar(); },
   x() { const c = sheet.firstChild?.dataset.f === 'coleta'; if (c) return A.rota(); fecharFolha(); proxima(); }
 };
 const F = {
@@ -344,7 +359,7 @@ document.addEventListener('input', e => {
   if (sheet.firstChild?.dataset.f === 'ordem') { S.rascunho = { ...(doc(val('oid')) || {}), endereco: val('en'), numero: val('nu'), telefone: val('te'), cobrar: C.pence(val('co')) || 0, tipo: lig('pl') ? 'plataforma' : 'loja', alcool: lig('al'), codigo: val('cd'), mi: (+val('mi').replace(',', '.') || 0) / (uni() === 'km' ? 1.609344 : 1) }; persistir(); }
 });
 let jaPassou = false;
-setInterval(() => { const t = atual(), g = $('#gan'); if (t && passou(t) && !jaPassou && !sheet.classList.contains('on')) { jaPassou = true; desenhar(); scrollTo({ top: 0, behavior: 'smooth' }); return; } jaPassou = !!t && passou(t) && jaPassou; if (t && g) { const r = C.resumo(t, ordens(t), Date.now()); g.textContent = libras(r.ganho); $('#cta').innerHTML = linhas(t, r); } }, 15000);
+setInterval(() => { const t = atual(), g = $('#gan'); if (t && passou(t) && !jaPassou && !sheet.classList.contains('on')) { jaPassou = true; desenhar(); scrollTo({ top: 0, behavior: 'smooth' }); return; } jaPassou = !!t && passou(t) && jaPassou; if (t && g) { const r = C.resumo(t, ordens(t), Date.now()); g.textContent = libras(r.ganho); if ($('#eqg')) $('#eqg').textContent = libras(r.ganho); $('#cta').innerHTML = linhas(t, r); } }, 15000);
 addEventListener('online', enviar); document.addEventListener('visibilitychange', () => { if (!document.hidden) enviar(); });
 desenhar(); if (S.rascunho && atual()) folhaOrdem(S.rascunho, T('Você estava preenchendo esta ordem.')); else if (atual()) proxima();
 if (!LOJA.previa) Fotos.vencer(LOJA.fotoDias || 7).catch(() => {});

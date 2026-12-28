@@ -1,14 +1,15 @@
 // Leitura da foto no próprio telefone: a imagem não sai do aparelho.
 // Dois passos: um modelo acha as linhas de texto, outro lê cada linha. Se o telefone não aguentar, entra o leitor antigo.
 {
+  const OCR = (typeof LOJA !== 'undefined' && LOJA.ocr) || 'ocr/';
   const u = p => new URL(p, location.href).href, script = p => new Promise((ok, no) => { const s = document.createElement('script'); s.src = p; s.onload = ok; s.onerror = no; document.head.append(s); });
   const tela = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), pincel = c => c.getContext('2d', { willReadFrequently: true });
   let motor = null, velho = null, estado = 'baixa', falha = '';
   const carregar = () => motor ||= (async () => {
-    if (!window.ort) await script('ocr/ort.wasm.min.js');
-    ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = { wasm: u('ocr/ort-wasm-simd-threaded.wasm'), mjs: u('ocr/ort-wasm-simd-threaded.mjs') };
-    const abrir = f => ort.InferenceSession.create(u('ocr/' + f), { executionProviders: ['wasm'] });
-    const letras = [...(await (await fetch('ocr/letras.txt')).text())]; return { acha: await abrir('acha.onnx'), le: await abrir('le.onnx'), letras };
+    if (!window.ort) await script(OCR + 'ort.wasm.min.js');
+    ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = { wasm: u(OCR + 'ort-wasm-simd-threaded.wasm'), mjs: u(OCR + 'ort-wasm-simd-threaded.mjs') };
+    const abrir = f => ort.InferenceSession.create(u(OCR + f), { executionProviders: ['wasm'] });
+    const letras = [...(await (await fetch(OCR + 'letras.txt')).text())]; return { acha: await abrir('acha.onnx'), le: await abrir('le.onnx'), letras };
   })().then(m => { estado = 'pronto'; return m; }, e => { motor = null; estado = 'falhou'; falha = String(e?.message || e).slice(0, 90); throw e; });
 
   // Imagem para o modelo: três planos, azul primeiro.
@@ -97,7 +98,7 @@
   }
   // O leitor antigo, mais fraco: só quando o novo não abre neste telefone.
   async function antigo(im, loja) {
-    velho ||= (async () => { if (!window.Tesseract) await script('ocr/tesseract.min.js'); return Tesseract.createWorker('eng', 1, { workerPath: u('ocr/worker.min.js'), corePath: u('ocr'), langPath: u('ocr'), workerBlobURL: false }); })().catch(e => { velho = null; throw e; });
+    velho ||= (async () => { if (!window.Tesseract) await script(OCR + 'tesseract.min.js'); return Tesseract.createWorker('eng', 1, { workerPath: u(OCR + 'worker.min.js'), corePath: u(OCR.slice(0, -1)), langPath: u(OCR.slice(0, -1)), workerBlobURL: false }); })().catch(e => { velho = null; throw e; });
     const w = await velho; let melhor = null;
     for (const modo of ['6', '4', '11']) { await w.setParameters({ tessedit_pageseg_mode: modo, preserve_interword_spaces: '1' }); const o = analisarEtiqueta((await w.recognize(im)).data.text, loja); if (!melhor || nota(o) > nota(melhor)) melhor = o; if (nota(o) >= 9) break; }
     return melhor;
