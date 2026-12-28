@@ -40,7 +40,7 @@ async function enviar() {
 const marcar = () => { const e = $('#sync'); if (e) e.textContent = textoSync(); };
 const textoSync = () => estado === 'conta' ? T('Salvo na sua conta') : estado === 'espera' ? T('Salvo no telefone, envio pendente') : local ? T('Salvo só neste telefone') : T('Atenção: este telefone não está salvando');
 async function ligar() {
-  if (!window.claude?.use) { numerar(); if (window.LeitorLocal) { sample = LeitorLocal; desenhar(); if (sheet.firstChild?.dataset.f === 'coleta') folhaColeta(); setTimeout(() => LeitorLocal.preparar(), 1200); } return; }
+  if (!window.claude?.use) { numerar(); if (window.LeitorLocal) { sample = LeitorLocal; desenhar(); if (sheet.firstChild?.dataset.f === 'coleta') folhaColeta(); setTimeout(() => LeitorLocal.preparar().then(leitor), 300); } return; }
   claude.use('sample').then(async s => { if (s && (await s.limits()).images) { sample = s; desenhar(); if (sheet.firstChild?.dataset.f === 'coleta') folhaColeta(); } }).catch(() => {});
   try {
     const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) return;
@@ -201,20 +201,24 @@ const paraLer = async f => {
   return new Promise(r => cv.toBlob(r, 'image/jpeg', .85));
 };
 // Lê uma ou várias etiquetas e abre uma folha de conferência para cada, em fila.
+let recortes = [];
+const leitor = () => { const e = $('#lei'); if (!e) return; const s = LeitorLocal.estado; e.textContent = s === 'pronto' ? T('Leitor pronto.') : s === 'falhou' ? T('O leitor não abriu neste telefone. Confira tudo.') + ' ' + LeitorLocal.falha : T('Preparando o leitor. Na primeira vez demora um pouco.'); };
 async function ler(fs) {
-  lendo = true; aviso = ''; folhaColeta(); let l = [];
+  lendo = true; aviso = ''; recortes = []; folhaColeta(); let l = [];
   try {
     if (sample.local) for (const f of fs) l.push(await sample.ler(f, LOJA).catch(() => null)); else {
     const images = await Promise.all(fs.slice(0, 8).map(paraLer)), ab = new AbortController(), tm = setTimeout(() => ab.abort(), 60000);
     const r = await sample(PEDIDO, { images, modelTier: 'default', cache: false, signal: ab.signal }); clearTimeout(tm);
     l = C.lerVarias(r.text); }
   } catch (e) { aviso = e?.code === 'rate_limited' ? T('Limite de leituras atingido. Digite esta ordem.') : ''; }
+  recortes = l.map(o => { const r = o?.recorte; if (o) delete o.recorte; return r; }); // a foto nunca é guardada
   lendo = false; if (!atual()) return; if (!l.length) l = [null];
   S.espera = l.map((o, i) => ({ ...(o || { tipo: 'loja' }), n: i + 1, de: l.length })); proxima(); aviso = '';
 }
 function proxima() {
   const x = S.espera?.shift(); if (!x) { if (S.coleta && atual()) folhaColeta(); return; } const { n, de, ...o } = x;
   folhaOrdem(o, (de > 1 ? `${T('Ordem')} ${n}/${de}. ` : '') + (o.endereco ? T('Confira com a etiqueta antes de salvar.') + (o.fraca ? ' ' + T('Leitura fraca: confira cada letra do endereço.') : '') + (o.pagoDuvida ? ' ' + T('Não ficou claro se está paga.') : '') : aviso || T('Não consegui ler o endereço. Digite abaixo.')));
+  const r = recortes[n - 1], e = $('#en'); if (r && e) { const i = new Image(); i.className = 'rec'; i.alt = T('Endereço na etiqueta'); i.src = r; e.closest('label').before(i); }
   S.rascunho = o; persistir();
 }
 
@@ -229,9 +233,9 @@ function folhaColeta() {
   abrirFolha(`<div class="r"><h1 style="font-size:26px">${T('Coletar ordens')}</h1><button type="button" class="t" data-a="rota">${T('Fechar')}</button></div>
   <div class="r" style="justify-content:flex-start">${sample ? robo('le', lendo) : ''}<p class="s">${T('Várias ordens? Coloque todas antes de sair.')} ${sample ? T('Uma foto para cada etiqueta.') : ''}</p></div>
   ${l.length ? `<div class="g">${l.map((o, i) => `<div class="li r"><div><b>${T('Ordem')} ${i + 1}</b><br><small><bdi dir="ltr">${esc(o.endereco)}</bdi></small></div><button type="button" class="t" data-a="editar" data-id="${esc(o.id)}">${T('Editar')}</button></div>`).join('')}</div>` : ''}
-  ${sample ? `<input type="file" id="foto" accept="image/*" multiple ${lendo ? 'disabled' : ''}><label for="foto" class="b ${l.length ? '' : 'p '}m" role="status">${lendo ? T('Lendo a etiqueta…') : `${T('Foto da ordem')} ${n}`}</label>` : ''}
+  ${sample ? `<input type="file" id="foto" accept="image/*" multiple ${lendo ? 'disabled' : ''}><label for="foto" class="b ${l.length ? '' : 'p '}m" role="status">${lendo ? T('Lendo a etiqueta…') : `${T('Foto da ordem')} ${n}`}</label>${sample.local ? '<p class="s" id="lei" style="text-align:center"></p>' : ''}` : ''}
   ${lendo ? '' : `<button type="button" class="m" data-a="nova">${T('Digitar uma ordem')}</button>`}
-  ${l.length && !lendo ? `<button type="button" class="p m" data-a="rota">${T('Calcular a rota')}</button>` : ''}`, 'coleta'); persistir();
+  ${l.length && !lendo ? `<button type="button" class="p m" data-a="rota">${T('Calcular a rota')}</button>` : ''}`, 'coleta'); persistir(); leitor();
 }
 // ---- pagamento e fechamentos ----
 const cap = x => x[0].toLocaleUpperCase(lang) + x.slice(1);

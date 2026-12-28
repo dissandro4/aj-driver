@@ -34,7 +34,7 @@ const Tema = (() => {
     return r.slice(0, 4).map(b => hex(b.soma.map(v => v / b.forte)));
   }
   // Paletas prontas, para quem não tem logo ou quer algo mais calmo. Nome de cidade não precisa de tradução.
-  const PALETAS = { Oslo: ['#8398ad', '#eef3f8'], Lisboa: ['#6484d6', '#4468ee'], Kyoto: ['#9a84b0', '#f2eaf7'], Milano: ['#a06a80', '#f8e8ee'], Siena: ['#b58268', '#f8e9df'], Dubai: ['#b59c72', '#f6eedb'], Dublin: ['#7a9584', '#ecf4ef'], Berlin: ['#727682', '#f0f1f4'] };
+  const PALETAS = { Devon: ['#3f8f99', '#e2f3f0'], Oslo: ['#8398ad', '#eef3f8'], Kyoto: ['#9a84b0', '#f2eaf7'], Milano: ['#a06a80', '#f8e8ee'], Siena: ['#b58268', '#f8e9df'], Dubai: ['#b59c72', '#f6eedb'], Dublin: ['#7a9584', '#ecf4ef'], Berlin: ['#727682', '#f0f1f4'] };
   // Translúcido: três luzes atrás de painéis de vidro. A luz só vai até onde o texto continua legível.
   const vizinha = c => { const [r, g, b] = rgb(c); return hex([r * .55 + g * .45, g * .55 + b * .45, b * .55 + r * .45]); };
   const viva = (c, k) => { const x = rgb(c), m = (x[0] + x[1] + x[2]) / 3; return hex(x.map(v => m + (v - m) * k)); };

@@ -7,6 +7,10 @@ function cepParecido(l) {
   for (const m of l.toUpperCase().matchAll(/(?<![A-Z0-9])([A-Z0-9]{2})([A-Z0-9]{1,2})\s*([A-Z0-9])([A-Z0-9]{2})(?![A-Z0-9])/g)) { const c = [...m[1]].map(a).join('') + [...m[2]].map(n).join('') + ' ' + n(m[3]) + [...m[4]].map(a).join(''); if (cepExiste(c)) return { c, m: m[0], i: m.index }; }
   return null;
 }
+// Cidade com uma ou duas letras trocadas volta ao nome certo.
+const CIDADES = ['Weymouth', 'Portland', 'Dorchester', 'Chickerell', 'Bridport'];
+const trocas = (a, b) => { let l = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(l[j] + 1, n[j - 1] + 1, l[j - 1] + (a[i - 1] !== b[j - 1])); l = n; } return l[b.length]; };
+const cidadeCerta = s => /^[a-z0-9]{6,12}$/i.test(s) && CIDADES.find(c => trocas(s.toLowerCase(), c.toLowerCase()) <= 2) || s;
 function analisarEtiqueta(texto, loja) {
   const L = texto.split('\n').map(s => s.replace(/[|_~“”"]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean), tudo = L.join('\n');
   const num = s => s.replace(/\D/g, ''), junta = s => s.replace(/\s/g, '').toUpperCase();
@@ -19,7 +23,7 @@ function analisarEtiqueta(texto, loja) {
     const fora = /order|customer|details|deliver|total|tel|call|code|\d{2}\/\d{2}\/\d{2,4}|\d{2}:\d{2}/i, antes = [], mesma = L[i].replace(RE, '').replace(/[,\s]+$/, '');
     for (let k = i - 1; k >= 0 && k >= i - 4 && !fora.test(L[k]); k--) { antes.unshift(L[k]); if (/^\W*\d+[a-z]?\b/i.test(L[k])) { if (k && /\b(flat|apartment|apt|unit|room|floor|hotel|house|court|lodge)\b/i.test(L[k - 1]) && !fora.test(L[k - 1])) antes.unshift(L[k - 1]); break; } }
     const n = antes.findIndex(l => /^\W*\d+[a-z]?\b|\b(flat|apartment|apt|unit|room|floor|hotel|house|court|lodge)\b/i.test(l));
-    endereco = [...(n >= 0 ? antes.slice(n) : antes.slice(-2)), mesma, pc].map(s => s.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)]+$/g, '')).filter(Boolean).join(', ');
+    endereco = [...(n >= 0 ? antes.slice(n) : antes.slice(-2)), mesma, pc].map(s => s.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)]+$/g, '')).filter(Boolean).map(cidadeCerta).join(', ');
   }
   const fones = (tudo.match(/(?:\+44|0)[\d ]{9,13}/g) || []).map(s => s.trim()).filter(s => { const d = num(s); return d.length >= 10 && d.length <= 12 && d !== loja.telefone; });
   const plataforma = /verification|customer\s*id/i.test(tudo);

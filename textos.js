@@ -167,6 +167,10 @@ const TEXTOS_EN = {
   "Não acho a sua porta. Pode me ajudar?": "I can’t find your door. Can you help me?",
   "Pode descer, por favor?": "Can you come down, please?",
   "Vou ligar agora. Atenda, por favor.": "I’m calling you now. Please answer.",
-  "Vou me atrasar um pouco. Desculpe.": "I’m running a little late. Sorry."
+  "Vou me atrasar um pouco. Desculpe.": "I’m running a little late. Sorry.",
+  "Endereço na etiqueta": "Address on the label",
+  "Leitor pronto.": "Reader ready.",
+  "Preparando o leitor. Na primeira vez demora um pouco.": "Getting the reader ready. The first time takes a little while.",
+  "O leitor não abriu neste telefone. Confira tudo.": "The reader did not open on this phone. Check everything."
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;

@@ -167,7 +167,11 @@ Llego en 5 minutos.
 No encuentro su puerta. ¿Puede ayudarme?
 ¿Puede bajar, por favor?
 Le llamo ahora. Conteste, por favor.
-Voy con un poco de retraso. Disculpe.`],
+Voy con un poco de retraso. Disculpe.
+Dirección en la etiqueta
+Lector listo.
+Preparando el lector. La primera vez tarda un poco.
+El lector no se abrió en este teléfono. Compruébelo todo.`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -335,7 +339,11 @@ J’arrive dans 5 minutes.
 Je ne trouve pas votre porte. Pouvez-vous m’aider ?
 Pouvez-vous descendre, s’il vous plaît ?
 Je vous appelle maintenant. Répondez, s’il vous plaît.
-J’ai un peu de retard. Désolé.`],
+J’ai un peu de retard. Désolé.
+Adresse sur l’étiquette
+Lecteur prêt.
+Préparation du lecteur. La première fois prend un peu de temps.
+Le lecteur ne s’est pas ouvert sur ce téléphone. Vérifiez tout.`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -503,7 +511,11 @@ Ich bin in 5 Minuten da.
 Ich finde Ihre Tür nicht. Können Sie mir helfen?
 Können Sie bitte herunterkommen?
 Ich rufe Sie jetzt an. Bitte gehen Sie ran.
-Ich verspäte mich etwas. Entschuldigung.`],
+Ich verspäte mich etwas. Entschuldigung.
+Adresse auf dem Etikett
+Leser bereit.
+Der Leser wird vorbereitet. Beim ersten Mal dauert es etwas.
+Der Leser startet auf diesem Telefon nicht. Bitte alles prüfen.`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -671,7 +683,11 @@ Arrivo tra 5 minuti.
 Non trovo la sua porta. Può aiutarmi?
 Può scendere, per favore?
 La chiamo adesso. Risponda, per favore.
-Sono un po’ in ritardo. Mi scusi.`],
+Sono un po’ in ritardo. Mi scusi.
+Indirizzo sull’etichetta
+Lettore pronto.
+Preparo il lettore. La prima volta ci vuole un po’.
+Il lettore non si è aperto su questo telefono. Controlla tutto.`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -839,7 +855,11 @@ Ik ben er over 5 minuten.
 Ik kan uw deur niet vinden. Kunt u mij helpen?
 Kunt u naar beneden komen, alstublieft?
 Ik bel u nu. Neem alstublieft op.
-Ik ben iets later. Sorry.`],
+Ik ben iets later. Sorry.
+Adres op het etiket
+Lezer klaar.
+De lezer wordt voorbereid. De eerste keer duurt het even.
+De lezer opent niet op deze telefoon. Controleer alles.`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -1007,7 +1027,11 @@ Będę za 5 minut.
 Nie mogę znaleźć drzwi. Czy można mi pomóc?
 Czy można zejść na dół?
 Teraz dzwonię. Proszę odebrać.
-Trochę się spóźnię. Przepraszam.`],
+Trochę się spóźnię. Przepraszam.
+Adres na etykiecie
+Czytnik gotowy.
+Przygotowuję czytnik. Za pierwszym razem trwa to chwilę.
+Czytnik nie otworzył się na tym telefonie. Sprawdź wszystko.`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -1175,7 +1199,11 @@ Ajung în 5 minute.
 Nu găsesc ușa. Mă puteți ajuta?
 Puteți coborî, vă rog?
 Vă sun acum. Răspundeți, vă rog.
-Întârzii puțin. Îmi cer scuze.`],
+Întârzii puțin. Îmi cer scuze.
+Adresa de pe etichetă
+Cititor pregătit.
+Se pregătește cititorul. Prima dată durează puțin.
+Cititorul nu s-a deschis pe acest telefon. Verificați tot.`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -1343,7 +1371,11 @@ Siparişinizle kapıdayım.
 Kapınızı bulamıyorum. Yardım eder misiniz?
 Aşağı inebilir misiniz, lütfen?
 Şimdi sizi arıyorum. Lütfen açın.
-Biraz gecikiyorum. Özür dilerim.`],
+Biraz gecikiyorum. Özür dilerim.
+Etiketteki adres
+Okuyucu hazır.
+Okuyucu hazırlanıyor. İlk seferde biraz sürer.
+Okuyucu bu telefonda açılmadı. Her şeyi kontrol edin.`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1511,7 +1543,11 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 لا أجد بابك. هل يمكنك مساعدتي؟
 هل يمكنك النزول من فضلك؟
 سأتصل بك الآن. أرجو الرد.
-سأتأخر قليلًا. أعتذر.`],
+سأتأخر قليلًا. أعتذر.
+العنوان على الملصق
+القارئ جاهز.
+جارٍ تجهيز القارئ. تستغرق المرة الأولى بعض الوقت.
+لم يعمل القارئ على هذا الهاتف. راجع كل شيء.`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1679,7 +1715,11 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 مجھے آپ کا دروازہ نہیں مل رہا۔ کیا آپ مدد کر سکتے ہیں؟
 کیا آپ نیچے آ سکتے ہیں؟
 میں ابھی آپ کو کال کر رہا ہوں۔ براہ کرم اٹھائیں۔
-مجھے تھوڑی دیر ہو جائے گی۔ معذرت۔`]
+مجھے تھوڑی دیر ہو جائے گی۔ معذرت۔
+لیبل پر پتہ
+ریڈر تیار ہے۔
+ریڈر تیار ہو رہا ہے۔ پہلی بار تھوڑا وقت لگتا ہے۔
+ریڈر اس فون پر نہیں کھلا۔ سب کچھ چیک کریں۔`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);
