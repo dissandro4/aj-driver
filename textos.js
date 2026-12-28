@@ -155,6 +155,7 @@ const TEXTOS_EN = {
   "Trazer turnos": "Bring shifts in",
   "Copiar turnos": "Copy shifts",
   "Cole aqui o código dos turnos.": "Paste the shifts code here.",
-  "Este código não está certo.": "This code isn’t right."
+  "Este código não está certo.": "This code isn’t right.",
+  "Leitura fraca: confira cada letra do endereço.": "Weak reading: check every letter of the address."
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;

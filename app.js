@@ -40,7 +40,7 @@ async function enviar() {
 const marcar = () => { const e = $('#sync'); if (e) e.textContent = textoSync(); };
 const textoSync = () => estado === 'conta' ? T('Salvo na sua conta') : estado === 'espera' ? T('Salvo no telefone, envio pendente') : local ? T('Salvo só neste telefone') : T('Atenção: este telefone não está salvando');
 async function ligar() {
-  if (!window.claude?.use) { numerar(); if (window.LeitorLocal) { sample = LeitorLocal; desenhar(); } return; }
+  if (!window.claude?.use) { numerar(); if (window.LeitorLocal) { sample = LeitorLocal; desenhar(); if (sheet.firstChild?.dataset.f === 'coleta') folhaColeta(); setTimeout(() => LeitorLocal.preparar(), 1200); } return; }
   claude.use('sample').then(async s => { if (s && (await s.limits()).images) { sample = s; desenhar(); if (sheet.firstChild?.dataset.f === 'coleta') folhaColeta(); } }).catch(() => {});
   try {
     const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) return;
@@ -205,7 +205,7 @@ async function ler(fs) {
 }
 function proxima() {
   const x = S.espera?.shift(); if (!x) { if (S.coleta && atual()) folhaColeta(); return; } const { n, de, ...o } = x;
-  folhaOrdem(o, (de > 1 ? `${T('Ordem')} ${n}/${de}. ` : '') + (o.endereco ? T('Confira com a etiqueta antes de salvar.') + (o.pagoDuvida ? ' ' + T('Não ficou claro se está paga.') : '') : aviso || T('Não consegui ler o endereço. Digite abaixo.')));
+  folhaOrdem(o, (de > 1 ? `${T('Ordem')} ${n}/${de}. ` : '') + (o.endereco ? T('Confira com a etiqueta antes de salvar.') + (o.fraca ? ' ' + T('Leitura fraca: confira cada letra do endereço.') : '') + (o.pagoDuvida ? ' ' + T('Não ficou claro se está paga.') : '') : aviso || T('Não consegui ler o endereço. Digite abaixo.')));
   S.rascunho = o; persistir();
 }
 

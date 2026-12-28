@@ -155,7 +155,8 @@ Al cerrar va al más cercano: a veces a favor de la tienda, a veces del repartid
 Traer turnos
 Copiar turnos
 Pega aquí el código de los turnos.
-Este código no es correcto.`],
+Este código no es correcto.
+Lectura débil: revisa cada letra de la dirección.`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -311,7 +312,8 @@ Heures pleines
 Importer des services
 Copier les services
 Collez ici le code des services.
-Ce code n’est pas correct.`],
+Ce code n’est pas correct.
+Lecture faible : vérifiez chaque lettre de l’adresse.`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -467,7 +469,8 @@ Am Ende wird zum nächsten Wert gerundet: mal zugunsten des Ladens, mal des Fahr
 Schichten holen
 Schichten kopieren
 Fügen Sie hier den Schicht-Code ein.
-Dieser Code stimmt nicht.`],
+Dieser Code stimmt nicht.
+Schwach gelesen: Bitte jeden Buchstaben der Adresse prüfen.`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -623,7 +626,8 @@ Alla fine va al più vicino: a volte a favore del negozio, a volte del corriere.
 Importa turni
 Copia turni
 Incolla qui il codice dei turni.
-Questo codice non è corretto.`],
+Questo codice non è corretto.
+Lettura debole: controlla ogni lettera dell’indirizzo.`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -779,7 +783,8 @@ Aan het eind wordt afgerond op het dichtstbijzijnde: soms in het voordeel van de
 Diensten ophalen
 Diensten kopiëren
 Plak hier de code van de diensten.
-Deze code klopt niet.`],
+Deze code klopt niet.
+Zwak gelezen: controleer elke letter van het adres.`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -935,7 +940,8 @@ Na koniec zaokrągla do najbliższej wartości: raz na korzyść sklepu, raz kie
 Wczytaj zmiany
 Kopiuj zmiany
 Wklej tutaj kod zmian.
-Ten kod jest nieprawidłowy.`],
+Ten kod jest nieprawidłowy.
+Słaby odczyt: sprawdź każdą literę adresu.`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -1091,7 +1097,8 @@ La final se rotunjește la cel mai apropiat: uneori în favoarea magazinului, al
 Adu ture
 Copiază turele
 Lipește aici codul turelor.
-Acest cod nu este corect.`],
+Acest cod nu este corect.
+Citire slabă: verifică fiecare literă a adresei.`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -1247,7 +1254,8 @@ Sonunda en yakınına yuvarlanır: bazen dükkânın, bazen sürücünün lehine
 Vardiya getir
 Vardiyaları kopyala
 Vardiya kodunu buraya yapıştırın.
-Bu kod doğru değil.`],
+Bu kod doğru değil.
+Zayıf okuma: adresin her harfini kontrol edin.`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1403,7 +1411,8 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 إحضار الورديات
 نسخ الورديات
 الصق رمز الورديات هنا.
-هذا الرمز غير صحيح.`],
+هذا الرمز غير صحيح.
+قراءة ضعيفة: تحقق من كل حرف في العنوان.`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1559,7 +1568,8 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 شفٹیں لائیں
 شفٹیں کاپی کریں
 شفٹوں کا کوڈ یہاں پیسٹ کریں۔
-یہ کوڈ درست نہیں ہے۔`]
+یہ کوڈ درست نہیں ہے۔
+کمزور پڑھائی: پتے کا ہر حرف جانچیں۔`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);
