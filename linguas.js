@@ -156,7 +156,18 @@ Traer turnos
 Copiar turnos
 Pega aquí el código de los turnos.
 Este código no es correcto.
-Lectura débil: revisa cada letra de la dirección.`],
+Lectura débil: revisa cada letra de la dirección.
+Mensaje al cliente
+Idioma del cliente
+Decirlo en voz alta
+Ocultar robots
+Mostrar robots
+Estoy en la puerta con su pedido.
+Llego en 5 minutos.
+No encuentro su puerta. ¿Puede ayudarme?
+¿Puede bajar, por favor?
+Le llamo ahora. Conteste, por favor.
+Voy con un poco de retraso. Disculpe.`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -313,7 +324,18 @@ Importer des services
 Copier les services
 Collez ici le code des services.
 Ce code n’est pas correct.
-Lecture faible : vérifiez chaque lettre de l’adresse.`],
+Lecture faible : vérifiez chaque lettre de l’adresse.
+Message au client
+Langue du client
+Dire à voix haute
+Masquer les robots
+Afficher les robots
+Je suis à la porte avec votre commande.
+J’arrive dans 5 minutes.
+Je ne trouve pas votre porte. Pouvez-vous m’aider ?
+Pouvez-vous descendre, s’il vous plaît ?
+Je vous appelle maintenant. Répondez, s’il vous plaît.
+J’ai un peu de retard. Désolé.`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -470,7 +492,18 @@ Schichten holen
 Schichten kopieren
 Fügen Sie hier den Schicht-Code ein.
 Dieser Code stimmt nicht.
-Schwach gelesen: Bitte jeden Buchstaben der Adresse prüfen.`],
+Schwach gelesen: Bitte jeden Buchstaben der Adresse prüfen.
+Nachricht an den Kunden
+Sprache des Kunden
+Laut vorlesen
+Roboter ausblenden
+Roboter anzeigen
+Ich stehe mit Ihrer Bestellung vor der Tür.
+Ich bin in 5 Minuten da.
+Ich finde Ihre Tür nicht. Können Sie mir helfen?
+Können Sie bitte herunterkommen?
+Ich rufe Sie jetzt an. Bitte gehen Sie ran.
+Ich verspäte mich etwas. Entschuldigung.`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -627,7 +660,18 @@ Importa turni
 Copia turni
 Incolla qui il codice dei turni.
 Questo codice non è corretto.
-Lettura debole: controlla ogni lettera dell’indirizzo.`],
+Lettura debole: controlla ogni lettera dell’indirizzo.
+Messaggio al cliente
+Lingua del cliente
+Dillo ad alta voce
+Nascondi i robot
+Mostra i robot
+Sono alla porta con il suo ordine.
+Arrivo tra 5 minuti.
+Non trovo la sua porta. Può aiutarmi?
+Può scendere, per favore?
+La chiamo adesso. Risponda, per favore.
+Sono un po’ in ritardo. Mi scusi.`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -784,7 +828,18 @@ Diensten ophalen
 Diensten kopiëren
 Plak hier de code van de diensten.
 Deze code klopt niet.
-Zwak gelezen: controleer elke letter van het adres.`],
+Zwak gelezen: controleer elke letter van het adres.
+Bericht aan de klant
+Taal van de klant
+Hardop zeggen
+Robots verbergen
+Robots tonen
+Ik sta voor de deur met uw bestelling.
+Ik ben er over 5 minuten.
+Ik kan uw deur niet vinden. Kunt u mij helpen?
+Kunt u naar beneden komen, alstublieft?
+Ik bel u nu. Neem alstublieft op.
+Ik ben iets later. Sorry.`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -941,7 +996,18 @@ Wczytaj zmiany
 Kopiuj zmiany
 Wklej tutaj kod zmian.
 Ten kod jest nieprawidłowy.
-Słaby odczyt: sprawdź każdą literę adresu.`],
+Słaby odczyt: sprawdź każdą literę adresu.
+Wiadomość do klienta
+Język klienta
+Powiedz na głos
+Ukryj roboty
+Pokaż roboty
+Jestem pod drzwiami z zamówieniem.
+Będę za 5 minut.
+Nie mogę znaleźć drzwi. Czy można mi pomóc?
+Czy można zejść na dół?
+Teraz dzwonię. Proszę odebrać.
+Trochę się spóźnię. Przepraszam.`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -1098,7 +1164,18 @@ Adu ture
 Copiază turele
 Lipește aici codul turelor.
 Acest cod nu este corect.
-Citire slabă: verifică fiecare literă a adresei.`],
+Citire slabă: verifică fiecare literă a adresei.
+Mesaj către client
+Limba clientului
+Spune cu voce tare
+Ascunde roboții
+Arată roboții
+Sunt la ușă cu comanda dumneavoastră.
+Ajung în 5 minute.
+Nu găsesc ușa. Mă puteți ajuta?
+Puteți coborî, vă rog?
+Vă sun acum. Răspundeți, vă rog.
+Întârzii puțin. Îmi cer scuze.`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -1255,7 +1332,18 @@ Vardiya getir
 Vardiyaları kopyala
 Vardiya kodunu buraya yapıştırın.
 Bu kod doğru değil.
-Zayıf okuma: adresin her harfini kontrol edin.`],
+Zayıf okuma: adresin her harfini kontrol edin.
+Müşteriye mesaj
+Müşterinin dili
+Sesli söyle
+Robotları gizle
+Robotları göster
+Siparişinizle kapıdayım.
+5 dakika içinde oradayım.
+Kapınızı bulamıyorum. Yardım eder misiniz?
+Aşağı inebilir misiniz, lütfen?
+Şimdi sizi arıyorum. Lütfen açın.
+Biraz gecikiyorum. Özür dilerim.`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1412,7 +1500,18 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 نسخ الورديات
 الصق رمز الورديات هنا.
 هذا الرمز غير صحيح.
-قراءة ضعيفة: تحقق من كل حرف في العنوان.`],
+قراءة ضعيفة: تحقق من كل حرف في العنوان.
+رسالة إلى العميل
+لغة العميل
+انطقها بصوت عالٍ
+إخفاء الروبوتات
+إظهار الروبوتات
+أنا عند الباب ومعي طلبك.
+سأصل خلال 5 دقائق.
+لا أجد بابك. هل يمكنك مساعدتي؟
+هل يمكنك النزول من فضلك؟
+سأتصل بك الآن. أرجو الرد.
+سأتأخر قليلًا. أعتذر.`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1569,7 +1668,18 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 شفٹیں کاپی کریں
 شفٹوں کا کوڈ یہاں پیسٹ کریں۔
 یہ کوڈ درست نہیں ہے۔
-کمزور پڑھائی: پتے کا ہر حرف جانچیں۔`]
+کمزور پڑھائی: پتے کا ہر حرف جانچیں۔
+گاہک کو پیغام
+گاہک کی زبان
+بلند آواز میں بولیں
+روبوٹ چھپائیں
+روبوٹ دکھائیں
+میں آپ کا آرڈر لے کر دروازے پر ہوں۔
+میں 5 منٹ میں پہنچ رہا ہوں۔
+مجھے آپ کا دروازہ نہیں مل رہا۔ کیا آپ مدد کر سکتے ہیں؟
+کیا آپ نیچے آ سکتے ہیں؟
+میں ابھی آپ کو کال کر رہا ہوں۔ براہ کرم اٹھائیں۔
+مجھے تھوڑی دیر ہو جائے گی۔ معذرت۔`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);

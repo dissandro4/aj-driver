@@ -9,7 +9,8 @@ const q = new URLSearchParams(location.hash.slice(1)), $ = i => document.getElem
 history.replaceState(null, '', location.pathname); document.documentElement.lang = l; document.documentElement.dir = l === 'ar' || l === 'ur' ? 'rtl' : 'ltr'; document.title = T('Ligar');
 if (!n) location.replace('./'); else {
   $('n').textContent = n; $('ligar').textContent = T('Ligar'); $('sms').textContent = T('Mensagem'); $('copia').textContent = T('Copiar número');
-  $('ligar').href = 'tel:' + n; $('sms').href = Contas.sms(n, LOJA.nome); if (c) { const b = document.createElement('b'); b.textContent = c; $('c').append(T('Código para ligar:') + ' ', b); $('c').hidden = false; }
+  const k = LINGUAS_APP[q.get('k')] ? q.get('k') : 'en', f = Contas.FRASES[+q.get('m')] || Contas.FRASES[0];
+  $('ligar').href = 'tel:' + n; $('sms').href = Contas.sms(n, LOJA.nome, LINGUAS_APP[k].t[f] || f); if (c) { const b = document.createElement('b'); b.textContent = c; $('c').append(T('Código para ligar:') + ' ', b); $('c').hidden = false; }
   const a = q.get('a') === 'sms' ? 'sms' : 'ligar'; $(a).className = 'p';
   $('copia').onclick = async () => { try { await navigator.clipboard.writeText(n); $('copia').textContent = T('Copiado'); } catch {} };
   if (!c || a === 'sms') location.href = $(a).href; // com código, a pessoa lê antes de ligar

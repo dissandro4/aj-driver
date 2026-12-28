@@ -54,7 +54,9 @@ const Contas = {
   // Só com o código postal o mapa não acha a porta: exige número ou nome antes dele.
   faltaCasa(s) { const r = (s || '').replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/i, ''); return !/\d/.test(r); },
   google: e => 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(e),
-  sms: (n, loja) => 'sms:' + n + '?&body=' + encodeURIComponent(`Hi, I'm your delivery driver from ${loja}. I'm outside with your order.`),
+  // Frases prontas: o driver lê na língua dele, o cliente recebe na sua. Tradução feita antes, sem adivinhar na hora.
+  FRASES: ['Estou na porta com o seu pedido.', 'Chego em 5 minutos.', 'Não acho a sua porta. Pode me ajudar?', 'Pode descer, por favor?', 'Vou ligar agora. Atenda, por favor.', 'Vou me atrasar um pouco. Desculpe.'],
+  sms: (n, loja, frase) => 'sms:' + n + '?&body=' + encodeURIComponent(loja + ': ' + frase),
   waze: e => 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent(e),
   varias(l) { const v = l.slice(0, 4), f = v.pop(); return Contas.google(f) + '&waypoints=' + encodeURIComponent(v.join('|')); },
   // Ao fechar o turno só ficam números: nada que identifique o cliente.

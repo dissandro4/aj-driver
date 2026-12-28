@@ -156,6 +156,17 @@ const TEXTOS_EN = {
   "Copiar turnos": "Copy shifts",
   "Cole aqui o código dos turnos.": "Paste the shifts code here.",
   "Este código não está certo.": "This code isn’t right.",
-  "Leitura fraca: confira cada letra do endereço.": "Weak reading: check every letter of the address."
+  "Leitura fraca: confira cada letra do endereço.": "Weak reading: check every letter of the address.",
+  "Mensagem ao cliente": "Message the customer",
+  "Língua do cliente": "Customer’s language",
+  "Falar em voz alta": "Say it out loud",
+  "Esconder robôs": "Hide robots",
+  "Mostrar robôs": "Show robots",
+  "Estou na porta com o seu pedido.": "I’m at the door with your order.",
+  "Chego em 5 minutos.": "I’ll be there in 5 minutes.",
+  "Não acho a sua porta. Pode me ajudar?": "I can’t find your door. Can you help me?",
+  "Pode descer, por favor?": "Can you come down, please?",
+  "Vou ligar agora. Atenda, por favor.": "I’m calling you now. Please answer.",
+  "Vou me atrasar um pouco. Desculpe.": "I’m running a little late. Sorry."
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;
