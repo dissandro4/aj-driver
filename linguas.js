@@ -151,7 +151,11 @@ Cómo contar el tiempo
 Por minuto
 Cada 15 minutos
 Horas completas
-Al cerrar va al más cercano: a veces a favor de la tienda, a veces del repartidor.`],
+Al cerrar va al más cercano: a veces a favor de la tienda, a veces del repartidor.
+Traer turnos
+Copiar turnos
+Pega aquí el código de los turnos.
+Este código no es correcto.`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -303,7 +307,11 @@ Comment compter le temps
 À la minute
 Toutes les 15 minutes
 Heures pleines
-À la fin, on arrondit au plus proche : parfois en faveur de la boutique, parfois du livreur.`],
+À la fin, on arrondit au plus proche : parfois en faveur de la boutique, parfois du livreur.
+Importer des services
+Copier les services
+Collez ici le code des services.
+Ce code n’est pas correct.`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -455,7 +463,11 @@ So wird die Zeit gezählt
 Minutengenau
 Je 15 Minuten
 Volle Stunden
-Am Ende wird zum nächsten Wert gerundet: mal zugunsten des Ladens, mal des Fahrers.`],
+Am Ende wird zum nächsten Wert gerundet: mal zugunsten des Ladens, mal des Fahrers.
+Schichten holen
+Schichten kopieren
+Fügen Sie hier den Schicht-Code ein.
+Dieser Code stimmt nicht.`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -607,7 +619,11 @@ Come contare il tempo
 Al minuto
 Ogni 15 minuti
 Ore intere
-Alla fine va al più vicino: a volte a favore del negozio, a volte del corriere.`],
+Alla fine va al più vicino: a volte a favore del negozio, a volte del corriere.
+Importa turni
+Copia turni
+Incolla qui il codice dei turni.
+Questo codice non è corretto.`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -759,7 +775,11 @@ Hoe tijd wordt geteld
 Per minuut
 Per 15 minuten
 Hele uren
-Aan het eind wordt afgerond op het dichtstbijzijnde: soms in het voordeel van de winkel, soms van de bezorger.`],
+Aan het eind wordt afgerond op het dichtstbijzijnde: soms in het voordeel van de winkel, soms van de bezorger.
+Diensten ophalen
+Diensten kopiëren
+Plak hier de code van de diensten.
+Deze code klopt niet.`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -911,7 +931,11 @@ Jak liczyć czas
 Co do minuty
 Co 15 minut
 Pełne godziny
-Na koniec zaokrągla do najbliższej wartości: raz na korzyść sklepu, raz kierowcy.`],
+Na koniec zaokrągla do najbliższej wartości: raz na korzyść sklepu, raz kierowcy.
+Wczytaj zmiany
+Kopiuj zmiany
+Wklej tutaj kod zmian.
+Ten kod jest nieprawidłowy.`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -1063,7 +1087,11 @@ Cum se socotește timpul
 La minut
 La 15 minute
 Ore întregi
-La final se rotunjește la cel mai apropiat: uneori în favoarea magazinului, alteori a șoferului.`],
+La final se rotunjește la cel mai apropiat: uneori în favoarea magazinului, alteori a șoferului.
+Adu ture
+Copiază turele
+Lipește aici codul turelor.
+Acest cod nu este corect.`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -1215,7 +1243,11 @@ Süre nasıl sayılır
 Dakika dakika
 15 dakikada bir
 Tam saat
-Sonunda en yakınına yuvarlanır: bazen dükkânın, bazen sürücünün lehine.`],
+Sonunda en yakınına yuvarlanır: bazen dükkânın, bazen sürücünün lehine.
+Vardiya getir
+Vardiyaları kopyala
+Vardiya kodunu buraya yapıştırın.
+Bu kod doğru değil.`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1367,7 +1399,11 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 بالدقيقة
 كل 15 دقيقة
 ساعات كاملة
-في النهاية يُقرَّب إلى الأقرب: أحيانًا لصالح المتجر وأحيانًا لصالح السائق.`],
+في النهاية يُقرَّب إلى الأقرب: أحيانًا لصالح المتجر وأحيانًا لصالح السائق.
+إحضار الورديات
+نسخ الورديات
+الصق رمز الورديات هنا.
+هذا الرمز غير صحيح.`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1519,7 +1555,11 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 منٹ کے حساب سے
 ہر 15 منٹ
 پورے گھنٹے
-آخر میں قریب ترین پر جاتا ہے: کبھی دکان کے حق میں، کبھی ڈرائیور کے۔`]
+آخر میں قریب ترین پر جاتا ہے: کبھی دکان کے حق میں، کبھی ڈرائیور کے۔
+شفٹیں لائیں
+شفٹیں کاپی کریں
+شفٹوں کا کوڈ یہاں پیسٹ کریں۔
+یہ کوڈ درست نہیں ہے۔`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);

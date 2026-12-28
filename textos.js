@@ -151,6 +151,10 @@ const TEXTOS_EN = {
   "Por minuto": "By the minute",
   "De 15 em 15 minutos": "Every 15 minutes",
   "Hora cheia": "Full hours",
-  "Ao fechar, vai para o mais próximo: às vezes a favor da loja, às vezes do driver.": "At the end it goes to the nearest one: sometimes in the shop’s favour, sometimes in the driver’s."
+  "Ao fechar, vai para o mais próximo: às vezes a favor da loja, às vezes do driver.": "At the end it goes to the nearest one: sometimes in the shop’s favour, sometimes in the driver’s.",
+  "Trazer turnos": "Bring shifts in",
+  "Copiar turnos": "Copy shifts",
+  "Cole aqui o código dos turnos.": "Paste the shifts code here.",
+  "Este código não está certo.": "This code isn’t right."
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;

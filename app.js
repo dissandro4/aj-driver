@@ -244,7 +244,8 @@ function folhaFechos(tipo = 'dia') {
   abrirFolha(`<div class="r"><h1 style="font-size:26px">${T('Fechamentos')}</h1><button type="button" class="t" data-a="x">${T('Fechar')}</button></div>
   <div class="abas">${[['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês'], ['ano', 'Ano']].map(x => `<button type="button" data-a="fechos" data-id="${x[0]}" aria-pressed="${x[0] === tipo}">${T(x[1])}</button>`).join('')}</div>
   ${g.size ? `<div class="g">${[...g].sort((a, b) => b[0] - a[0]).slice(0, 60).map(([k, s]) => `<div class="li r"><div><b>${nome(k)}</b><br><small>${iso(C.duracao(s.min))}, ${s.n} ${s.n === 1 ? T('ordem entregue') : T('ordens entregues')}</small></div><b>${libras(s.ganho)}</b></div>`).join('')}</div>` : `<p>${T('Nada aqui ainda.')}</p>`}
-  ${tipo === 'ano' ? `<p class="s">${T('O ano aqui é o ano fiscal.')}</p>` : ''}`, 'ver');
+  ${tipo === 'ano' ? `<p class="s">${T('O ano aqui é o ano fiscal.')}</p>` : ''}
+  <div class="two"><button type="button" data-a="colar">${T('Trazer turnos')}</button><button type="button" data-a="levar">${T('Copiar turnos')}</button></div>`, 'ver');
 }
 
 // ---- ações ----
@@ -257,6 +258,9 @@ const A = {
   rota() { S.coleta = false; fecharFolha(); desenhar(); (document.querySelector('[data-vez]') || app).scrollIntoView({ block: 'start' }); },
   pagamento() { folhaPagamento(); },
   fechos(k) { folhaFechos(k); },
+  // Levar turnos fechados de um aparelho para outro: só números, sem cliente.
+  async levar(_, b) { const x = JSON.stringify(turnos().filter(t => t.fim)); try { await navigator.clipboard.writeText(x); b.textContent = T('Copiado'); } catch { erro(x); } },
+  colar() { abrirFolha(`${cab(T('Trazer turnos'))}<label class="f">${T('Cole aqui o código dos turnos.')}<textarea id="tc" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label><button class="p m">${T('Salvar')}</button>`, 'colar'); },
   nova() { folhaOrdem({ tipo: 'loja' }); },
   editar(id) { folhaOrdem(doc(id)); },
   sair(id) { const o = doc(id); if (o && !o.saida) { guardar({ ...o, saida: Date.now() }); setTimeout(desenhar, 300); } },
@@ -285,6 +289,7 @@ const F = {
     const mudou = sa !== saida(); guardar({ id: 'config', ...c, saida: sa });
     if (atual()) { guardar({ ...atual(), ...c }); if (mudou) for (const o of ordens(atual()).filter(o => o.est)) guardar({ ...o, mi: estima(o.endereco) }); } return 1;
   },
+  colar() { const v = C.lerTurnos(val('tc')); if (!v.length) return erro(T('Este código não está certo.')); for (const x of v) if (!S.docs[x.id]) guardar(x); return 1; },
   hora() { const h = C.hora(val('hn'), new Date()); if (!h) return erro(T('Escolha uma hora.')); const { ate, ...t } = atual(); guardar({ ...t, inicio: h, ...lerAte(h) }); return 1; },
   ordem() {
     const a = doc(val('oid')), en = val('en').replace(/\s*\n\s*/g, ', '), co = C.pence(val('co'));

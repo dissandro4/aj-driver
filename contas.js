@@ -60,6 +60,13 @@ const Contas = {
   // Ao fechar o turno só ficam números: nada que identifique o cliente.
   limpar: ({ id, numero, tipo, cobrar, recebido, estado, saida, entregue, criada, foto, seq, mi, est, contatos, naLoja, cortesia }) =>
     ({ id, numero: tipo === 'loja' ? numero : '', tipo, cobrar, recebido, estado, saida, entregue, criada, seq, mi, est, contatos, naLoja, cortesia, ...(foto ? { foto } : {}) }),
+  // Turnos fechados colados de outro aparelho. Só passa o que é número ou marca conhecida; o resto fica de fora.
+  lerTurnos(txt) {
+    let j; try { j = JSON.parse(txt.replace(/[“”]/g, '"').slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); } catch { return []; }
+    const id = x => /^[a-z0-9]{2,40}$/i.test(x), n = (o, ks) => Object.fromEntries(ks.filter(k => Number.isFinite(o[k]) && o[k] >= 0).map(k => [k, o[k]])), l = (o, ks) => Object.fromEntries(ks.filter(k => typeof o[k] === 'boolean').map(k => [k, o[k]]));
+    return (Array.isArray(j) ? j : []).filter(t => t && id(t.id) && t.inicio > 0 && t.fim > t.inicio && Array.isArray(t.ordens)).map(t => ({ id: t.id, porHora: 0, porOrdem: 0, ...n(t, ['inicio', 'fim', 'ate', 'porHora', 'porOrdem', 'porMilha', 'conta', 'seq']), unidade: t.unidade === 'km' ? 'km' : 'mi', ...l(t, ['pagaTentativa']),
+      ordens: t.ordens.filter(o => o && id(o.id)).map(o => ({ id: o.id, cobrar: 0, recebido: 0, ...n(o, ['cobrar', 'recebido', 'saida', 'entregue', 'criada', 'seq', 'mi', 'naLoja']), ...l(o, ['est', 'cortesia']), tipo: o.tipo === 'loja' ? 'loja' : 'plataforma', numero: /^\d{1,6}$/.test(o.numero) ? String(o.numero) : '', estado: o.estado === 'falhou' ? 'falhou' : 'entregue' })) }));
+  },
   // Uma ou várias etiquetas; a mesma ordem lida duas vezes entra uma só.
   lerVarias(txt) {
     const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); let j; try { j = JSON.parse(txt.slice(a, b + 1)); } catch { return []; }
