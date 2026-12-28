@@ -3,7 +3,7 @@ const V = 'aj-191971e1', BASE = ['./', 'ligar.html', 'app.js', 'contas.js', 'loj
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(BASE.map(x => new Request(x, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('aj-') && x !== V && x !== 'aj-ocr').map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return; const u = new URL(e.request.url), mesmo = u.origin === location.origin;
+  if (e.request.method !== 'GET') return; const u = new URL(e.request.url), mesmo = u.origin === location.origin; if (u.pathname.includes('/sauva/')) return; // o site da Sauva mora ao lado e não é do app
   if (!mesmo && !/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return;
   const cofre = u.pathname.includes('/ocr/') || !mesmo ? 'aj-ocr' : V;
   e.respondWith(caches.open(cofre).then(async c => (await c.match(e.request, { ignoreSearch: mesmo })) || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; })));
