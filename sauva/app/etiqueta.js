@@ -10,7 +10,9 @@ function cepParecido(l) {
 // Cidade com uma ou duas letras trocadas volta ao nome certo.
 const CIDADES = ['Weymouth', 'Portland', 'Dorchester', 'Chickerell', 'Bridport'];
 const trocas = (a, b) => { let l = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(l[j] + 1, n[j - 1] + 1, l[j - 1] + (a[i - 1] !== b[j - 1])); l = n; } return l[b.length]; };
-const cidadeCerta = s => /^[a-z0-9]{6,12}$/i.test(s) && CIDADES.find(c => trocas(s.toLowerCase(), c.toLowerCase()) <= 2) || s;
+const cidadeCerta = s => /^[a-z0-9 ]{6,13}$/i.test(s) && CIDADES.find(c => trocas(s.toLowerCase().replace(/ /g, ''), c.toLowerCase()) <= 2) || s;
+// 12BHigh Street -> 12B High Street; a primeira letra da rua volta a ser maiúscula.
+const arruma = s => s.replace(/\b0(?=[a-z]{3})/g, 'O').replace(/([a-z]{2})(Road|Street|Lane|Avenue|Close|Drive|Way|Crescent|Gardens|Terrace|Place|Court|Grove|Square|Hill|Row|Walk|Rise|Park)\b/g, '$1 $2').replace(/^(\d+[A-Z]?)(?=[A-Z][a-z]{2})/, '$1 ').replace(/^(\d+[a-z]?\s+)([a-z])/i, (_, a, b) => a + b.toUpperCase());
 function analisarEtiqueta(texto, loja) {
   const L = texto.split('\n').map(s => s.replace(/[|_~“”"]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean), tudo = L.join('\n');
   const num = s => s.replace(/\D/g, ''), junta = s => s.replace(/\s/g, '').toUpperCase();
@@ -23,7 +25,7 @@ function analisarEtiqueta(texto, loja) {
     const fora = /order|customer|details|deliver|total|tel|call|code|\d{2}\/\d{2}\/\d{2,4}|\d{2}:\d{2}/i, antes = [], mesma = L[i].replace(RE, '').replace(/[,\s]+$/, '');
     for (let k = i - 1; k >= 0 && k >= i - 4 && !fora.test(L[k]); k--) { antes.unshift(L[k]); if (/^\W*\d+[a-z]?\b/i.test(L[k])) { if (k && /\b(flat|apartment|apt|unit|room|floor|hotel|house|court|lodge)\b/i.test(L[k - 1]) && !fora.test(L[k - 1])) antes.unshift(L[k - 1]); break; } }
     const n = antes.findIndex(l => /^\W*\d+[a-z]?\b|\b(flat|apartment|apt|unit|room|floor|hotel|house|court|lodge)\b/i.test(l));
-    endereco = [...(n >= 0 ? antes.slice(n) : antes.slice(-2)), mesma, pc].map(s => s.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)]+$/g, '')).filter(Boolean).map(cidadeCerta).join(', ');
+    endereco = [...(n >= 0 ? antes.slice(n) : antes.slice(-2)), mesma, pc].map(s => s.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)]+$/g, '')).filter(Boolean).map(cidadeCerta).map(arruma).join(', ');
   }
   const fones = (tudo.match(/(?:\+44|0)[\d ]{9,13}/g) || []).map(s => s.trim()).filter(s => { const d = num(s); return d.length >= 10 && d.length <= 12 && d !== loja.telefone; });
   const plataforma = /verification|customer\s*id/i.test(tudo);
@@ -33,4 +35,14 @@ function analisarEtiqueta(texto, loja) {
     ...(d => d ? { mi: parseFloat(d[1].replace(',', '.')) / (/km/i.test(d[2]) ? 1.609344 : 1) } : {})(/\b(\d{1,2}[.,]\d)\s*(mile|km)/i.exec(tudo)),
     cobrar, pagoDuvida: !cobrar && !plataforma, alcool: /\b(beer|wine|lager|cider|vodka|alcohol)\b/i.test(tudo) };
 }
-if (typeof module !== 'undefined') module.exports = analisarEtiqueta;
+// sauva1|número|endereço|telefone|pence
+function pedidoDoCodigo(q) {
+  const [v, numero, endereco, telefone, p] = String(q || '').split('|'); if (v !== 'sauva1' || !endereco || !/^\d{1,6}$/.test(p)) return null;
+  return { numero: numero.slice(0, 12), tipo: 'loja', endereco: endereco.slice(0, 200), cepCerto: true, telefone: telefone.replace(/[^\d+ ]/g, '').slice(0, 18), codigo: '', cobrar: +p, pagoDuvida: false, alcool: false, fraca: false };
+}
+// O QR do sistema da loja traz o código postal: se for outro, a leitura fica em dúvida.
+function cepDiferente(q, endereco, loja) {
+  let s = q; try { s = decodeURIComponent(String(q || '').replace(/\+/g, ' ')); } catch {} const j = x => x.replace(/\s/g, '').toUpperCase(), l = [...s.matchAll(/\b([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})\b/gi)].map(m => j(m[0])).filter(c => c !== j(loja.postcode || ''));
+  return l.length > 0 && !l.some(c => j(endereco || '').endsWith(c));
+}
+if (typeof module !== 'undefined') module.exports = Object.assign(analisarEtiqueta, { pedidoDoCodigo, cepDiferente });

@@ -162,6 +162,6 @@ cv.onpointermove = e => { if (!ar || !E) return; E.mexeu = true; const s = 400 /
 cv.onpointerup = cv.onpointercancel = () => { ar = null; };
 for (const i of ['#r1', '#r2', '#r3']) $(i).oninput = conta;
 
-let ini; try { ini = localStorage.getItem('ds-lingua'); } catch {} lingua([ini, ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2).toLowerCase()).find(x => LINGUAS[x]) || 'en'); conta();
+let ini; try { ini = localStorage.getItem('ds-lingua'); } catch {} lingua([ini, ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2).toLowerCase()).find(x => LINGUAS[x]) || 'en'); conta(); document.body.classList.add('on');
 window.claude?.use?.('sample').then(async s => { if (s && (await s.limits()).images) { ia = s; aviso(); } }).catch(() => {});
 }

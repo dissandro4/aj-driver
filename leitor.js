@@ -45,12 +45,18 @@
     }
     return l;
   }
+  // Biblioteca de confusões: para cada algarismo lido, as letras com que ele se confunde e quanto de dúvida já pede aviso.
+  // Tirada de 1,6 milhão de letras inventadas em 25 famílias de letra (metade escolhe, metade confere). Sem par na lista: 2%.
+  const PARECIDAS = '0123456789ABDGIOSZTQLlo';
+  const CONFUNDE = { 0: '1.03 2.03 3.004 4.001 5.0005 6.03 7.03 9.01 D.0003 G.01 O.01 o.01', 1: '0.01 2.002 3.01 4.03 5.002 6.01 7.01 8.03 A.03 D.001 I.01 L.01 T.03 l.03', 2: '0.01 1.03 3.001 7.01 8.0003 9.01 Z.004 l.01', 3: '0.002 1.03 2.03 5.03 7.03 8.0003 9.002 G.0003 o.0003', 4: '0.03 1.002 2.01 5.01 6.03 8.01 9.03 A.03', 5: '1.03 2.03 3.004 4.0003 6.001 7.03 8.03 9.01 B.0003 S.03', 6: '0.002 1.01 2.03 3.03 4.03 5.03 8.004 9.004 G.03 O.0003', 7: '1.03 2.01 3.03 T.03 Z.03', 8: '0.0003 2.01 3.03 4.01 5.01 6.0005 9.004 A.0003 B.0003 S.03', 9: '0.004 1.03 2.03 3.01 4.01 5.03 6.0003 7.03 8.004 D.0003 O.01' };
+  for (const k in CONFUNDE) CONFUNDE[k] = Object.fromEntries(CONFUNDE[k].split(' ').map(x => [x[0], +x.slice(1)]));
+  const duvidosa = ([l, v, o, c]) => /\d/.test(l) ? v < .9 || o > (CONFUNDE[l]?.[c] ?? .02) : l === 'B' && c === '8' && o > .004;
   async function lerLinha(m, im, r, giro) {
     const h = 48, w = Math.max(48, Math.min(1600, Math.round(r.w * h / r.h))), c = tela(w, h), x = pincel(c); x.imageSmoothingQuality = 'high';
     x.translate(w / 2, h / 2); x.scale(w / r.w, h / r.h); x.rotate(-r.g - giro); x.translate(-r.x, -r.y); x.drawImage(im, 0, 0);
-    const o = await roda(m.le, planos(c, [.5, .5, .5], [.5, .5, .5])), [, T, N] = o.dims, d = o.data; let s = '', antes = 0, soma = 0, n = 0;
-    for (let t = 0; t < T; t++) { let b = 0, v = -1; for (let k = 0; k < N; k++) if (d[t * N + k] > v) { v = d[t * N + k]; b = k; } if (b && b !== antes) { s += m.letras[b - 1]; soma += v; n++; } antes = b; }
-    return { s: s.trim(), c: n ? soma / n : 0 };
+    const o = await roda(m.le, planos(c, [.5, .5, .5], [.5, .5, .5])), [, T, N] = o.dims, d = o.data; let s = '', antes = 0, soma = 0, n = 0; const q = [], rivais = [...PARECIDAS].map(c => [c, m.letras.indexOf(c) + 1]);
+    for (let t = 0; t < T; t++) { let b = 0, v = -1; for (let k = 0; k < N; k++) if (d[t * N + k] > v) { v = d[t * N + k]; b = k; } if (b && b !== antes) { s += m.letras[b - 1]; soma += v; n++; q.push([m.letras[b - 1], v, 0, '']); } if (b) { const u = q[q.length - 1]; for (const [c, k] of rivais) if (k !== b && d[t * N + k] > u[2]) { u[2] = d[t * N + k]; u[3] = c; } } antes = b; }
+    return { s: s.trim(), c: n ? soma / n : 0, q };
   }
   async function texto(m, im, lado) {
     const l = await achar(m, im, lado); if (!l.length) return { t: '', f: [] };
@@ -59,7 +65,7 @@
     for (const r of l) { let g = r.g - ang; while (g > Math.PI / 2) { g -= Math.PI; r.g -= Math.PI; } while (g < -Math.PI / 2) { g += Math.PI; r.g += Math.PI; } if (Math.abs(g) > Math.PI / 4) { r.g += g > 0 ? -Math.PI / 2 : Math.PI / 2; [r.w, r.h] = [r.h, r.w]; } }
     let a = 0, b = 0; for (const r of gr) { a += (await lerLinha(m, im, r, 0)).c; b += (await lerLinha(m, im, r, Math.PI)).c; }
     const giro = b > a ? Math.PI : 0, cs = Math.cos(ang + giro), sn = Math.sin(ang + giro), v = [];
-    for (const r of l) { const { s, c } = await lerLinha(m, im, r, giro); if (s && c > .5) v.push({ s, r, h: r.h, w: r.w, x: r.x * cs + r.y * sn, y: r.y * cs - r.x * sn }); }
+    for (const r of l) { const { s, c, q } = await lerLinha(m, im, r, giro); if (s && c > .5) v.push({ s, q, r, h: r.h, w: r.w, x: r.x * cs + r.y * sn, y: r.y * cs - r.x * sn }); }
     // Pedaços na mesma altura formam uma linha.
     v.sort((p, q) => p.y - q.y); const f = []; for (const p of v) { const u = f.find(z => Math.abs(z.y - p.y) < Math.min(z.h, p.h) * .45); u ? u.p.push(p) : f.push({ y: p.y, h: p.h, p: [p] }); }
     for (const z of f) z.s = z.p.sort((p, q) => p.x - q.x).map(p => p.s).join(' ');
@@ -82,6 +88,11 @@
     const d = x.getImageData(0, 0, c.width, c.height), v = []; for (let i = 0; i < d.data.length; i += 404) v.push(d.data[i + 1]); v.sort((a, b) => a - b); const lo = v[v.length * .02 | 0], hi = Math.max(lo + 20, v[v.length * .97 | 0]), m = Math.min(5, 235 / hi); if (m > 1.1) { const q = Math.min(lo * .6, 30); for (let i = 0; i < d.data.length; i += 4) for (let j = 0; j < 3; j++) d.data[i + j] = (d.data[i + j] - q) * 235 / (hi - q); x.putImageData(d, 0, 0); }
     return c.toDataURL('image/jpeg', .8);
   }
+  // Número da casa com um algarismo hesitante (B ou 8, por exemplo) ou comprido demais: a pessoa confere.
+  function hesita(r, e) {
+    if (/(^|, )\d{4,}/.test(e)) return true; const k = so(e);
+    return r.f.some(z => { const s = so(z.s); return s.length && (k.includes(s) || s.length > 6 && s.includes(k.slice(0, 6))) && z.p.some(p => p.q.some(duvidosa)); });
+  }
   // Só confia no endereço quando duas leituras dizem o mesmo e o código postal existe.
   async function novo(im, loja) {
     const m = await carregar(), votos = {}; let melhor = null, claro = null, tel = '', voltas = 0;
@@ -94,7 +105,14 @@
       novas.forEach(n => { tel ||= n.telefone; const k = so(n.endereco); if (k && n.cepCerto) votos[k] = (votos[k] || 0) + 1; if (!melhor || nota(n) > nota(melhor.o)) melhor = { o: n, r }; });
       const certo = novas.find(n => votos[so(n.endereco)] > 1); if (certo) { melhor = { o: { ...melhor.o, endereco: certo.endereco, cepCerto: true }, r: so(melhor.o.endereco) === so(certo.endereco) ? melhor.r : r, ok: true }; if (/^\d|\d+[A-Z]?\b.*,/i.test(certo.endereco) && (tel || voltas++)) break; }
     }
-    const o = { ...melhor.o, telefone: melhor.o.telefone || tel, certo: !!melhor.ok, recorte: recortar(im, melhor.r, melhor.o), texto: melhor.r.t }; if (claro) claro.width = 0; return o;
+    const o = { ...melhor.o, telefone: melhor.o.telefone || tel, certo: !!melhor.ok && !hesita(melhor.r, melhor.o.endereco), recorte: recortar(im, melhor.r, melhor.o), texto: melhor.r.t }; if (claro) claro.width = 0; return o;
+  }
+  // Código QR na etiqueta. O da Sauva traz o pedido inteiro, sem nada para adivinhar; o de outro sistema serve para conferir o código postal.
+  let qr = null;
+  async function codigo(im) {
+    await (qr ||= script(OCR + 'jsqr.js').catch(e => { qr = null; throw e; }));
+    for (const lado of [1000, 1700]) { const k = Math.min(1, lado / Math.max(im.width, im.height)), c = tela(Math.round(im.width * k), Math.round(im.height * k)), x = pincel(c); x.drawImage(im, 0, 0, c.width, c.height); const r = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: 'dontInvert' }); c.width = 0; if (r?.data) return r.data; if (k === 1) break; }
+    return '';
   }
   // O leitor antigo, mais fraco: só quando o novo não abre neste telefone.
   async function antigo(im, loja) {
@@ -103,8 +121,9 @@
     for (const modo of ['6', '4', '11']) { await w.setParameters({ tessedit_pageseg_mode: modo, preserve_interword_spaces: '1' }); const o = analisarEtiqueta((await w.recognize(im)).data.text, loja); if (!melhor || nota(o) > nota(melhor)) melhor = o; if (nota(o) >= 9) break; }
     return melhor;
   }
-  window.LeitorLocal = { local: true, get estado() { return estado; }, get falha() { return falha; }, preparar: () => carregar().then(() => true, () => false), antigo, async ler(f, loja) {
+  window.LeitorLocal = { local: true, get estado() { return estado; }, get falha() { return falha; }, preparar: () => carregar().then(m => { codigo(tela(40, 40)).catch(() => {}); return m; }).then(() => true, () => false), antigo, async ler(f, loja) {
     const bm = await createImageBitmap(f), k = Math.min(1, 2400 / Math.max(bm.width, bm.height)), im = tela(Math.round(bm.width * k), Math.round(bm.height * k)); const x = pincel(im); x.imageSmoothingQuality = 'high'; x.drawImage(bm, 0, 0, im.width, im.height); bm.close?.();
-    let o; try { o = await novo(im, loja); } catch (e) { falha ||= String(e?.message || e).slice(0, 90); o = { ...await antigo(im, loja), recorte: recortar(im, { f: [] }, {}) }; } if (o) o.fraca = !o.certo; im.width = im.height = 0; if (o) { delete o.texto; delete o.certo; } return o;
+    const q = await codigo(im).catch(() => ''), so1 = pedidoDoCodigo(q); if (so1) { im.width = im.height = 0; return so1; }
+    let o; try { o = await novo(im, loja); } catch (e) { falha ||= String(e?.message || e).slice(0, 90); o = { ...await antigo(im, loja), recorte: recortar(im, { f: [] }, {}) }; } if (o) o.fraca = !o.certo || cepDiferente(q, o.endereco, loja); im.width = im.height = 0; if (o) { delete o.texto; delete o.certo; } return o;
   }, async cru(f, loja) { const bm = await createImageBitmap(f), im = tela(bm.width, bm.height); pincel(im).drawImage(bm, 0, 0); return novo(im, loja); } };
 }
