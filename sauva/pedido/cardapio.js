@@ -1,8 +1,8 @@
 // Cardápio de exemplo: loja, pratos, preços e alérgenos inventados. Preços em pence. a = alérgenos (ver pedido/textos.js). al: true = tem álcool.
-// grupos = molhos, acompanhamentos e extras; g diz quais grupos o prato oferece; min e max, quantos se pode escolher. lingua = a do papel da loja. zonas = onde entrega: começo do código postal e a cidade certa; fora dela não aceita. paga = cash, card (maquininha na entrega), link (a loja manda o link depois de aceitar).
+// grupos = molhos, acompanhamentos e extras; g diz quais grupos o prato oferece; min e max, quantos se pode escolher. lingua = a do papel da loja. zonas = onde entrega: começo do código postal e a cidade certa; fora dela não aceita; depois de mudar, rodar node lojas/ceps.js. paga = cash, card (maquininha na entrega), link (a loja manda o link depois de aceitar).
 const LOJA_P = {
   id: 'exemplo', nome: 'Harbour & Co', morada: '1 Example Quay, Weymouth', logo: 'logo.svg', marca: { cor: '#1d7985', destaque: '#e2f3f0', modelo: 'claro', trans: true }, barra: '#eef4f3',
-  cidade: 'Weymouth', zonas: { DT3: 'Weymouth', DT4: 'Weymouth' }, entrega: 200, lingua: 'en', paga: ['cash', 'card', 'link'], whats: '', // com número, o pedido vai para o WhatsApp da loja; vazio = teste
+  cidade: 'Weymouth', zonas: { DT3: 'Weymouth', DT4: 'Weymouth', DT5: 'Portland' }, entrega: 200, lingua: 'en', paga: ['cash', 'card', 'link'], whats: '', // com número, o pedido vai para o WhatsApp da loja; vazio = teste
   grupos: {
     sauce: { n: 'Sauce', min: 0, max: 2, o: [{ id: 'm1', n: 'Garlic mayo', p: 0, a: 'eggs mustard' }, { id: 'm2', n: 'Chilli', p: 0, a: '' }, { id: 'm3', n: 'Mint yoghurt', p: 0, a: 'milk' }, { id: 'm4', n: 'Tahini', p: 50, a: 'sesame' }] },
     side: { n: 'Side', min: 0, max: 1, o: [{ id: 'l1', n: 'Chips', p: 250, a: '' }, { id: 'l2', n: 'Halloumi fries', p: 450, a: 'gluten milk' }, { id: 'l3', n: 'Side salad', p: 200, a: '' }] },
