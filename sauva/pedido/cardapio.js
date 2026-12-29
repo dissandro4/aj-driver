@@ -1,6 +1,6 @@
 const LOJA_P = {
 id: 'exemplo', nome: 'Harbour & Co', morada: '1 Example Quay, Weymouth', logo: 'logo.svg', marca: { cor: '#1d7985', destaque: '#e2f3f0', modelo: 'claro', trans: true }, barra: '#eef4f3',
-cidade: 'Weymouth', zonas: { DT3: 'Weymouth', DT4: 'Weymouth', DT5: 'Portland' }, entrega: 200, frete: { base: 200, ate: 1, dobra: 100, max: 7, longe: [5, 2500], de: [50.6085, -2.454], passa: { DT5: [[50.5815, -2.472]] } }, lingua: 'en', paga: ['cash', 'card', 'link'], whats: '', // com número, o pedido vai para o WhatsApp da loja; vazio = teste
+cidade: 'Weymouth', zonas: { DT3: 'Weymouth', DT4: 'Weymouth', DT5: 'Portland' }, entrega: 200, frete: { base: 200, ate: 1, dobra: 50, max: 7, gratis: 2500, de: [50.6085, -2.454], passa: { DT5: [[50.5815, -2.472]] } }, lingua: 'en', paga: ['cash', 'card', 'link'], whats: '', // com número, o pedido vai para o WhatsApp da loja; vazio = teste
 grupos: {
 sauce: { n: 'Sauce', min: 0, max: 2, o: [{ id: 'm1', n: 'Garlic mayo', p: 0, a: 'eggs mustard' }, { id: 'm2', n: 'Chilli', p: 0, a: '' }, { id: 'm3', n: 'Mint yoghurt', p: 0, a: 'milk' }, { id: 'm4', n: 'Tahini', p: 50, a: 'sesame' }] },
 side: { n: 'Side', min: 0, max: 1, o: [{ id: 'l1', n: 'Chips', p: 250, a: '' }, { id: 'l2', n: 'Halloumi fries', p: 450, a: 'gluten milk' }, { id: 'l3', n: 'Side salad', p: 200, a: '' }] },
