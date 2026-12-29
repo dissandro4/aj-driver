@@ -109,8 +109,8 @@ function cartao(t, o, n, vez) {
   const e = esc(o.id);
   return `<div class="g"${vez ? ' data-vez' : ''}><div class="r"><small>${n ? `<b class="n">${n}</b>` : ''}${o.seq ? `<b style="color:var(--t)">${cod(t, o)}</b>, ` : ''}${esc(nomeOrdem(o))}${o.saida ? ', ' + T('saiu às') + ' ' + hm(o.saida) : ''}</small><button class="t" data-a="editar" data-id="${e}">${T('Editar')}</button></div>
   <div class="ad">${esc(o.endereco)}</div>${vez || o.km ? `<p class="s">${vez ? `<b style="color:var(--t,#fff)">${T('Agora vá para esta')}</b>` : ''}${vez && o.km ? ', ' : ''}${o.km ? T('cerca de') + ' ' + iso((o.km * 1.3 / 1.609).toFixed(1) + ' mi') : ''}</p>` : ''}${n && o.semPosicao ? `<p class="s">${T('Não achei este código postal. Veja no mapa onde encaixa.')}</p>` : ''}
-  ${o.codigo ? `<p class="s">${T('Código para ligar:')} <b style="color:var(--t)">${esc(o.codigo)}</b></p>` : ''}
-  <div class="r"><span class="s">${o.cobrar ? T('Receber para a loja') : T('Já está paga')}${o.alcool ? ', ' + T('tem álcool') : ''}</span>${o.cobrar ? `<span class="mid">${libras(o.cobrar)}</span>` : ''}</div>
+  ${o.nota ? `<p class="s">${T('Recado:')} <b style="color:var(--t)"><bdi>${esc(o.nota)}</bdi></b></p>` : ''}${o.codigo ? `<p class="s">${T('Código para ligar:')} <b style="color:var(--t)">${esc(o.codigo)}</b></p>` : ''}
+  <div class="r"><span class="s">${o.cobrar ? T('Receber para a loja') + (o.paga ? ', ' + T(o.paga === 'card' ? 'no cartão' : 'em dinheiro') : '') : T('Já está paga')}${o.alcool ? ', ' + T('tem álcool') : ''}</span>${o.cobrar ? `<span class="mid">${libras(o.cobrar)}</span>` : ''}</div>
   <div class="two"><a class="b${vez && !o.saida ? ' p' : ''}" target="_blank" rel="noopener" data-a="sair" data-id="${e}" href="${esc(C.waze(o.endereco))}">Waze</a><a class="b" target="_blank" rel="noopener" data-a="sair" data-id="${e}" href="${esc(C.google(o.endereco))}">Google Maps</a></div>
   ${o.telefone ? `<div class="two">${contato(o, 'ligar', T('Ligar'))}<button data-a="fala" data-id="${e}">${T('Mensagem')}</button></div>` : ''}${o.contatos ? `<p class="s">${T('Contato às')} ${iso(o.contatos.map(hm).join(', '))}</p>` : ''}
   <button class="${vez && o.saida ? 'p ' : ''}m" data-a="entregar" data-id="${e}">${T('Entregue')}</button></div>`;
@@ -161,12 +161,15 @@ function folhaOrdem(o, nota = '') {
   <label class="f">${T('Distância da loja')}, ${uni()}<input id="mi" inputmode="decimal" autocomplete="off" value="${o.mi ? C.dist(o.mi, uni()) : ''}">${o.mi && o.est ? `<small>${T('Estimada. Confira na etiqueta.')}</small>` : ''}</label>
   <label class="c"><input type="checkbox" id="pl" ${o.tipo === 'plataforma' ? 'checked' : ''}>${T('Veio de uma plataforma')}</label>
   <label class="c"><input type="checkbox" id="al" ${o.alcool ? 'checked' : ''}>${T('Tem álcool')}</label>
+  ${o.nota ? `<label class="f">${T('Recado')}<input id="rn" autocomplete="off" value="${esc(o.nota)}"></label>` : ''}${o.paga ? `<input type="hidden" id="pg" value="${esc(o.paga)}">` : ''}
   ${o.codigo ? `<label class="f">${T('Código da plataforma para ligar')}<input id="cd" autocomplete="off" value="${esc(o.codigo)}"></label>` : ''}
   ${o.estado === 'entregue' ? `<div class="two" style="margin-top:0"><label class="f">${T('Entregue às')}<input type="time" id="ho" value="${hm(o.entregue)}"></label><label class="f">${T('Recebeu, em £')}<input id="re" inputmode="decimal" value="${((o.recebido || 0) / 100).toFixed(2)}"></label></div>` : ''}
   ${o.estado === 'entregue' ? cortesia(o) : ''}<input type="hidden" id="oid" value="${esc(o.id || '')}">
   <button class="p m">${T('Salvar')}</button>
   ${o.id ? `<div class="two">${feito ? `<button type="button" data-a="reabrir">${T('Voltar para a fila')}</button>` : `<button type="button" data-a="falhou">${T('Fui, mas não entreguei')}</button>`}<button type="button" data-a="apagar">${T('Apagar ordem')}</button></div>` : ''}`, 'ordem');
 }
+// Vêm do código QR: recado para o entregador e como o cliente paga.
+const extras = () => ({ ...($('#rn') ? { nota: val('rn') } : {}), ...(val('pg') ? { paga: val('pg') } : {}) });
 let prova = null;
 function folhaEntrega(o) {
   prova = null;
@@ -332,7 +335,7 @@ const F = {
     if (en && C.faltaCasa(en) && !sheet.dataset.ok) { sheet.dataset.ok = 1; return erro(T('Parece faltar o número da casa. Se está certo assim, toque em Salvar de novo.')); }
     const dm = lerMi(a, en); if (!dm) return erro(T('Este número não está certo. Exemplo: 1.50'));
     if (!a) { numerar(); const t = atual(), n = C.proximo(t, ordens(t), turnos()); guardar({ ...t, seq: n }); dm.seq = n; }
-    const o = { id: novo('o'), turno: atual().id, criada: Date.now(), estado: 'aberta', recebido: 0, ...a, endereco: en, numero: val('nu'), telefone: val('te').replace(/[^\d+ ]/g, ''), cobrar: co, tipo: lig('pl') ? 'plataforma' : 'loja', alcool: lig('al'), codigo: val('cd'), ...dm };
+    const o = { id: novo('o'), turno: atual().id, criada: Date.now(), estado: 'aberta', recebido: 0, ...a, endereco: en, numero: val('nu'), telefone: val('te').replace(/[^\d+ ]/g, ''), cobrar: co, tipo: lig('pl') ? 'plataforma' : 'loja', alcool: lig('al'), codigo: val('cd'), ...dm, ...extras() };
     if ($('#ho')) { const re = C.pence(val('re')), h = C.hora(val('ho'), new Date()); if (re === null || !h) return erro(T('Confira a hora e o valor recebido.')); if (re !== o.recebido) delete o.naLoja; o.recebido = re; o.entregue = h; o.cortesia = lig('ct'); }
     guardar(o); return 1;
   },
@@ -359,7 +362,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.clas
 document.addEventListener('input', e => {
   if (e.target.id === 'hf') { const t = atual(), h = C.hora(val('hf'), new Date()); if (h > t.inicio) $('#prev').innerHTML = quadro(t, h); }
   if (e.target.id === 'en') delete sheet.dataset.ok;
-  if (sheet.firstChild?.dataset.f === 'ordem') { S.rascunho = { ...(doc(val('oid')) || {}), endereco: val('en'), numero: val('nu'), telefone: val('te'), cobrar: C.pence(val('co')) || 0, tipo: lig('pl') ? 'plataforma' : 'loja', alcool: lig('al'), codigo: val('cd'), mi: (+val('mi').replace(',', '.') || 0) / (uni() === 'km' ? 1.609344 : 1) }; persistir(); }
+  if (sheet.firstChild?.dataset.f === 'ordem') { S.rascunho = { ...(doc(val('oid')) || {}), endereco: val('en'), numero: val('nu'), telefone: val('te'), cobrar: C.pence(val('co')) || 0, tipo: lig('pl') ? 'plataforma' : 'loja', alcool: lig('al'), codigo: val('cd'), ...extras(), mi: (+val('mi').replace(',', '.') || 0) / (uni() === 'km' ? 1.609344 : 1) }; persistir(); }
 });
 let jaPassou = false;
 setInterval(() => { const t = atual(), g = $('#gan'); if (t && passou(t) && !jaPassou && !sheet.classList.contains('on')) { jaPassou = true; desenhar(); scrollTo({ top: 0, behavior: 'smooth' }); return; } jaPassou = !!t && passou(t) && jaPassou; if (t && g) { const r = C.resumo(t, ordens(t), Date.now()); g.textContent = libras(r.ganho); if ($('#eqg')) $('#eqg').textContent = libras(r.ganho); $('#cta').innerHTML = linhas(t, r); } }, 15000);

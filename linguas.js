@@ -177,7 +177,11 @@ Guía
 Cuenta
 Habla
 Probar con ejemplos
-Es un turno de práctica. Aquí nada es real.`],
+Es un turno de práctica. Aquí nada es real.
+en efectivo
+con tarjeta
+Nota:
+Nota`],
 fr: ['Français', `Plusieurs commandes ? Ajoutez-les toutes avant de partir.
 Commande
 Allez ici maintenant
@@ -355,7 +359,11 @@ Guide
 Compte
 Parle
 Essayer avec des exemples
-C’est un service d’essai. Rien ici n’est réel.`],
+C’est un service d’essai. Rien ici n’est réel.
+en espèces
+par carte
+Message :
+Message`],
 de: ['Deutsch', `Mehrere Bestellungen? Alle vor der Abfahrt eingeben.
 Bestellung
 Jetzt hierhin fahren
@@ -533,7 +541,11 @@ Führt
 Zählt
 Spricht
 Mit Beispielen testen
-Das ist eine Übungsschicht. Hier ist nichts echt.`],
+Das ist eine Übungsschicht. Hier ist nichts echt.
+in bar
+mit Karte
+Hinweis:
+Hinweis`],
 it: ['Italiano', `Più ordini? Inseriscili tutti prima di partire.
 Ordine
 Ora vai qui
@@ -711,7 +723,11 @@ Guida
 Conta
 Parla
 Prova con esempi
-È un turno di prova. Qui niente è reale.`],
+È un turno di prova. Qui niente è reale.
+in contanti
+con carta
+Nota:
+Nota`],
 nl: ['Nederlands', `Meerdere bestellingen? Voeg ze allemaal toe voor je vertrekt.
 Bestelling
 Ga nu hierheen
@@ -889,7 +905,11 @@ Wijst
 Telt
 Spreekt
 Probeer met voorbeelden
-Dit is een oefendienst. Niets hier is echt.`],
+Dit is een oefendienst. Niets hier is echt.
+contant
+met pinpas
+Bericht:
+Bericht`],
 pl: ['Polski', `Kilka zamówień? Dodaj wszystkie przed wyjazdem.
 Zamówienie
 Teraz jedź tutaj
@@ -1067,7 +1087,11 @@ Prowadzi
 Liczy
 Mówi
 Wypróbuj z przykładami
-To zmiana próbna. Nic tu nie jest prawdziwe.`],
+To zmiana próbna. Nic tu nie jest prawdziwe.
+gotówką
+kartą
+Wiadomość:
+Wiadomość`],
 ro: ['Română', `Mai multe comenzi? Adaugă-le pe toate înainte să pleci.
 Comanda
 Acum mergi aici
@@ -1245,7 +1269,11 @@ Ghidează
 Numără
 Vorbește
 Încearcă cu exemple
-Este o tură de probă. Nimic de aici nu este real.`],
+Este o tură de probă. Nimic de aici nu este real.
+în numerar
+cu cardul
+Mesaj:
+Mesaj`],
 tr: ['Türkçe', `Birden fazla sipariş mi var? Çıkmadan önce hepsini ekleyin.
 Sipariş
 Şimdi buraya gidin
@@ -1423,7 +1451,11 @@ Yol bulur
 Sayar
 Konuşur
 Örneklerle dene
-Bu bir deneme vardiyası. Buradaki hiçbir şey gerçek değil.`],
+Bu bir deneme vardiyası. Buradaki hiçbir şey gerçek değil.
+nakit
+kartla
+Not:
+Not`],
 ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تنطلق.
 الطلب
 اذهب إلى هنا الآن
@@ -1601,7 +1633,11 @@ ar: ['العربية', `عدة طلبات؟ أضفها كلها قبل أن تن
 يحسب
 يتكلم
 جرّب بأمثلة
-هذه وردية تجريبية. لا شيء هنا حقيقي.`],
+هذه وردية تجريبية. لا شيء هنا حقيقي.
+نقدًا
+بالبطاقة
+ملاحظة:
+ملاحظة`],
 ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شامل کریں۔
 آرڈر
 اب یہاں جائیں
@@ -1779,7 +1815,11 @@ ur: ['اردو', `کئی آرڈر ہیں؟ نکلنے سے پہلے سب شام�
 حساب
 بولتا ہے
 مثالوں کے ساتھ آزمائیں
-یہ مشق کی شفٹ ہے۔ یہاں کچھ بھی اصلی نہیں۔`]
+یہ مشق کی شفٹ ہے۔ یہاں کچھ بھی اصلی نہیں۔
+نقد
+کارڈ سے
+پیغام:
+پیغام`]
 };
 (() => {
   const EN = typeof TEXTOS_EN !== 'undefined' ? TEXTOS_EN : require('./textos.js'), ch = Object.keys(EN);

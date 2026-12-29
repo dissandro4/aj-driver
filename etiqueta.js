@@ -35,10 +35,10 @@ function analisarEtiqueta(texto, loja) {
     ...(d => d ? { mi: parseFloat(d[1].replace(',', '.')) / (/km/i.test(d[2]) ? 1.609344 : 1) } : {})(/\b(\d{1,2}[.,]\d)\s*(mile|km)/i.exec(tudo)),
     cobrar, pagoDuvida: !cobrar && !plataforma, alcool: /\b(beer|wine|lager|cider|vodka|alcohol)\b/i.test(tudo) };
 }
-// sauva1|número|endereço|telefone|pence
+// sauva1|número|endereço|telefone|pence a receber|paid, cash ou card|a = tem álcool|recado para o entregador (os três últimos podem faltar)
 function pedidoDoCodigo(q) {
-  const [v, numero, endereco, telefone, p] = String(q || '').split('|'); if (v !== 'sauva1' || !endereco || !/^\d{1,6}$/.test(p)) return null;
-  return { numero: numero.slice(0, 12), tipo: 'loja', endereco: endereco.slice(0, 200), cepCerto: true, telefone: telefone.replace(/[^\d+ ]/g, '').slice(0, 18), codigo: '', cobrar: +p, pagoDuvida: false, alcool: false, fraca: false };
+  const [v, numero, endereco, telefone, p, pg, al, nota = ''] = String(q || '').split('|'); if (v !== 'sauva1' || !endereco || !/^\d{1,6}$/.test(p)) return null;
+  return { numero: numero.slice(0, 12), tipo: 'loja', endereco: endereco.slice(0, 200), cepCerto: true, telefone: telefone.replace(/[^\d+ ]/g, '').slice(0, 18), codigo: '', cobrar: pg === 'paid' ? 0 : +p, pagoDuvida: false, alcool: al === 'a', fraca: false, ...(pg === 'cash' || pg === 'card' ? { paga: pg } : {}), ...(nota.trim() ? { nota: nota.trim().slice(0, 120) } : {}) };
 }
 // O QR do sistema da loja traz o código postal: se for outro, a leitura fica em dúvida.
 function cepDiferente(q, endereco, loja) {

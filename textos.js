@@ -177,6 +177,10 @@ const TEXTOS_EN = {
   "Conta": "Counts",
   "Fala": "Speaks",
   "Experimentar com exemplos": "Try it with examples",
-  "Isto é um turno de treino. Nada aqui é real.": "This is a practice shift. Nothing here is real."
+  "Isto é um turno de treino. Nada aqui é real.": "This is a practice shift. Nothing here is real.",
+  "em dinheiro": "in cash",
+  "no cartão": "by card",
+  "Recado:": "Note:",
+  "Recado": "Note"
 };
 if (typeof module !== 'undefined') module.exports = TEXTOS_EN;
