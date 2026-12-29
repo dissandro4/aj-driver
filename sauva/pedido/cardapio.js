@@ -1,6 +1,6 @@
-// Cardápio de exemplo: loja, pratos, preços e alérgenos inventados. Preços em pence. a = alérgenos (ver pedido/textos.js).
+// Cardápio de exemplo: loja, pratos, preços e alérgenos inventados. Preços em pence. a = alérgenos (ver pedido/textos.js). al: true = tem álcool.
 const LOJA_P = {
-  nome: 'Harbour & Co', marca: { cor: '#1d7985', destaque: '#e2f3f0', modelo: 'claro', trans: true }, barra: '#eef4f3',
+  id: 'exemplo', nome: 'Harbour & Co', morada: '1 Example Quay, Weymouth',  marca: { cor: '#1d7985', destaque: '#e2f3f0', modelo: 'claro', trans: true }, barra: '#eef4f3',
   cidade: 'Weymouth', entrega: 200, whats: '', // com número, o pedido vai para o WhatsApp da loja; vazio = teste
   cardapio: [
     ['Kebabs', [
