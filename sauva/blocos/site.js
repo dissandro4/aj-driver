@@ -11,6 +11,6 @@ $('mn').innerHTML = Object.entries(NOMES).map(([k, n]) => `<button type="button"
 $('mn').onclick = e => { const b = e.target.closest('button'); if (!b) return; poe('ds-lingua', b.dataset.l); poe('ped-lingua', b.dataset.l); lingua(b.dataset.l); menu(false); $('lin').focus({ preventScroll: true }); };
 addEventListener('pointerdown', e => { if (!e.target.closest('nav')) menu(false); }); addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 const conta = () => { const n = +$('r1').value, m = +$('r2').value, c = +$('r3').value, v = Math.round(n * m * 52 * c / 100), nos = +$('b2').dataset.v, t = Math.max(v, nos); $('o1').textContent = n; $('o2').textContent = '£' + m; $('o3').textContent = c + '%'; $('v1').textContent = '£' + v.toLocaleString('en-GB'); $('b1').style.width = v / t * 100 + '%'; $('b2').style.width = nos / t * 100 + '%'; };
-for (const i of ['r1', 'r2', 'r3']) $(i).oninput = conta; conta();
+if ($('r1')) { for (const i of ['r1', 'r2', 'r3']) $(i).oninput = conta; conta(); }
 const k0 = [le('ds-lingua'), ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2).toLowerCase()).find(x => NOMES[x]) || 'en'; addEventListener('DOMContentLoaded', () => lingua(k0)); // só depois do script da página, mesmo em internet lenta
 }

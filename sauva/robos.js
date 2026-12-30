@@ -22,6 +22,6 @@ const Robos = (() => {
 <path d="M98 76V92C98 104 162 104 162 92V76Z" style="fill:var(--r2)"/><path d="M130 44L196 70L130 96L64 70Z" fill="url(#${i}c)"/><path d="M130 70L184 78V98" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M182 103A22 22 0 0 1 206 126A22 22 0 0 1 182 103Z" style="fill:var(--r1)" stroke="#fff" stroke-width="2.4"/>
 <path d="${bracos}" fill="none" stroke="${P}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>${objeto}</svg>`;
   };
-  return { svg, nomes: Object.keys(O) };
+  return { svg, nomes: Object.keys(O), mais: (k, desenho) => { O[k] = desenho; } }; // mais: robôs das outras páginas do site
 })();
 if (typeof module !== 'undefined') module.exports = Robos;
