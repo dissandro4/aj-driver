@@ -17,7 +17,7 @@ for (const i of ['ab', 'pr']) $(i).addEventListener('click', e => { const b = e.
 const refaz = f => { const d = f.contentDocument; if (d?.readyState === 'complete' && d.URL !== 'about:blank') f.contentWindow.location.reload(); else f.addEventListener('load', () => f.contentWindow.location.reload(), { once: true }); };
 // "Ver o lado da loja" leva o pedido para a aba da loja
 quadro('cliente').addEventListener('load', e => e.target.contentDocument.addEventListener('click', x => { const l = x.target.closest('a[href^="#t="]'); if (!l) return; x.preventDefault(); x.stopPropagation(); quadro('loja').contentWindow.location.hash = l.getAttribute('href'); mostra('loja'); }, true));
-addEventListener('storage', e => { if (e.key === 'previa:' + loja) for (const k of ['cliente', 'loja']) refaz(quadro(k)); if (e.key === 'ped-lingua') { lingua(); for (const [k] of P) if (quadro(k).contentDocument.documentElement.lang !== e.newValue) refaz(quadro(k)); } });
+addEventListener('storage', e => { if (e.key === 'previa:' + loja) for (const k of ['cliente', 'loja']) refaz(quadro(k)); if (e.key === 'mudas:' + loja && e.newValue) { const de = JSON.parse(e.newValue).de; for (const [k] of P) if (k !== de) refaz(quadro(k)); } if (e.key === 'ped-lingua') { lingua(); for (const [k] of P) if (quadro(k).contentDocument.documentElement.lang !== e.newValue) refaz(quadro(k)); } });
 if (location.search === '?so') { $('pr').hidden = true; $('mk').hidden = true; } // dentro do site, só a demonstração
 lingua(); mostra(abre);
 }

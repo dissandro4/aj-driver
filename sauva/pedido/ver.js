@@ -7,4 +7,5 @@ try {
     for (const c of L.cardapio) c[1] = c[1].filter(i => !v.itens[i.id]?.fora).map(i => { const x = v.itens[i.id]; return x ? { ...i, n: x.n, d: x.d, a: x.a, al: !!x.al, p: typeof i.p === 'number' ? x.p[0] : Object.fromEntries(Object.keys(i.p).map((k, n) => [k, x.p[n]])) } : i; });
     L.cardapio = L.cardapio.filter(c => c[1].length);
   }
+  if (!site) { const a = JSON.parse(localStorage.getItem('mudas:' + L.id) || 'null'); if (a) Ajudante.aplica(L, a.mudas); } // o que o ajudante mudou e o dono confirmou
 } catch {}

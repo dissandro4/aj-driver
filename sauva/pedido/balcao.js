@@ -68,8 +68,9 @@ const r = Dia.resumo(ps);
 h = `<div class="co"><section><h2>${B('dia')}</h2>${ps.length ? `<div class="g"><p class="s">${T('total')}</p>${quadro(r)}</div><p class="s" style="margin-top:12px">${B('nao')}</p>${pergunta === 'fecha' ? `<div class="g"><b>${B('fecp')}</b>${bt('fecs', 'fecha', 'p w')}${bt('ainda', 'nada')}</div>` : bt('fec', 'fechap', 'p w')}` : `<div class="g"><b>${B('vaz')}</b><p class="s">${B('vazd')}</p></div>`}</section><section>${ps.length ? `<h2>${B('peds')}</h2>` + lista(ps) + itens(r) : ''}
 ${ds.length ? `<h2>${B('ant')}</h2>${ds.map(d => `<button class="w" style="justify-content:space-between" data-a="verdia" data-k="${d.k}"><span>${hora(+d.k, 1)}</span><span>${libra(d.r.z)}</span></button>`).join('')}` : ''}${equipe()}</section></div>`;
 }
-m.insertAdjacentHTML('beforeend', h);
+m.insertAdjacentHTML('beforeend', h); if (cx.balcao() && location.search === '?ver') ajuda();
 }
+const ajuda = async () => { const e = document.createElement('div'); m.querySelector('.co')?.before(e); if (!window.AjudanteTela) { try { await X.baixa('robos.js'); await X.baixa('ajudante-tela.js'); } catch { return; } } if (e.isConnected) AjudanteTela(e, { L, lingua: X.lingua, de: 'loja' }); };
 const texto = d => [L.nome, hora(d.i, 1) + ' – ' + hora(+d.k, 1), `${T('total')}: £${(d.r.z / 100).toFixed(2)}`, `${B('peds')}: ${d.r.n}`, ...formas(d.r).map(x => `${x[0]}: £${(x[1] / 100).toFixed(2)}`), `${B('incl')}: £${(d.r.taxa / 100).toFixed(2)}`, `${B('cans')}: ${d.r.can}`, '', ...d.r.itens.map(i => `${i.q} x ${i.n}: £${(i.p / 100).toFixed(2)}`)].join('\n');
 function umDia() {
 const d = cx.dia(dia); if (!d) return painel(); X.tela('balcao'); X.cabeca(); X.barra(''); const ps = cx.doDia(d), e = encodeURIComponent(texto(d));
