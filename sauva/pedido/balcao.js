@@ -45,7 +45,8 @@ const envio = p => !CT || p.x || p.o.m !== 'casa' ? '' : (p.en ? situacao(p) : '
 const equipe = () => { if (!CT) return ''; const es = cx.entregadores(); return `<h2>${B('drv')}</h2>${es.map(d => `<div class="g"><div class="r"><b><bdi>${esc(d.nome)}</bdi></b><span class="s">${B(estados[d.k]?.outro ? 'lig' : 'des')}</span></div>${ligando === d.k ? `<p class="s">${B('drvq')}</p><div class="et" style="max-width:280px;padding:8px">${d.qr || ''}</div>` : ''}<div class="op"><button data-a="liga" data-k="${d.k}">${B(ligando === d.k ? 'fei' : 'ver')}</button><button data-a="desliga" data-k="${d.k}">${B('drvt')}</button></div></div>`).join('')}<label class="f">${B('drvn')}<input id="drv" maxlength="30" autocomplete="off"></label><p class="er" id="drer" role="alert"></p>${bt('drva', 'novodrv')}`; };
 let atual = null, dia = null, pergunta = '', erro = '';
 const $id = i => document.getElementById(i), ir = h => { history.replaceState(null, '', h); };
-async function pedido() {
+let vezD = Promise.resolve(); const pedido = () => vezD = vezD.catch(() => {}).then(() => atual ? desenha() : 0);
+async function desenha() {
 const { o, k } = atual, g = cx.pedido(k), fechado = cx.diaDe(k), ls = X.linhas(X.validos(o.c)), mudou = !g && (o.z !== X.total({ ...o, c: X.validos(o.c) }) || Object.keys(X.validos(o.c)).length !== Object.keys(o.c).length);
 await X.papel(g ? g.o : { ...o }, true, g); X.tela('balcao'); m.querySelector('button.np').remove(); const et = m.innerHTML; X.cabeca();
 let h = ''; if (!cx.balcao()) h = `<div class="g np"><b>${B('ativ')}</b><p class="s">${B('ativd')}</p>${bt('ativb', 'ativa', 'p w')}<p class="s" style="margin-top:14px">${B('cli')}</p></div>`;

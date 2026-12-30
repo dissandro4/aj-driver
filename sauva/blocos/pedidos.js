@@ -8,7 +8,8 @@ const L1 = [{ k: 'k1.1+m1', q: 1, n: 'Lamb kebab, Large', p: 900, x: 'Garlic may
 const semeia = () => { const d = Date.now(), pre = 'pedido:vitrine:', l = [['a', '1850', 'card', 'casa', [['Margherita, 12"', 1, 1050], ['Chips', 2, 600]], 250], ['b', '1902', 'cash', 'loja', [['Chicken kebab, Large', 2, 1800]], 0], ['c', '1911', 'link', 'casa', [['Falafel wrap', 1, 700], ['Chips', 1, 300]], 280]]; poe(pre + 'balcao', '1');
   l.forEach(([k, n, y, m, it, f], i) => poe(pre + 'p:' + k, JSON.stringify({ o: { n, c: {}, m, w: ['Ana', 'Leo', 'Mia'][i], t: '07700 900123', e: m === 'casa' ? '1 Example Road, Weymouth, DT4 0AB' : '', a: '', x: '', y }, l: it.map(([n, q, p]) => ({ k: n, q, n, p })), f, z: it.reduce((s, x) => s + x[2], f), q: d - (40 - i * 9) * 6e4, x: 0, pg: y === 'link' ? 1 : 0 }))); };
 const veste = () => { poe('sauva-visita', JSON.stringify({ ...M, nome: nome() })); recarrega(); };
-let espera; const recarrega = () => { clearTimeout(espera); espera = setTimeout(() => { $('hf').contentWindow.location.reload(); aparelho(ap); if (visto) passo(ps); }, 250); };
+// endereço novo a cada vez, nunca reload(): no Safari, recarregar uma moldura que ainda está abrindo a deixa vazia para sempre
+let nv = 0; const vitrine = () => { $('hf').src = U + '&v' + nv++; }; let espera; const recarrega = () => { clearTimeout(espera); espera = setTimeout(() => { vitrine(); aparelho(ap); if (visto) passo(ps); }, 250); };
 
 // 1. logo, nome, estilo e cores
 const marca = () => { $('est').setAttribute('aria-label', T('d.galH')); $('pal').setAttribute('aria-label', T('d.pal')); $('est').innerHTML = Object.keys(Tema.MODELOS).map(m => `<label><input class="v" type="radio" name="est" value="${m}" ${m === M.modelo ? 'checked' : ''}><span>${T('d.' + m)}</span></label>`).join('');
@@ -60,5 +61,5 @@ const lido = () => { const n = [...$('lido').querySelectorAll('button')].findInd
 $('lido').onclick = e => { const b = e.target.closest('button'); if (b) mira([...$('lido').querySelectorAll('button')].indexOf(b)); }; new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $('ia').classList.add('le'); o.disconnect(); } }, { threshold: .35 }).observe($('ia'));
 
 semeia(); poe('sauva-visita', JSON.stringify({ ...M, nome: nome() }));
-let ja = false; ao.push(() => { marca(); valores(); lido(); $('ps').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<li><button type="button"><b>${n}</b><span><strong>${esc(T('f' + n))}</strong><span>${esc(T('g' + n))}</span></span></button></li>`).join(''); aparelho(ap); if (visto) passo(ps); if (ja || le('ped-lingua') !== lg) $('hf').contentWindow.location.reload(); ja = true; });
+ao.push(() => { marca(); valores(); lido(); $('ps').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<li><button type="button"><b>${n}</b><span><strong>${esc(T('f' + n))}</strong><span>${esc(T('g' + n))}</span></span></button></li>`).join(''); aparelho(ap); if (visto) passo(ps); poe('ped-lingua', lg); vitrine(); });
 }
