@@ -3,8 +3,10 @@ const $ = s => document.querySelector(s), esc = v => String(v ?? '').replace(/[&
 const le = k => { try { return localStorage.getItem(k); } catch { return null; } }, poe = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 let lg = [le('ped-lingua'), ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2).toLowerCase()).find(x => P_LINGUAS[x]) || 'en', cesta = {}, modo = 'casa', d = {};
 const T = k => P_LINGUAS[lg].t[k], libra = v => '\u2066£' + (v / 100).toFixed(2) + '\u2069', cont = a => a ? `<small>${T('cont')}: ${a.split(' ').map(x => P_LINGUAS[lg].g[ALERGENOS.indexOf(x)]).join(', ')}</small>` : '';
-const itens = Object.fromEntries(L.cardapio.flatMap(c => c[1]).flatMap(i => typeof i.p === 'number' ? [[i.id, { n: i.n, p: i.p, al: i.al }]] : Object.entries(i.p).map(([t, p], n) => [i.id + '.' + n, { n: i.n + ', ' + t, p, al: i.al }])));
-const prato = {}, opc = {}; for (const i of L.cardapio.flatMap(c => c[1])) prato[i.id] = i; for (const [g, x] of Object.entries(L.grupos || {})) for (const o of x.o) opc[o.id] = { ...o, g };
+const itens = {}, prato = {}, opc = {}; const carrega = () => {
+Object.assign(itens, Object.fromEntries(L.cardapio.flatMap(c => c[1]).flatMap(i => typeof i.p === 'number' ? [[i.id, { n: i.n, p: i.p, al: i.al }]] : Object.entries(i.p).map(([t, p], n) => [i.id + '.' + n, { n: i.n + ', ' + t, p, al: i.al }]))));
+for (const i of L.cardapio.flatMap(c => c[1])) prato[i.id] = i; for (const [g, x] of Object.entries(L.grupos || {})) for (const o of x.o) opc[o.id] = { ...o, g };
+}; carrega();
 const pega = k => {
 const r = /^([a-z0-9]+)(\.\d+)?((?:\+[a-z0-9]+)*)(?:!([^]{1,80}))?$/.exec(k), b = r && r[1] + (r[2] || ''); if (!r || !Object.hasOwn(itens, b)) return null; const i = prato[r[1]], os = r[3] ? r[3].slice(1).split('+') : []; if (new Set(os).size !== os.length || !os.every(o => Object.hasOwn(opc, o) && i.g?.includes(opc[o].g))) return null;
 for (const g of i.g || []) { const n = os.filter(o => opc[o].g === g).length; if (n < (L.grupos[g].min || 0) || n > L.grupos[g].max) return null; } const x = os.map(o => opc[o]), t = itens[b];
@@ -53,6 +55,7 @@ function enviar() {
 guarda(); const falta = ['nome', 'tel', ...(modo === 'casa' ? ['end', 'cep'] : []), ...(d.al === 'sim' ? ['qual'] : [])].find(k => (k === 'qual' ? !d.als && !limpa(d.outra) : !limpa(d[k])) || k === 'tel' && d.tel.replace(/\D/g, '').length < 10), mal = (k, t) => { $('#er').textContent = t; const e = $(k); e.focus(); e.scrollIntoView({ block: 'center' }); };
 if (falta) return mal('#' + falta, T(falta).replace(/\s*[?؟]$/, '') + ': ' + T('falta')); const c = CEP.exec(limpa(d.cep)), r = modo === 'casa' ? ondeE(d.cep) : { v: '', f: 0 }, zona = r.v; if (r.er) return mal('#cep', T(r.er)); if (r.f === null) { temCeps().then(mostraOnde); return mal('#cep', T('semF')); } if (r.perto) { mal('#cep', ''); $('#er').innerHTML = longe(); return; } if (!d.al) return mal('[name=al]', T('ale')); if (!pagas.includes(d.pg)) return mal('[name=pg]', T('pag'));
 const fora = Object.keys(cesta).map(pega).find(v => v.i.esg || v.os.some(o => opc[o].esg)); if (fora) { mal('#f [data-a=menu]', ''); $('#er').innerHTML = T('esgE').replace('#', `<bdi>${esc(fora.i.esg ? fora.n : opc[fora.os.find(o => opc[o].esg)].n)}</bdi>`); $('#er').scrollIntoView({ block: 'center' }); return; }
+if (novidade) { novidade = false; $('#er').textContent = T('mudou'); $('#er').scrollIntoView({ block: 'center' }); return; }
 const ch = linhas(cesta).filter(perigo), sab = ch.map(l => l.k + perigo(l)).join('|'); if (ch.length && d.sabe !== sab) { d.sabe = sab; $('#er').innerHTML = `<span class="grave">${T('choq').replace('#', `<bdi>${ch.map(l => esc(l.n)).join(', ')}</bdi>`)} ${cont(ALERGENOS.filter(a => ch.some(l => perigo(l).split(' ').includes(a))).join(' '))}</span>`; $('#er').scrollIntoView({ block: 'center' }); return; }
 const h = new Date(), o = { n: String(h.getHours()).padStart(2, '0') + String(h.getMinutes()).padStart(2, '0'), c: cesta, m: modo, w: limpa(d.nome), t: limpa(d.tel), e: modo === 'casa' ? [limpa(d.end), zona, (c[1] + ' ' + c[2]).toUpperCase()].filter(Boolean).join(', ') : '', a: d.al === 'sim' ? [...(d.als || '').split(' ').filter(Boolean).map(a => P_LINGUAS[L.lingua || 'en'].g[ALERGENOS.indexOf(a)]), limpa(d.outra)].filter(Boolean).join(', ') : '', x: limpa(d.nota), y: d.pg, z: soma(cesta) + (r.f || 0) };
 const igual = JSON.stringify({ ...o, n: 0 }); if (ult && igual === JSON.stringify({ ...ult, n: 0 })) o.n = ult.n; ult = o;
@@ -101,13 +104,22 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
 document.addEventListener('toggle', e => { if (e.target.classList?.contains('fre') && e.target.open) { mostraOnde(); temCeps().then(mostraOnde); } }, true);
 document.addEventListener('input', e => { if (/^cep0?$/.test(e.target.id)) mostraOnde(); });
 document.addEventListener('change', e => { if (e.target.type === 'radio') { const n = e.target.name; guarda(); fechar(); document.querySelector(`[name=${n}]:checked`).focus({ preventScroll: true }); } });
+let novidade = false; const novas = () => { Vivo.aplica(); carrega(); };
+if (window.Vivo) {
+const cara = () => JSON.stringify(Object.keys(cesta).map(k => { const v = pega(k); return [v.p, v.i.esg, v.os.map(o => opc[o].esg)]; }));
+const olha = async () => {
+if (document.hidden || !['menu', 'cesta', 'balcao'].includes(tela) || !await Vivo.olha()) return; const y = scrollY, c0 = cara(); novas(); if ($('#fo')?.open || tela === 'balcao') return; if (tela === 'menu') return volta(); if (tela !== 'cesta' || c0 === cara()) return;
+novidade = true; guarda(); const f = document.activeElement?.id; fechar(); $('#er').textContent = T('mudou'); if (f) $('#' + f)?.focus({ preventScroll: true }); scrollTo({ top: y, behavior: 'instant' });
+};
+setInterval(olha, 45e3); document.addEventListener('visibilitychange', olha); addEventListener('focus', olha); const f0 = A.cesta; A.cesta = () => { f0(); olha(); };
+}
 document.title = L.nome; Tema.aplicar(L.marca); document.querySelector('meta[name=referrer]').insertAdjacentHTML('afterend', `<meta name="theme-color" content="${L.barra}">`);
 const doLink = () => { try { const v = location.hash.startsWith('#t=') && dec(location.hash.slice(3)); return v && typeof v === 'object' && !Array.isArray(v) ? { ...Object.fromEntries('nmwteax'.split('').map(k => [k, String(v[k] ?? '')])), y: ['cash', 'card', 'link'].includes(v.y) ? v.y : '', c: v.c && typeof v.c === 'object' ? v.c : {}, z: +v.z || 0 } : null; } catch { return null; } };
 const traz = async k => { if (!P_LINGUAS[k].t) await baixa('t-' + k + '.js'); };
 const baixa = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = no; document.head.append(s); });
 async function abre() {
-const h = location.hash, v = doLink(); if (!v && !/^#(dia|p=|convite=)/.test(h)) return menu(); await temCeps();
+const h = location.hash, v = doLink(); if (!v && !/^#(dia|p=|convite=|dono=)/.test(h)) return menu(); await temCeps();
 try { if (!window.Balcao) { await baixa('balcao-textos.js'); if (L.carteiro) await baixa('ligacao.js'); await baixa('balcao.js'); } await Balcao.abre({ L, A, m, esc, libra, linhas, validos, total: t, taxaDe, papel, codigoDe, baixa, cabeca, barra, telas, T, lingua: () => lg, tela: x => { tela = x; }, link: v }); } catch { if (v) papel(v, true); else menu(); }
 }
-addEventListener('hashchange', () => { if (/^#(t=|dia|p=|convite=)/.test(location.hash)) { abre(); scrollTo(0, 0); } else if (tela === 'balcao') menu(); }); (async () => { try { await traz(L.lingua || 'en'); await traz(lg); } catch { lg = 'en'; } abre(); })();
+addEventListener('hashchange', async () => { if (/^#(t=|dia|p=|convite=|dono=)/.test(location.hash)) { if (window.Vivo && await Vivo.olha(1500)) novas(); abre(); scrollTo(0, 0); } else if (tela === 'balcao') menu(); }); (async () => { try { await traz(L.lingua || 'en'); await traz(lg); } catch { lg = 'en'; } abre(); })();
 }

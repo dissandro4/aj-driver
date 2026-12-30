@@ -11,7 +11,7 @@ function caixa(ls, loja) {
 const pre = 'pedido:' + loja + ':', todos = t => { const r = []; for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k.startsWith(pre + t)) try { r.push({ k: k.slice(pre.length + t.length), ...JSON.parse(ls.getItem(k)) }); } catch {} } return r; };
 const ler = (t, k) => { try { const v = JSON.parse(ls.getItem(pre + t + k)); return v && { k, ...v }; } catch { return null; } }, por = (t, k, v) => { const { k: _, ...x } = v; ls.setItem(pre + t + k, JSON.stringify(x)); };
 const c = {
-balcao: () => ls.getItem(pre + 'balcao') === '1', ligar: () => ls.setItem(pre + 'balcao', '1'), convite: x => x ? ls.setItem(pre + 'convite', x) : ls.getItem(pre + 'convite') || '',
+balcao: () => ls.getItem(pre + 'balcao') === '1', ligar: () => ls.setItem(pre + 'balcao', '1'), dono: x => x ? ls.setItem(pre + 'dono', x) : ls.getItem(pre + 'dono') || '', convite: x => x ? ls.setItem(pre + 'convite', x) : ls.getItem(pre + 'convite') || '',
 pedido: k => ler('p:', k), dias: () => todos('d:').sort((a, b) => b.k - a.k), diaDe: k => todos('d:').find(d => d.ps.includes(k)),
 abertos() { const f = new Set(todos('d:').flatMap(d => d.ps)); return todos('p:').filter(p => !f.has(p.k)).sort((a, b) => b.q - a.q); },
 doDia: d => d.ps.map(k => ler('p:', k)).filter(Boolean),
@@ -68,9 +68,9 @@ const r = Dia.resumo(ps);
 h = `<div class="co"><section><h2>${B('dia')}</h2>${ps.length ? `<div class="g"><p class="s">${T('total')}</p>${quadro(r)}</div><p class="s" style="margin-top:12px">${B('nao')}</p>${pergunta === 'fecha' ? `<div class="g"><b>${B('fecp')}</b>${bt('fecs', 'fecha', 'p w')}${bt('ainda', 'nada')}</div>` : bt('fec', 'fechap', 'p w')}` : `<div class="g"><b>${B('vaz')}</b><p class="s">${B('vazd')}</p></div>`}</section><section>${ps.length ? `<h2>${B('peds')}</h2>` + lista(ps) + itens(r) : ''}
 ${ds.length ? `<h2>${B('ant')}</h2>${ds.map(d => `<button class="w" style="justify-content:space-between" data-a="verdia" data-k="${d.k}"><span>${hora(+d.k, 1)}</span><span>${libra(d.r.z)}</span></button>`).join('')}` : ''}${equipe()}</section></div>`;
 }
-m.insertAdjacentHTML('beforeend', h); if (cx.balcao() && location.search === '?ver') ajuda();
+m.insertAdjacentHTML('beforeend', h); if (cx.balcao() && location.search === '?ver' || window.Vivo && cx.dono()) ajuda();
 }
-const ajuda = async () => { const e = document.createElement('div'); m.querySelector('.co')?.before(e); if (!window.AjudanteTela) { try { await X.baixa('robos.js'); await X.baixa('ajudante-tela.js'); } catch { return; } } if (e.isConnected) AjudanteTela(e, { L, lingua: X.lingua, de: 'loja' }); };
+const ajuda = async () => { const e = document.createElement('div'); const co = m.querySelector('.co'); co ? co.before(e) : m.append(e); if (!window.AjudanteTela) { try { await X.baixa('robos.js'); await X.baixa('ajudante-tela.js'); if (window.Vivo && typeof Ligacao === 'undefined') await X.baixa('ligacao.js'); } catch { return; } } if (e.isConnected) AjudanteTela(e, { L, lingua: X.lingua, de: 'loja', ...(window.Vivo ? { grava: m => Vivo.grava(cx.dono(), m) } : {}) }); };
 const texto = d => [L.nome, hora(d.i, 1) + ' – ' + hora(+d.k, 1), `${T('total')}: £${(d.r.z / 100).toFixed(2)}`, `${B('peds')}: ${d.r.n}`, ...formas(d.r).map(x => `${x[0]}: £${(x[1] / 100).toFixed(2)}`), `${B('incl')}: £${(d.r.taxa / 100).toFixed(2)}`, `${B('cans')}: ${d.r.can}`, '', ...d.r.itens.map(i => `${i.q} x ${i.n}: £${(i.p / 100).toFixed(2)}`)].join('\n');
 function umDia() {
 const d = cx.dia(dia); if (!d) return painel(); X.tela('balcao'); X.cabeca(); X.barra(''); const ps = cx.doDia(d), e = encodeURIComponent(texto(d));
@@ -97,6 +97,7 @@ baixa() { const d = cx.dia(dia), a = document.createElement('a'); a.href = URL.c
 if (CT) { for (const d of cx.entregadores()) canal(d); clearInterval(window.tiqueLoja); window.tiqueLoja = setInterval(() => { if (atual && cx.pedido(atual.k)?.en?.e === 'mandado') refaz(); }, 15e3); }
 window.onstorage = () => { if (!atual && !dia && !pergunta) painel(); };
 document.body.className = 'lj'; if (!document.getElementById('lj')) document.head.insertAdjacentHTML('beforeend', '<style id="lj">@media(min-width:820px){.lj main{max-width:1080px}.lj .co{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start}}@media print{.lj section+section{display:none}}</style>');
+if (location.hash.startsWith('#dono=')) { const x = location.hash.slice(6); if (/^[\w-]{43}$/.test(x)) cx.dono(x); ir('#dia'); }
 if (location.hash.startsWith('#convite=')) { cx.convite(location.hash.slice(9)); ir('#dia'); }
 const g = location.hash.startsWith('#p=') && cx.pedido(location.hash.slice(3)); atual = X.link ? { o: X.link, k: Dia.chave(JSON.stringify(X.link)) } : g ? { o: g.o, k: g.k } : null; return mostra();
 } };
